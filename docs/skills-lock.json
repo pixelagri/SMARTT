@@ -1,0 +1,176 @@
+{
+  "audited_on": "2026-10-27",
+  "install_scope": "user",
+  "skills": [
+    {
+      "name": "21st-cli-use",
+      "repository": "https://github.com/21st-dev/codex-plugin",
+      "upstream_path": "skills/21st-cli-use",
+      "ref": "c0505c7f1c2d9cea6db05e44892b61cb7ce35334",
+      "license": "Apache-2.0",
+      "installed_path": "C:/Users/hatim/.codex/skills/21st-cli-use",
+      "files": [
+        {
+          "path": "INSTALL-PROVENANCE.json",
+          "sha256": "8ccbbb5b0b02a08db203fa730f6a0999422953b30a95596b286b2ad9f0cd263d"
+        },
+        {
+          "path": "LICENSE.upstream",
+          "sha256": "ac17c29e5529b0d977b8521353838c06c46f814d83de12da221418d62102de6f"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "88ff054abb4334a5095462dd20b5c4ec214c9b99f3256eae60dadb384d136bca"
+        }
+      ]
+    },
+    {
+      "name": "21st-ui-explore",
+      "repository": "https://github.com/21st-dev/codex-plugin",
+      "upstream_path": "skills/21st-ui-explore",
+      "ref": "c0505c7f1c2d9cea6db05e44892b61cb7ce35334",
+      "license": "Apache-2.0",
+      "installed_path": "C:/Users/hatim/.codex/skills/21st-ui-explore",
+      "files": [
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "cb3b9f9c0f015e640d8b1b32a524ef5fdf481225d60a8aa0fd008b4abcbd808d"
+        },
+        {
+          "path": "INSTALL-PROVENANCE.json",
+          "sha256": "25869aaf1e1dbb92d090525d6a44adf2a5093e5e650d8d873f9495bfb25e8333"
+        },
+        {
+          "path": "LICENSE.upstream",
+          "sha256": "ac17c29e5529b0d977b8521353838c06c46f814d83de12da221418d62102de6f"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "1b94d8d00e7ae87c3737e37c2019cbdc680393ef17a96388e9845f541367f1ec"
+        }
+      ]
+    },
+    {
+      "name": "21st-ui-build",
+      "repository": "https://github.com/21st-dev/codex-plugin",
+      "upstream_path": "skills/21st-ui-build",
+      "ref": "c0505c7f1c2d9cea6db05e44892b61cb7ce35334",
+      "license": "Apache-2.0",
+      "installed_path": "C:/Users/hatim/.codex/skills/21st-ui-build",
+      "files": [
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "eeae0f2c83427a7277d6f70a6b7c3685f03d38f8063a9d030d668f653172bbcd"
+        },
+        {
+          "path": "INSTALL-PROVENANCE.json",
+          "sha256": "64265b203a06b05d6e1444bfbe7207489b5f30916a24c786dbf7743bb48b4412"
+        },
+        {
+          "path": "LICENSE.upstream",
+          "sha256": "ac17c29e5529b0d977b8521353838c06c46f814d83de12da221418d62102de6f"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "151dbc3e97289a4ba945438f6552c0f597a40d8b5b1dc5d917dd9a5b65389641"
+        }
+      ]
+    },
+    {
+      "name": "21st-ui-review",
+      "repository": "https://github.com/21st-dev/codex-plugin",
+      "upstream_path": "skills/21st-ui-review",
+      "ref": "c0505c7f1c2d9cea6db05e44892b61cb7ce35334",
+      "license": "Apache-2.0",
+      "installed_path": "C:/Users/hatim/.codex/skills/21st-ui-review",
+      "files": [
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "cea5cbb0e5a8d4fe02f030c0315f483973661e8e416143c7c28775d8d8dba58c"
+        },
+        {
+          "path": "INSTALL-PROVENANCE.json",
+          "sha256": "6485ecfae7b44095891c26f248d5169bec1ac9e05ae5df399f39ad5f9abb2a5d"
+        },
+        {
+          "path": "LICENSE.upstream",
+          "sha256": "ac17c29e5529b0d977b8521353838c06c46f814d83de12da221418d62102de6f"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "78939e830bceb64b8e2d32f831b80472008d5d2e50b31c8a8f38af5e5a015088"
+        }
+      ]
+    },
+    {
+      "name": "accessibility",
+      "repository": "https://github.com/addyosmani/web-quality-skills",
+      "upstream_path": "skills/accessibility",
+      "ref": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "license": "MIT",
+      "installed_path": "C:/Users/hatim/.codex/skills/accessibility",
+      "files": [
+        {
+          "path": "INSTALL-PROVENANCE.json",
+          "sha256": "36bfbfa9ac1131ab3feaf2b17cbeb79de75af0c250e8a8e1439993beab2d1059"
+        },
+        {
+          "path": "LICENSE.upstream",
+          "sha256": "c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3"
+        },
+        {
+          "path": "references/A11Y-PATTERNS.md",
+          "sha256": "f10e238dd4dd3c4f51134c2056bc02d3dd4f8fb6ccc9145c2c1ba7aab4d58140"
+        },
+        {
+          "path": "references/WCAG.md",
+          "sha256": "16683e025e3833d931c9d880645d98a448827f97e10189b6c8f12c832e7a2361"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "267fb2a0707d6142f2871f22688203a42ba21291a2aa200fb740936e41362b5d"
+        }
+      ]
+    },
+    {
+      "name": "performance",
+      "repository": "https://github.com/addyosmani/web-quality-skills",
+      "upstream_path": "skills/performance",
+      "ref": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "license": "MIT",
+      "installed_path": "C:/Users/hatim/.codex/skills/performance",
+      "files": [
+        {
+          "path": "INSTALL-PROVENANCE.json",
+          "sha256": "27e4cb03d45acca5094b609f8abed5249632d232ad7700a8389c73b713accd68"
+        },
+        {
+          "path": "LICENSE.upstream",
+          "sha256": "c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3"
+        },
+        {
+          "path": "references/MEASUREMENT.md",
+          "sha256": "128f6f20c6c8fb55fcccd8b259cf680811022cf262dc55b03e9d623bcb555a99"
+        },
+        {
+          "path": "references/RUM.md",
+          "sha256": "a2bdf660ecb23098afbadfb83254d39cef10c0da82938225f61271bad3f81b19"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "b0c220185d88c61f7770eb127d8facf86c86d2dd1fd82b86e15a4965a0137265"
+        }
+      ]
+    }
+  ],
+  "impeccable_update": {
+    "version": "4.8.0",
+    "engine": "0.1.18",
+    "installed_path": "C:/Users/hatim/.agents/skills/impeccable",
+    "previous_version": "4.3.1",
+    "backup_path": "C:/Users/hatim/.codex/skill-backups/impeccable-4.3.1-20261027",
+    "installer": "npx impeccable install --global --providers=codex --yes --no-hooks",
+    "skill_sha256": "fab04b31f946573b00a8559db1fc070f8ea5825254d491c2b13156e5661a86d7",
+    "hooks_added": false
+  }
+}

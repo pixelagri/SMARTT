@@ -1,0 +1,8 @@
+.disclosure-content {
+  display: flow-root;
+}
+
+/* Only the body clips during travel; the glass rim and focus ring remain free. */
+[data-animating] > .disclosure-panel {
+  overflow: hidden;
+}

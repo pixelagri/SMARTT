@@ -1,0 +1,41 @@
+.application-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.application-background,
+.application-media,
+.application-media video,
+.application-video-tint {
+  position: absolute;
+  inset: 0;
+}
+.application-background {
+  z-index: -1;
+}
+.application-media {
+  pointer-events: none;
+  background: #5166a6;
+}
+.application-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.application-video-tint {
+  /* Keep the requested blue at 40%; shade the reading area separately.
+     Even a white source pixel stays below 0.18 luminance under body copy. */
+  background:
+    linear-gradient(90deg, rgb(22 31 56 / 35%), rgb(22 31 56 / 58%)), rgb(81 102 166 / 40%);
+}
+@media (max-width: 760px) {
+  .application-video-tint {
+    background: linear-gradient(rgb(22 31 56 / 48%), rgb(22 31 56 / 58%)), rgb(81 102 166 / 40%);
+  }
+}
+@media (forced-colors: active) {
+  .application-background {
+    display: none;
+  }
+}

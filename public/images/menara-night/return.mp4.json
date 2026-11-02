@@ -1,0 +1,12 @@
+{
+  "sourceSha256": "50be28d004ba0924846cfe244c88e69bcfd49e56280787da3a26aca608ff0463",
+  "operation": "reverse,tpad=start=1:start_mode=clone,setpts=N/(60*TB),fps=60,scale=1920:1080:flags=lanczos",
+  "url": "/images/menara-night/return.mp4",
+  "width": 1920,
+  "height": 1080,
+  "duration": 2.4,
+  "fps": 60,
+  "frameCount": 144,
+  "bytes": 3947531,
+  "codec": "h264"
+}

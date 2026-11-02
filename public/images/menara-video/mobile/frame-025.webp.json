@@ -1,0 +1,14 @@
+{
+  "prompt": "Native frame 25 from the user-provided Menara door video; retained at native 1920x1080 resolution and encoded as WebP quality 85. No resizing, sharpening, generated detail or interpolated replacement frame.",
+  "createdAt": "2026-10-28T04:16:09.982Z",
+  "source": "user-provided-video",
+  "origin": "assets/motion/menara-door-source.mp4",
+  "sourceFilename": "Door_opens_with_white_light_9b67ae4b_1080p.mp4",
+  "sourceSha256": "2dbc896eb45ecf3680c3fc077381262406966d8cd7664f1b34ca63907a236263",
+  "sourceFrame": 25,
+  "sourceTimeSeconds": 1.0416666666666667,
+  "width": 1920,
+  "height": 1080,
+  "sha256": "32f63c42e85cd2b5ca12ed3d9aef20d90cb4543c06c6f3578787d16af4535825",
+  "note": "Video supplied directly by the user. The assistant did not generate it and makes no model-provider provenance claim. Audio is not included in the frame sequence."
+}

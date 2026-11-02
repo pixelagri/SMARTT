@@ -1,0 +1,26 @@
+{
+  "source": "user-provided-video",
+  "sourceFilename": "Door_opens_with_white_light_9b67ae4b_1080p.mp4",
+  "sourceSha256": "2dbc896eb45ecf3680c3fc077381262406966d8cd7664f1b34ca63907a236263",
+  "origin": "assets/motion/menara-door-source.mp4",
+  "operation": "Reverse all 144 native source frames; retime 6.000000s to 2.4s at 60fps. No interpolation, generated detail, scaling or audio.",
+  "script": "scripts/extract-menara-video.mjs",
+  "filter": "reverse,setpts=(PTS-STARTPTS)/2.5,fps=60",
+  "encoding": {
+    "codec": "h264",
+    "encoder": "libx264",
+    "preset": "medium",
+    "crf": 17,
+    "pixelFormat": "yuv420p",
+    "faststart": true
+  },
+  "url": "/images/menara-video/return.mp4",
+  "width": 1920,
+  "height": 1080,
+  "duration": 2.4,
+  "fps": 60,
+  "frameCount": 144,
+  "bytes": 3929735,
+  "codec": "h264",
+  "sha256": "e0e4c33da37a01107babd3aa718441a45e0a62329332e03b0006046f425c74f5"
+}

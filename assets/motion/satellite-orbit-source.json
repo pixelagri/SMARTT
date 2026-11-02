@@ -1,0 +1,28 @@
+{
+  "source": "C:/Users/hatim/Downloads/Satellite_orbiting_the_Earth_fc462758_1080p.mp4",
+  "sourceCopy": "assets/motion/satellite-orbit-source.mp4",
+  "sourceSha256": "15D1E0451F7FA4ABA6CCA87A95EBE1A0BCB310D44B09906F7257B8393007E1A2",
+  "sourceFrames": 239,
+  "fps": 24,
+  "outputFrames": 476,
+  "durationSeconds": 19.833333,
+  "sequence": "0..238,237..1; native loop returns to 0",
+  "audio": "Removed from web exports",
+  "files": [
+    {
+      "sha256": "AE857D6A74E9D7F2C628A4CF54E6C28A96E157C15F46D38B03D1E1FA07FD610A",
+      "path": "public/media/satellite-ping-pong.mp4",
+      "bytes": 12939650
+    },
+    {
+      "sha256": "EA2728433629D80960BAB06AA3641F4B7974A35DC3C0B53CDBBC0142B23FF887",
+      "path": "public/media/satellite-ping-pong-mobile.mp4",
+      "bytes": 3497872
+    },
+    {
+      "sha256": "F431A60C310F91A660B6F07CB977FDCD02DFB261842715DDD2EE0AC7F4E74C14",
+      "path": "public/media/satellite-poster.webp",
+      "bytes": 214420
+    }
+  ]
+}

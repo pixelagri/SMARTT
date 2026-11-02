@@ -1,0 +1,45 @@
+/* This snapshot dissolve is only for a deliberate theme toggle. Cinematic
+   entry and return continue to present one matching native frame at a time. */
+html[data-theme-transition="active"]::view-transition-group(root) {
+  animation-duration: 620ms;
+}
+html[data-theme-transition="active"]::view-transition-old(root) {
+  animation: theme-out 620ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  mix-blend-mode: normal;
+  z-index: 2;
+}
+html[data-theme-transition="active"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-transition="active"] .intro-controls {
+  view-transition-name: theme-controls;
+}
+html[data-theme-transition="active"]::view-transition-group(theme-controls),
+html[data-theme-transition="active"]::view-transition-new(theme-controls) {
+  animation: none;
+}
+html[data-theme-transition="active"]::view-transition-old(theme-controls) {
+  display: none;
+}
+html[data-theme-transition="active"]::view-transition {
+  pointer-events: none;
+}
+.theme-transition-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: #020927;
+  pointer-events: none;
+}
+@keyframes theme-out {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme-transition="active"]::view-transition-group(root),
+  html[data-theme-transition="active"]::view-transition-old(root) {
+    animation-duration: 180ms;
+  }
+}

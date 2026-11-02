@@ -1,0 +1,15 @@
+{
+  "source": "user-provided-video",
+  "originalFilename": "Door_opens_with_white_light_9b67ae4b_1080p.mp4",
+  "originalPath": "C:\\Users\\hatim\\Downloads\\Door_opens_with_white_light_9b67ae4b_1080p.mp4",
+  "sha256": "2dbc896eb45ecf3680c3fc077381262406966d8cd7664f1b34ca63907a236263",
+  "bytes": 4232162,
+  "duration": 6,
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "frameCount": 144,
+  "audioPresent": true,
+  "encoderMetadata": "Google",
+  "note": "Source retained unchanged. User says they generated it themselves; no specific generation model is asserted."
+}

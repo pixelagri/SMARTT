@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#AFC4F0" />
+    <script>
+      try {
+        const requested = new URLSearchParams(location.search).get("theme")
+        const theme =
+          requested === "dark" || requested === "light"
+            ? requested
+            : localStorage.getItem("smartt-theme")
+        document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light"
+        document.documentElement.style.backgroundColor = theme === "dark" ? "#090F26" : "#fff"
+        document.documentElement.style.colorScheme = theme === "dark" ? "dark" : "light"
+      } catch {}
+    </script>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="description"
+      content="SMARTT-27 : télédétection spatiale et ressources en eau, du 4 au 7 janvier 2027 à la FSTG de Marrakech. Candidatures jusqu’au 1er décembre 2026."
+    />
+    <link rel="preload" href="/fonts/SixCaps.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>SMARTT-27 — Observer l’eau depuis l’espace</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript
+      >SMARTT-27 — École thématique sur la télédétection spatiale et les ressources en eau. Du 4 au
+      7 janvier 2027 à la FSTG de Marrakech, Université Cadi Ayyad. Date limite de candidature : 1er
+      décembre 2026.
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLSeBvFNU5SIHR36XP6XDNTsorlZ6vaAQbfaqGNA38P74FvKhcA/viewform"
+        >Accéder au formulaire de candidature</a
+      >. Activez JavaScript pour consulter le programme et les informations pratiques.</noscript
+    >
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

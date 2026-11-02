@@ -1,0 +1,185 @@
+/* The night artwork supplies the navy, moonlit blue and lavender palette.
+   Keep these overrides scoped so the approved daylight version stays intact. */
+@media (forced-colors: none) {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --background: #090f26;
+    --foreground: #e8ecf8;
+    --primary: #b9c9ff;
+    --primary-foreground: #090f26;
+    --muted: #121d36;
+    --muted-foreground: #acb8d3;
+    --border: #2b3757;
+    --ring: #b9c9ff;
+    --glass-fill: rgb(18 29 54 / 65%);
+    --glass-edge: rgb(185 201 255 / 23%);
+    --ink: #e8ecf8;
+    scrollbar-color: #6378ad #090f26;
+    caret-color: #b9c9ff;
+  }
+
+  html[data-theme="dark"] ::selection {
+    color: #f5f4ff;
+    background: #40568d;
+  }
+
+  html[data-theme="dark"] .event-content,
+  html[data-theme="dark"] .skip-link {
+    background: var(--background);
+  }
+
+  html[data-theme="dark"] .event-reading-grid {
+    color: #829bdc;
+    opacity: 0.28;
+  }
+
+  html[data-theme="dark"] .school-section p.school-full-name,
+  html[data-theme="dark"] .school-facts dt,
+  html[data-theme="dark"] .school-supporting p.school-organization-note,
+  html[data-theme="dark"] .programme-theme-heading > span,
+  html[data-theme="dark"] .workshop-list p,
+  html[data-theme="dark"] .programme-agenda p.agenda-status,
+  html[data-theme="dark"] .agenda-date,
+  html[data-theme="dark"] .agenda-description,
+  html[data-theme="dark"] .speakers-introduction p.programme-status,
+  html[data-theme="dark"] .speaker p.speaker-topic,
+  html[data-theme="dark"] .committee-groups p,
+  html[data-theme="dark"] .practical-facts dt,
+  html[data-theme="dark"] .practical-facts dd small,
+  html[data-theme="dark"] .practical-questions .disclosure-content > p,
+  html[data-theme="dark"] .venue-map p,
+  html[data-theme="dark"] .institution-group > p {
+    color: var(--muted-foreground);
+  }
+
+  html[data-theme="dark"]
+    :is(
+      .school-facts,
+      .programme-section,
+      .programme-themes,
+      .programme-theme,
+      .agenda-day,
+      .speaker,
+      .committee-section,
+      .practical-section,
+      .practical-questions details,
+      .venue-map,
+      .footer-institutions
+    ) {
+    border-color: var(--border);
+  }
+
+  html[data-theme="dark"] .workshops,
+  html[data-theme="dark"] .agenda-toggle,
+  html[data-theme="dark"] .practical-questions summary {
+    background: var(--muted);
+  }
+
+  html[data-theme="dark"] .agenda-toggle:hover,
+  html[data-theme="dark"] .practical-questions summary:hover {
+    background: #1b2a48;
+  }
+
+  html[data-theme="dark"] .disclosure-panel {
+    background: var(--background);
+  }
+
+  html[data-theme="dark"] .school-photo-banner {
+    background: #121d36;
+  }
+
+  html[data-theme="dark"] .school-photo-banner::after {
+    background: linear-gradient(
+      90deg,
+      rgb(9 15 38 / 85%),
+      rgb(9 15 38 / 65%) 66%,
+      rgb(9 15 38 / 28%)
+    );
+  }
+
+  html[data-theme="dark"] .school-photo-wipe {
+    background: #526aa8;
+  }
+
+  html[data-theme="dark"] .venue-map iframe {
+    color-scheme: light;
+    background: #121d36;
+  }
+
+  html[data-theme="dark"] .application-section,
+  html[data-theme="dark"] .application-media {
+    background: #172849;
+  }
+
+  html[data-theme="dark"] .application-video-tint {
+    background:
+      linear-gradient(90deg, rgb(9 15 38 / 48%), rgb(9 15 38 / 68%)), rgb(81 102 166 / 40%);
+  }
+
+  html[data-theme="dark"] .liquid-glass-surface {
+    --lg-fill: rgb(18 29 54 / 30%);
+    --lg-solid-fill: #15213d;
+    --lg-shadow: 0 5px 22px rgb(0 3 16 / 26%);
+  }
+
+  html[data-theme="dark"] .glass-header {
+    background: rgb(15 24 46 / 70%);
+  }
+
+  html[data-theme="dark"] .glass-header::before {
+    background: #111b33;
+  }
+
+  html[data-theme="dark"] .nav-selection {
+    background: rgb(96 121 182 / 25%);
+    box-shadow: 0 2px 5px rgb(0 3 16 / 12%);
+  }
+
+  html[data-theme="dark"] .mobile-navigation,
+  html[data-theme="dark"] .mobile-navigation[data-liquid-glass="frost"] {
+    background: rgb(15 24 46 / 96%);
+  }
+
+  html[data-theme="dark"] .language-switch {
+    --lg-shadow: inset 0 2px 4px rgb(0 3 16 / 36%), inset 0 -1px 0 rgb(185 201 255 / 15%);
+  }
+
+  html[data-theme="dark"] .language-thumb {
+    background: linear-gradient(160deg, #455b8c, #2b3c65);
+    box-shadow:
+      inset 0 1px 1px rgb(185 201 255 / 35%),
+      inset 0 -1px 1px rgb(0 3 16 / 30%),
+      0 3px 5px rgb(0 3 16 / 35%);
+  }
+
+  html[data-theme="dark"] .language-switch:active .language-thumb {
+    box-shadow:
+      inset 0 1px 1px rgb(185 201 255 / 35%),
+      0 1px 2px rgb(0 3 16 / 35%);
+  }
+
+  html[data-theme="dark"] .language-option {
+    color: #acb8d3;
+  }
+
+  html[data-theme="dark"] .language-option[data-selected="true"] {
+    color: #fff;
+  }
+
+  html[data-theme="dark"] .header-apply,
+  html[data-theme="dark"] .mobile-apply {
+    --lg-solid-fill: #5166a6;
+    --lg-fill: rgb(81 102 166 / 70%);
+    color: #fff;
+  }
+
+  html[data-theme="dark"] .smartt-footer .rdf-link:hover {
+    color: var(--primary);
+  }
+
+  @media (max-width: 760px) {
+    html[data-theme="dark"] .application-video-tint {
+      background: linear-gradient(rgb(9 15 38 / 58%), rgb(9 15 38 / 68%)), rgb(81 102 166 / 40%);
+    }
+  }
+}

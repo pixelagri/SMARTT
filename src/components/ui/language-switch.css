@@ -1,0 +1,72 @@
+.language-switch {
+  --lg-shadow: inset 0 2px 4px rgb(22 31 56 / 13%), inset 0 -1px 0 rgb(255 255 255 / 80%);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: center;
+  justify-self: center;
+  width: 80px;
+  height: 44px;
+  flex: none;
+  padding: 4px;
+  border: 0;
+  border-radius: 23px;
+  color: var(--foreground);
+  background: transparent;
+  cursor: pointer;
+}
+.language-thumb {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, rgb(255 255 255 / 92%), rgb(237 241 253 / 72%));
+  box-shadow:
+    inset 0 1px 1px #fff,
+    inset 0 -1px 1px rgb(81 102 166 / 12%),
+    0 3px 5px rgb(22 31 56 / 19%);
+  transition:
+    transform 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.2s;
+}
+.language-thumb[data-language="en"] {
+  transform: translateX(36px);
+}
+.language-switch:active .language-thumb {
+  box-shadow:
+    inset 0 1px 1px #fff,
+    0 1px 2px rgb(22 31 56 / 18%);
+}
+.language-option {
+  position: relative;
+  z-index: 1;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 500;
+  color: #45506d;
+  transition: color 0.25s ease;
+}
+.language-option[data-selected="true"] {
+  color: #263e7a;
+}
+@media (prefers-reduced-motion: reduce) {
+  .language-thumb {
+    /* This deliberate switch slide is explicitly requested in every mode. */
+    transition: transform 0.36s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+@media (forced-colors: active) {
+  .language-switch {
+    border: 1px solid ButtonText;
+  }
+  .language-thumb {
+    background: Highlight;
+    box-shadow: none;
+  }
+  .language-option[data-selected="true"] {
+    color: HighlightText;
+  }
+}

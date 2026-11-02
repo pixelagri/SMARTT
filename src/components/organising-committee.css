@@ -1,0 +1,72 @@
+.committee-groups.committee-roster {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+
+.committee-roster > section {
+  min-width: 0;
+}
+
+.committee-roster .committee-member-list {
+  display: grid;
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  gap: 24px 0;
+}
+
+.committee-faculty-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.committee-doctoral-list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.committee-member-list > li {
+  min-width: 0;
+  padding-right: var(--layout-unit);
+}
+
+.committee-groups.committee-roster p.committee-member-name {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.committee-roster p.committee-member-affiliation {
+  margin-top: 8px;
+  max-width: 34ch;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.committee-roster p.committee-group-affiliation {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+@media (max-width: 1000px) {
+  .committee-faculty-list,
+  .committee-doctoral-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .committee-faculty-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .committee-groups.committee-roster p.committee-member-name {
+    font-size: 16px;
+  }
+
+  .committee-member-list > li {
+    padding-right: 12px;
+  }
+}

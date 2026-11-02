@@ -1,0 +1,29 @@
+{
+  "source": "/images/menara-video/desktop/frame-000.webp",
+  "sourceSha256": "aad90ba2cf5766698faefbc642a2cabcd1f633af3b38310db872cd3f5c3d3057",
+  "sourceVideoSha256": "2dbc896eb45ecf3680c3fc077381262406966d8cd7664f1b34ca63907a236263",
+  "operation": "Native-pixel sky segmentation, per-column measured skyline, local antialiased coverage; no generated or redrawn imagery",
+  "script": "scripts/extract-video-sky-mask.py",
+  "dimensions": {
+    "width": 1920,
+    "height": 1080
+  },
+  "alpha": "255 above the native ridge; 0 below; local native edge coverage preserved",
+  "skylineRows": {
+    "min": 260,
+    "max": 315
+  },
+  "skyReference": {
+    "xStart": 1395,
+    "xEndExclusive": 1665,
+    "lastMeasuredRow": 300
+  },
+  "searchRows": [
+    225,
+    359
+  ],
+  "colorDistanceThreshold": 10,
+  "consecutiveMountainPixels": 5,
+  "outputSha256": "bffc52bd64338202f33d9033598d80563e111d9c27073f567d48fa2a11d9ab05",
+  "bytes": 21466
+}

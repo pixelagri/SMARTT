@@ -1,0 +1,9 @@
+.organization-link {
+  display: block;
+  min-width: 0;
+}
+
+:is(.intro-host-logos, .intro-partners) .organization-link {
+  flex: none;
+  pointer-events: auto;
+}

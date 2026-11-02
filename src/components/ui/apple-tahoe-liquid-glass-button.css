@@ -1,0 +1,99 @@
+:where(.liquid-glass-surface) {
+  position: relative;
+  isolation: isolate;
+  border-radius: 24px;
+  color: var(--ink, #161f38);
+  background: var(--lg-fill, rgb(248 248 252 / 8%));
+  box-shadow: var(--lg-shadow, 0 2px 8px rgb(22 31 56 / 8%), 0 8px 24px -6px rgb(22 31 56 / 14%));
+}
+
+:where(.liquid-glass-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.liquid-glass-size-default {
+  padding: 14px 24px;
+  min-height: 44px;
+}
+
+.liquid-glass-size-sm {
+  padding: 10px 18px;
+  min-height: 44px;
+}
+
+.liquid-glass-size-lg {
+  padding: 18px 32px;
+  min-height: 52px;
+}
+
+.liquid-glass-size-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.liquid-glass-surface:focus-visible {
+  outline: 2px solid var(--primary, #5166a6);
+  outline-offset: 4px;
+}
+
+.liquid-glass-button:disabled,
+.liquid-glass-button[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* The optical layers move; text, focus rings and native hit targets do not. */
+.liquid-glass-layer {
+  pointer-events: none;
+  user-select: none;
+}
+
+.liquid-glass-glow {
+  opacity: var(--lg-glow, 0);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass-surface {
+    background: var(--lg-solid-fill, #f8f8fc);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass-layer {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass-surface {
+    background: var(--lg-solid-fill, #f8f8fc) !important;
+  }
+
+  .liquid-glass-layer {
+    display: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .liquid-glass-surface {
+    background: Canvas !important;
+    color: CanvasText !important;
+    border: 1px solid ButtonText !important;
+    box-shadow: none !important;
+  }
+
+  .liquid-glass-layer {
+    display: none !important;
+  }
+
+  .liquid-glass-surface:focus-visible {
+    outline-color: Highlight;
+  }
+}

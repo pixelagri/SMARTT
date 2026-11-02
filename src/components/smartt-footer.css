@@ -1,0 +1,135 @@
+.smartt-footer {
+  --rdf-pad: 30px;
+  position: relative;
+  z-index: 2;
+}
+.smartt-footer .rdf-frame {
+  width: min(100% - 112px, 1280px);
+}
+.smartt-footer .rdf-top {
+  grid-template-columns: minmax(0, 1.8fr) repeat(2, minmax(0, 1fr));
+  padding-block: 64px 48px;
+  gap: 40px;
+}
+.smartt-footer .rdf-logo {
+  font-family: var(--font-display);
+  font-size: clamp(86px, 8vw, 114px);
+  line-height: 0.95;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--primary);
+  min-height: 44px;
+}
+.smartt-footer .rdf-brand {
+  gap: 24px;
+}
+.footer-wordmark {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.footer-wordmark-size {
+  visibility: hidden;
+}
+.footer-wordmark-live {
+  position: absolute;
+  inset: 0;
+}
+.smartt-footer .rdf-tag {
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.4;
+  max-width: 21ch;
+  color: var(--foreground);
+}
+.smartt-footer .rdf-col h3 {
+  margin-top: 6px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.smartt-footer .rdf-col ul {
+  gap: 2px;
+}
+.smartt-footer .rdf-link {
+  min-height: 44px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.smartt-footer:focus-within .rdf-r {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition-delay: 0ms;
+}
+.smartt-footer .rdf-logo:focus-visible,
+.smartt-footer .rdf-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 5px;
+}
+
+@media (max-width: 1100px) {
+  .smartt-footer .rdf-frame {
+    width: calc(100% - 80px);
+  }
+  .smartt-footer .rdf-top {
+    gap: 28px;
+  }
+}
+@media (max-width: 760px) {
+  .smartt-footer {
+    --rdf-pad: 20px;
+  }
+  .smartt-footer .rdf-frame {
+    width: calc(100% - 40px);
+  }
+  .smartt-footer .rdf-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: 44px 28px;
+    gap: 32px 20px;
+  }
+  .smartt-footer .rdf-brand {
+    grid-column: 1 / -1;
+    gap: 20px;
+  }
+  .smartt-footer .rdf-logo {
+    font-size: 92px;
+  }
+  .smartt-footer .rdf-tag {
+    font-size: 23px;
+  }
+  .smartt-footer .rdf-link {
+    font-size: 14px;
+  }
+  .smartt-footer .rdf-col h3 {
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 370px) {
+  .smartt-footer .rdf-top {
+    column-gap: 14px;
+  }
+  .smartt-footer .rdf-logo {
+    font-size: 86px;
+  }
+  .smartt-footer .rdf-link {
+    font-size: 13px;
+  }
+}
+@media (forced-colors: active) {
+  .smartt-footer {
+    background: Canvas;
+    color: CanvasText;
+  }
+  .smartt-footer .rdf-logo,
+  .smartt-footer .rdf-tag,
+  .smartt-footer .rdf-link,
+  .smartt-footer .rdf-col h3 {
+    color: CanvasText;
+  }
+  .smartt-footer .rdf-scene {
+    display: none;
+  }
+}

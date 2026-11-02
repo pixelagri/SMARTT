@@ -1,0 +1,27 @@
+{
+  "source": "/images/menara-night/desktop/frame-000.webp",
+  "sourceSha256": "a1eea6dfa8fda879d2ea0c74cd94a911a49c10e7373a713e4caaecf075b72b37",
+  "sourceVideoSha256": "50be28d004ba0924846cfe244c88e69bcfd49e56280787da3a26aca608ff0463",
+  "operation": "Measured native night-skyline alpha; no new imagery",
+  "dimensions": {
+    "width": 1920,
+    "height": 1080
+  },
+  "skylineRows": {
+    "min": 260,
+    "max": 314
+  },
+  "searchRows": [
+    250,
+    350
+  ],
+  "colorDistanceThreshold": 12,
+  "consecutivePixels": 8,
+  "horizontalMedianPixels": 11,
+  "skyReference": {
+    "xStart": 1450,
+    "xEndExclusive": 1700,
+    "lastMeasuredRow": 300
+  },
+  "bytes": 20517
+}

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+assets/references/** -text
+assets/references/text-block-animation-reference.txt whitespace=-trailing-space
+public/fonts/SixCaps-OFL.txt whitespace=-trailing-space

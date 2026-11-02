@@ -1,0 +1,66 @@
+{
+  "project": "SMARTT 2027",
+  "authority": "../DESIGN.md",
+  "decisions": [
+    {
+      "date": "2026-10-27",
+      "decision": "Preserve MiSans Latin, Six Caps, the original Menara/Atlas source artwork and poster palette; use #4960A0 to #D9CEEC for the live opening identity."
+    },
+    {
+      "date": "2026-10-28",
+      "decision": "The header appears only after entry and remains fixed over the reading surface. Its maximum width is 1080px, with 24px outer insets and a safe-area-aware top position of at least 20px. Seven equal desktop tracks place school, programme and speakers before SMARTT, followed by practical information, language and application. The shell has a 56px desktop/tablet minimum height and a 50px Six Caps mark. Below 1000px, a maximum width of 624px and three equal tracks hold menu, mark and language switch, with 20px side insets; the application route moves into the menu. Below 600px, the shell is 54px minimum height with a 48px mark, 12px side insets and a top position of at least 14px. All interactive targets remain at least 44px high. Preserve the 100ms delay and 750ms white-gated descent. Hover/focus scrambles SMARTT once over 0.65s without moving its link or delaying return."
+    },
+    {
+      "date": "2026-10-28",
+      "decision": "The opening balances a quiet two-line “École thématique / 2027” label at the top left with the shared FR/EN switch at the top right. English reads “Thematic school / 2027”. Safe-area-aware insets and responsive text preserve the artwork on phones and tablets. This utility row becomes hidden and inert during progression and reverse playback, returning only with the landing scene. Language changes update copy and metadata without restarting or rebuilding the player. Preserve gradient SMARTT/MARRAKESH scrambling, satellite drift, frame-zero reflection movement and contextual entry/pause controls."
+    },
+    {
+      "date": "2026-10-27",
+      "decision": "Temporarily lock page scrolling for the intro; wheel, swipe and keyboard scrub the same frame sequence the button autoplays. Render the final source frame and exact-white overlay, then let white paint before mounting content or revealing navigation. Restore native scrolling afterward. Preserve keyboard skip and failed-asset entry through the same white handoff."
+    },
+    {
+      "date": "2026-10-27",
+      "decision": "The current sequence retains all 144 native frames of the user-supplied six-second, 24fps video; forward autoplay targets 4.8 seconds of active progress. Preserve desktop/mobile exports, nearest-native-frame presentation without alpha blending, bounded decoding and source provenance. The generation model is unknown; earlier artwork captures and Higgsfield rejections are historical."
+    },
+    {
+      "date": "2026-10-27",
+      "decision": "Use 0.4s power3.out scroll response. The responsive frame-0 idle plate and ready opaque canvas share the same cover/crop and framing plane; do not dissolve different landscapes. The initial shared 18%-height offset settles over the first 20% of progress. A native video skyline alpha mask clips only the title; original artwork fills the upper sky gap. Font-ready identity scrambling uses 1.15s transitions and 2.3s readable holds; pause freezes the existing timeline."
+    },
+    {
+      "date": "2026-10-27",
+      "decision": "Intro motion, navbar arrival and the selected reading-text block wipes run by default for every system preference, as explicitly requested. No enable step or stored consent is required. Preserve ambient pause, hidden-page suspension, keyboard skip and ordinary hover/switch/disclosure reduced-motion fallbacks. Keep ordinary AbortController with cleaned-up per-request timeout/parent-abort wiring."
+    },
+    {
+      "date": "2026-10-27",
+      "decision": "Apply block wipes throughout information text and footer: prepare targets before paint, split lazily near the viewport after fonts or a 1.5s fallback, cover for 0.48s, reveal text only while covered, hold 0.025s, then retract for 0.48s. Use 0.16s initial delay and capped staggering. Preserve native semantics, focused-control visibility and cleanup; do not use a global page fade."
+    },
+    {
+      "date": "2026-10-28",
+      "decision": "Navbar SMARTT and footer home links return through a 280ms white cover, then play the native 1920 × 1080 return.mp4 at 60fps for 2.4 seconds. Presented video frames drive framing through requestVideoFrameCallback, mapping media time over duration minus 1/60 second so the final native frame reaches exact opening progress. Prepare canvas frame zero beneath the opaque video; after video completion and canvas readiness, transfer the same crop without an image crossfade, flash or geometry jump. If native playback fails, use the bounded canvas return with a 2.4-second active-progress target, a maximum three-native-frame step and painted-frame pacing. Hide content/navigation during return, retain language, restore ambient motion and usable entry controls/focus, and keep recovery and keyboard skip. Preserve the existing reading-arrival guard and 10–20px title lift."
+    },
+    {
+      "date": "2026-10-28",
+      "decision": "Restore native 1080p frame and skyline-mask resolution: desktop WebP q90 (14,370,336 bytes), mobile q85 (11,307,140 bytes). Native reverse MP4 is 3,929,735 bytes. Use source-bounded canvas resolution with DPR up to 2, 8 desktop / 6 mobile decoded bitmaps and a bounded 20MiB compressed-Blob cache between entry/return. Frame presentation owns camera framing; restored water fades in over 240ms."
+    },
+    {
+      "date": "2026-10-28",
+      "decision": "Forward button playback uses a 4.8-second active-progress clock, waits for each requested frame to paint and advances by at most three native frames per step. Slow decoding can extend elapsed time instead of skipping ahead. Button intent immediately pauses title, satellite and water ambient motion, including while preparing the decode runway. Manual wheel/touch/keyboard following retains the 0.4-second GSAP response; native reverse playback remains 2.4 seconds."
+    },
+    {
+      "date": "2026-10-28",
+      "decision": "The supplied Tahoe component supplies actual edge refraction in Chromium and a frosted fallback in WebKit/Firefox. Its generated lens/rim and pointer glow sit behind the real text. Interactive press/release springs settle and stop; hosts, hit targets and text do not transform. Maps and caches are bounded, with resize/unmount cleanup. Reduced motion, reduced transparency, forced colours and unsupported effects have explicit fallbacks. The shared material covers navigation, the language switch, scene controls, application/menu actions and native FAQ summary controls; ordinary reading text links retain their existing appearance. Shared switch 80 × 44px with 36px thumb; FAQ summaries 16px radius and 12px 16px padding; application actions retain white text on SMARTT blue."
+    },
+    {
+      "date": "2026-10-29",
+      "decision": "Committee preview: SMARTT-27, formal opening title/facts/institutional logos, exact Découvrir & Candidater entry label. Keep cinematic intro. Optional supplied photograph behind school headline only via banner=photo. Add subtle pointer grid and supplied dither-ridge footer in existing palette/fonts; use bounded rendering and offscreen suspension. Preserve baseline tag and main until composition selected."
+    },
+    {
+      "date": "2026-10-29",
+      "decision": "Follow-up review: glass host/partner capsules; reserved disabled future theme control; blue formal-title emphasis; contextual entry rim and arrow cue. The reading grid scrolls with the document and aligns to common content rails/columns, using one pattern and 32 pointer cells. Disclosures are opaque. The optional photo shares the heading wipe. Restore source footer motion defaults and begin ridge reveal at scene visibility, with bounded painting and hidden/offscreen/reduced-motion safeguards. Preserve public main/checkpoint."
+    },
+    {
+      "date": "2026-10-29",
+      "decision": "Restore full supplied-footer interaction: seven ridges, explicitly illustrative crest readout, pointer mist clearing/parallax, short tap/click gust and keyboard exploration. Reduced motion retains static input-driven responses without ambient drift or parallax. Keep native touch scrolling, offscreen suspension, bounded rendering and all existing navigation."
+    }
+  ]
+}

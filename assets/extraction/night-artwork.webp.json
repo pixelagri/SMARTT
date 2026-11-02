@@ -1,0 +1,6 @@
+{
+  "source": "user-provided-night-artwork",
+  "origin": "assets/motion/menara-night-artwork.jpg",
+  "sha256": "4da39831b8e90900f193188b93c726c449d4ba0d5a67caab1d60636ef715afef",
+  "operation": "WebP quality 96; original dimensions; used only as the upper-sky filler, never a second landscape over the video plate."
+}
