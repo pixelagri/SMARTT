@@ -564,25 +564,6 @@ export function MenaraHero({
           aria-hidden={moving || returning}
           inert={moving || returning}
         >
-          <p className="intro-school-name">
-            {language === "fr" ? (
-              <>
-                Observations et méthodes avancées pour un meilleur suivi des{" "}
-                <strong>ressources en eau</strong> par <strong>télédétection spatiale.</strong>
-              </>
-            ) : (
-              <>
-                Observations and advanced methods for improved{" "}
-                <strong>water resource monitoring</strong> through{" "}
-                <strong>satellite remote sensing.</strong>
-              </>
-            )}
-          </p>
-          <div className="intro-event-facts">
-            <p>{language === "fr" ? "4–7 janvier 2027" : "4–7 January 2027"}</p>
-            <p>FSTG Marrakech</p>
-            <span>{language === "fr" ? "Participation gratuite" : "Free participation"}</span>
-          </div>
           <LiquidGlass appearance={theme} asChild material="regular" refraction={12}>
             <div className="intro-partners">
               <OrganizationLink organization="uca" language={language}>
@@ -595,6 +576,17 @@ export function MenaraHero({
               </OrganizationLink>
               <OrganizationLink organization="cnrs" language={language}>
                 <img src={organizationLogo("cnrs", theme)} width="100" height="100" alt="CNRS" />
+              </OrganizationLink>
+              <OrganizationLink organization="meteo-france" language={language}>
+                <img
+                  src={organizationLogo("meteo-france", theme)}
+                  width="206"
+                  height="100"
+                  alt="Météo-France"
+                />
+              </OrganizationLink>
+              <OrganizationLink organization="cnes" language={language}>
+                <img src={organizationLogo("cnes", theme)} width="240" height="100" alt="CNES" />
               </OrganizationLink>
             </div>
           </LiquidGlass>
@@ -625,11 +617,35 @@ export function MenaraHero({
           )}
           <WaterReflection active={ambient} directory={directory} />
         </div>
-        <div className="identity-plane" aria-hidden="true">
-          <div className="landscape-camera">
-            <div className="place-title">
-              <span ref={title}>MARRAKESH</span>
-            </div>
+        <div
+          className="identity-plane"
+          data-visible={!moving && !returning}
+          aria-hidden={moving || returning}
+        >
+          <p className="intro-school-type">
+            {language === "fr" ? "École thématique" : "Thematic school"}
+          </p>
+          <div className="place-title" aria-hidden="true">
+            <span ref={title}>MARRAKESH</span>
+          </div>
+          <p className="intro-school-name">
+            {language === "fr" ? (
+              <>
+                Observations et méthodes avancées pour un meilleur suivi des{" "}
+                <strong>ressources en eau</strong> par <strong>télédétection spatiale.</strong>
+              </>
+            ) : (
+              <>
+                Observations and advanced methods for improved{" "}
+                <strong>water resource monitoring</strong> through{" "}
+                <strong>satellite remote sensing.</strong>
+              </>
+            )}
+          </p>
+          <div className="intro-event-facts">
+            <p>{language === "fr" ? "4–7 janvier 2027" : "4–7 January 2027"}</p>
+            <p>FSTG Marrakech</p>
+            <span>{language === "fr" ? "Participation gratuite" : "Free participation"}</span>
           </div>
         </div>
         <div className="satellite-orbit" aria-hidden="true">

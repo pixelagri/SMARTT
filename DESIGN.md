@@ -435,3 +435,20 @@ The opening glass capsule now pairs FST with the supplied proportional L3G mark;
 The organising committee is an open editorial roster on the existing grid: three faculty/researcher columns on desktop, two on tablets, one on phones; doctoral names use four/two columns and one shared L3G affiliation. MiSans names use the normal foreground; smaller affiliations use the existing secondary colour. Keep the established reading-text reveal. Coordination remains a separate quiet pending item.
 
 The daylight entry uses a continuous monotone source-phase map to align its approach/door/light milestones with the night film. Both use the existing 4.8-second active-progress clock, native HD frames and exact-white gate. This does not change the 2.4-second native return or opening composition.
+
+
+## Opening and content revision — 3 November 2026
+
+The current user request moves the live gradient Six Caps identity in front of the mountains, without the skyline mask. A MiSans thematic-school label sits above it, with the supporting scientific description and dates below; the image and native film remain unchanged. The opening partner capsule now includes UCA, CNRS, Météo-France and CNES. L3G remains beside FST at the top but is omitted from the institutional footer. The school reading area uses the new context/objectives heading and four paragraphs in two balanced desktop columns, stacked in reading order on phones. Committee navigation preserves the shared moving selection and centered wordmark. These decisions supersede earlier descriptions of a masked identity or four opening logos.
+
+Short, narrow panes use height-led title sizing and tighter copy spacing to keep the entry action separate from the dates and partner capsule. The desktop navbar balances flexible link groups around its centered mark, with a drawer at 1100px and below. The smooth journey follows its destination through a bounded 1.8-second text-reveal cleanup window; manual input still interrupts immediately.
+
+The Impeccable detector's gradient warning is intentional: the opening blue/lavender lettering is an explicit user requirement. Its palette/type/radius advisories reflect the established bespoke glass and responsive typography documented here; they do not justify replacing that approved visual system.
+
+## Latest readability and navigation alignment
+
+Paragraphs throughout the reading sections are justified, with manual hyphenation, natural word wrapping and a natural final line. Nonfinal split lines keep justified last-line alignment during the existing wipe; native paragraph markup is still restored afterward. Plain paragraphs preserve literal-hyphen wrapping during SplitText measurement so compound words keep identical line breaks on narrow phones; overflow wrapping protects long tokens. The opening description uses justification with a centered final line. Headings and navigation labels retain their existing alignment.
+
+The live opening identity has a noninteractive backdrop strip: white at 20% alpha by day, #020927 at 20% alpha by night, softened by a 20px Gaussian blur. The pseudo-element sits behind text inside the identity layer so it disappears with the same entry/return sequence. Forced-colour mode omits it.
+
+SMARTT-27 is now the far-left navbar item in both visual and keyboard order. Desktop places all five section links after it in a continuous row, then language/theme controls and the application button. Compact layouts place the menu after the brand with switches to its right, preserving 44px controls and the existing descending drawer. This supersedes centered-brand rules above.

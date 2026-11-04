@@ -17,6 +17,7 @@ const labels = {
     school: "L’école",
     programme: "Programme",
     speakers: "Intervenants",
+    committee: "Comité",
     practical: "Infos pratiques",
     apply: "Candidater",
     navigation: "Navigation principale",
@@ -27,6 +28,7 @@ const labels = {
     school: "The school",
     programme: "Programme",
     speakers: "Speakers",
+    committee: "Committee",
     practical: "Practical info",
     apply: "Apply",
     navigation: "Main navigation",
@@ -60,6 +62,7 @@ export function NavBar({
     { id: "ecole", name: t.school },
     { id: "programme", name: t.programme },
     { id: "intervenants", name: t.speakers },
+    { id: "comite", name: t.committee },
     { id: "infos", name: t.practical },
   ]
   const scrambleWordmark = () => {
@@ -103,7 +106,7 @@ export function NavBar({
         setMenuOpen(false)
     }
     const resize = () => {
-      if (window.innerWidth >= 1000) setMenuOpen(false)
+      if (window.innerWidth >= 1101) setMenuOpen(false)
     }
     window.addEventListener("keydown", dismiss)
     window.addEventListener("pointerdown", outside)
@@ -136,29 +139,6 @@ export function NavBar({
       <LiquidGlass appearance={theme} asChild material="regular" refraction={14}>
         <nav className="glass-header" aria-label={t.navigation}>
           <NavSelection activeId={activeId} language={language} enabled={visible} />
-          <div className="header-left">
-            <div className="desktop-links">{links.slice(0, 3).map(navLink)}</div>
-            <LiquidGlassButton
-              appearance={theme}
-              asChild
-              material="clear"
-              refraction={6}
-              interactive
-            >
-              <button
-                ref={menuButton}
-                className="menu-button"
-                type="button"
-                aria-label={menuOpen ? t.close : t.menu}
-                aria-expanded={menuOpen}
-                aria-controls="mobile-navigation"
-                onClick={() => setMenuOpen(!menuOpen)}
-              >
-                {menuOpen ? <X size={21} /> : <Menu size={21} />}
-                <span className="menu-label">Menu</span>
-              </button>
-            </LiquidGlassButton>
-          </div>
           <a
             className="header-wordmark"
             href="#accueil"
@@ -185,8 +165,31 @@ export function NavBar({
               SMARTT-27
             </span>
           </a>
+          <div className="header-sections">
+            <div className="desktop-links">{links.slice(0, 3).map(navLink)}</div>
+            <div className="desktop-practical">{links.slice(3).map(navLink)}</div>
+            <LiquidGlassButton
+              appearance={theme}
+              asChild
+              material="clear"
+              refraction={6}
+              interactive
+            >
+              <button
+                ref={menuButton}
+                className="menu-button"
+                type="button"
+                aria-label={menuOpen ? t.close : t.menu}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-navigation"
+                onClick={() => setMenuOpen(!menuOpen)}
+              >
+                {menuOpen ? <X size={21} /> : <Menu size={21} />}
+                <span className="menu-label">Menu</span>
+              </button>
+            </LiquidGlassButton>
+          </div>
           <div className="header-right">
-            <div className="desktop-practical">{navLink(links[3])}</div>
             <div className="header-utilities">
               <LanguageSwitch language={language} onLanguageChange={onLanguageChange} />
               <ThemeSwitch language={language} />

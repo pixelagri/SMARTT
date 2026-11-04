@@ -2,7 +2,9 @@
 
 <!-- impeccable:product-schema 1 -->
 
-Latest update, 30 October 2026: the authentic L3G colour/white logos are now present beside FST and in the institutional footer. All 20 supplied organising-committee members are published with bilingual group labels/affiliations. The user confirmed that coordination is covered by this committee, so the separate Coordination section is omitted. Daylight entry camera/door phases now align with the accepted night sequence on the shared 4.8-second clock. Native image quality, white handoff and 2.4-second return are preserved. The user approved this final version for handoff on `main`, preserved at `handoff-2026-10-30`; see `docs/handoff.md`.
+Latest update, 3 November 2026: foreground opening identity and thematic-school label; Météo-France/CNES opening logos; the supplied context/objectives in both languages; a 15 December 2026 application deadline; January dates with 2027; direct Committee navigation; 21 committee members including Anas CHARBAOUI; L3G retained in the opening only. The accepted 30 October version remains tagged, and the new revision is pushed to main for local review.
+
+Previous update, 30 October 2026: the authentic L3G colour/white logos are now present beside FST and in the institutional footer. All 20 supplied organising-committee members are published with bilingual group labels/affiliations. The user confirmed that coordination is covered by this committee, so the separate Coordination section is omitted. Daylight entry camera/door phases now align with the accepted night sequence on the shared 4.8-second clock. Native image quality, white handoff and 2.4-second return are preserved. The user approved this final version for handoff on `main`, preserved at `handoff-2026-10-30`; see `docs/handoff.md`.
 
 Updated 28 October 2026 with the approved opening utility row, smaller navbar, wordmark feedback and supplied glass material, retaining the native-detail exports, faster return and reading-text animation. This record describes the current product; the visual system is in `DESIGN.md` and the homepage contract is in `docs/homepage-surface.md`.
 
@@ -25,7 +27,7 @@ Second-year Master's and engineering students, doctoral students, researchers an
 
 ## Product Purpose
 
-Present SMARTT 2027, the thematic school on observing water from space, and help visitors evaluate participation. The Menara–Atlas experience establishes place and identity; readable scientific and practical content supports the decision. The application section explains preparation and the 1 December 2026 deadline, then links to the organiser's public Google Form.
+Present SMARTT 2027, the thematic school on observing water from space, and help visitors evaluate participation. The Menara–Atlas experience establishes place and identity; readable scientific and practical content supports the decision. The application section explains preparation and the 15 December 2026 deadline, then links to the organiser's public Google Form.
 
 ## Positioning
 
@@ -38,7 +40,7 @@ The source materials connect satellite remote sensing, the water cycle, water re
 - The user authorised full local implementation and the 27 October 2026 refinement: a clean animated landscape, the gated approach → lower-door opening → white-light sequence, and a smaller unified centered glass header revealed after entry.
 - The user then supplied `Door_opens_with_white_light_9b67ae4b_1080p.mp4` and authorised a faster, smoother intro and SMARTT/MARRAKESH scramble within the same visual system.
 - The user-pinned poster, landscape and refined header settle the visual direction. The approved header has seven equal desktop tracks and a 50px Six Caps mark in one shared glass capsule. The 28 October refinement adds the selected “École thématique / 2027” opening label opposite a language switch and the supplied Tahoe glass material, without replacing the identity.
-- The user authorised the 28 October content update: 4–7 January 2027, FSTG Marrakech at Cadi Ayyad University, in person; application deadline 1 December 2026; and the supplied Google Form's verified public respondent URL. Room, fees, support and public contact remain pending. `docs/content-follow-up.md` records remaining organiser questions and the form's stale deadline.
+- The user authorised the 28 October content update: 4–7 January 2027, FSTG Marrakech at Cadi Ayyad University, in person; application deadline 15 December 2026; and the supplied Google Form's verified public respondent URL. Room, fees, support and public contact remain pending. `docs/content-follow-up.md` records remaining organiser questions and the form's stale deadline.
 - The source-backed programme and speaker topics remain visibly provisional. Institutional relationship wording requires organiser confirmation before public launch.
 - The page retains `noindex, nofollow` while publication facts are unresolved. Client-side language changes update document language, title and description; this is not server-rendered localisation.
 

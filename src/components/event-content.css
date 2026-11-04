@@ -42,7 +42,25 @@
 }
 .event-content p {
   margin: 0;
-  text-wrap: pretty;
+  text-align: justify;
+  text-align-last: start;
+  text-wrap: wrap;
+  /* Keep native wrapping identical to SplitText's word-based line measurement. */
+  hyphens: manual;
+  overflow-wrap: break-word;
+}
+/* Split lines remain justified until the wipe restores the original paragraph. */
+.event-content p .text-reveal-line:not(:last-child) {
+  text-align-last: justify;
+}
+.event-content p .text-reveal-line:last-child {
+  text-align-last: start;
+}
+.smartt-footer .rdf-tag {
+  text-align: justify;
+  text-align-last: start;
+  text-wrap: wrap;
+  hyphens: auto;
 }
 .event-content
   :where(
@@ -139,13 +157,6 @@
   font-size: clamp(42px, 5.3vw, 76px);
   max-width: 19ch;
 }
-.school-section p.school-full-name {
-  max-width: 74ch;
-  margin-top: 32px;
-  font-size: 18px;
-  line-height: 1.65;
-  color: #516078;
-}
 .school-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -176,9 +187,9 @@
 }
 .school-introduction {
   grid-column: 1 / 13;
-  font-size: clamp(20px, 2vw, 27px);
-  line-height: 1.55;
-  max-width: 37ch;
+  font-size: 18px;
+  line-height: 1.75;
+  max-width: 60ch;
 }
 .school-supporting {
   grid-column: 15 / -1;
@@ -186,18 +197,14 @@
 }
 .school-summary {
   font-size: 18px;
-  line-height: 1.65;
+  line-height: 1.75;
+}
+.school-body-grid p + p {
+  margin-top: 24px;
 }
 .school-supporting .event-text-link {
   margin-top: 26px;
   color: var(--primary);
-}
-.school-supporting p.school-organization-note {
-  margin-top: 44px;
-  max-width: 55ch;
-  font-size: 14px;
-  line-height: 1.65;
-  color: #516078;
 }
 .programme-section {
   border-top: 1px solid #d9d7f0;
@@ -443,6 +450,7 @@
   font-size: 13px;
 }
 .committee-section {
+  scroll-margin-top: 110px;
   margin-top: 56px;
   padding-top: 36px;
   border-top: 1px solid #d9d7f0;
@@ -838,10 +846,6 @@ html[data-theme="dark"] .application-form-link:is(:hover, :focus-visible) {
   .school-body-grid {
     margin-top: 35px;
   }
-  .school-section p.school-full-name {
-    margin-top: 24px;
-    font-size: 16px;
-  }
   .school-facts {
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
@@ -855,14 +859,10 @@ html[data-theme="dark"] .application-form-link:is(:hover, :focus-visible) {
   }
   .school-introduction {
     max-width: 100%;
-    font-size: 20px;
+    font-size: 16px;
   }
   .school-summary {
     font-size: 16px;
-  }
-  .school-supporting p.school-organization-note {
-    margin-top: 32px;
-    font-size: 13px;
   }
   .programme-summary {
     font-size: 16px;

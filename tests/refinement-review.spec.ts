@@ -22,9 +22,9 @@ for (const viewport of [
     await page.evaluate(() => document.fonts.ready)
     await expect(page.locator(".intro-host")).toHaveClass(/liquid-glass-surface/)
     await expect(page.locator(".intro-partners")).toHaveClass(/liquid-glass-surface/)
-    await expect(page.locator(".intro-host img")).toHaveCount(1)
+    await expect(page.locator(".intro-host img")).toHaveCount(2)
     await expect(page.locator(".intro-edition")).toHaveCount(0)
-    await expect(page.locator(".intro-partners img")).toHaveCount(2)
+    await expect(page.locator(".intro-partners img")).toHaveCount(4)
     const theme = page.locator(".intro-controls .theme-switch")
     await expect(theme).toBeEnabled()
     await expect(theme).toHaveAttribute("aria-checked", "false")
@@ -154,7 +154,9 @@ test("photograph reveals through an intermediate cover before settling behind th
   expect(samples.some((sample) => sample.opacity === 0)).toBe(true)
   expect(samples.some((sample) => sample.scale > 0.1 && sample.scale < 0.9)).toBe(true)
   expect(samples.some((sample) => sample.opacity === 1)).toBe(true)
-  await expect(page.locator("#school-heading")).toContainText("L’eau nous relie.")
+  await expect(page.locator("#school-heading")).toContainText(
+    "Contexte et objectifs de l’école SMARTT-27",
+  )
 })
 
 test("programme and FAQ disclosures have solid surfaces while their native controls work", async ({

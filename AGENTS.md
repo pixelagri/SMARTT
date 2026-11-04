@@ -7,7 +7,7 @@ This is the working repository for the SMARTT 2027 event website. All implementa
 - French is primary; maintain English parity.
 - Keep original desktop PSDs and synced ChatGPT project sources unchanged. Extract owned copies only.
 - The user approved full implementation on 27 October 2026, including the centered SMARTT glass header and Menara approach/lower-door/white-light sequence.
-- Dates and venue are now 4–7 January 2027 at FSTG Marrakech, Université Cadi Ayyad, in person. The application deadline is 1 December 2026; the authorised public Google Form URL is in src/lib/event-details.ts. Keep unknown room, fees, accommodation, contact and final session assignments explicit. Never invent them. See docs/content-follow-up.md for source status and unresolved organiser questions.
+- Dates and venue are now 4–7 January 2027 at FSTG Marrakech, Université Cadi Ayyad, in person. The application deadline is 15 December 2026; the authorised public Google Form URL is in src/lib/event-details.ts. Keep unknown room, fees, accommodation, contact and final session assignments explicit. Never invent them. See docs/content-follow-up.md for source status and unresolved organiser questions.
 - Use React, TypeScript, Vite, Tailwind and shadcn-compatible src/components/ui paths. No backend is required.
 - Keep native anchors, visible focus, reduced-motion and transparency fallbacks. The user explicitly requested a gated introductory sequence: wheel/touch/keyboard scrub it without document movement, or an arrow plays it. Restore native scrolling after the actual final white frame; keep the accessible skip route.
 - The navbar stays hidden/inert until exact white has painted. Its compact glass capsule uses evenly spaced sections and an integrated centered SMARTT logo; it descends over 750ms after a 100ms delay. Reading text uses the chosen cover/reveal/retract block wipes, prepared before paint and lazily split near the viewport, without a global content fade.
@@ -123,3 +123,13 @@ Both entry modes retain the 4.8-second active-progress target. Match daylight ca
 ## Final handoff — 30 October 2026
 
 The user approved the final version, requested it on GitHub for haytamelyo to deploy, and requested removal of all SMARTT Vercel deployments. This supersedes the earlier review-only/no-main restriction. Keep all checkpoint tags; fast-forward main to the accepted review plus documentation, preserve a handoff-2026-10-30 tag, and do not publish a new deployment. The old Vercel Git connection is disconnected to prevent automatic builds. See docs/handoff.md. The separate Coordination section is removed in both languages.
+
+## Content and opening update — 3 November 2026
+
+The user authorised updates on main and a GitHub push, followed by local preview only. Keep handoff-2026-10-30 unchanged; no Vercel deployment is requested. Live SMARTT-27/MARRAKESH lettering is now in front of the mountains, with the bilingual thematic-school label and supporting copy below. This supersedes the earlier title skyline mask. Keep the existing native entry/return timings and white handoff. Add Météo-France/CNES to the opening partner group; L3G remains beside FST but is omitted from the institutional footer.
+
+Use the supplied four-paragraph context and objectives in French with equivalent English, the headings Au programme/Programme and Intervenants/Speakers. Every January date includes 2027. The new application deadline is 15 December 2026 everywhere, including metadata/no-script content; the external form still needs organiser verification. The Comité/Committee navigation links directly to #comite with the existing scroll/selection animation. Add Anas CHARBAOUI with FST/UCA Marrakech affiliation (13 faculty, eight doctoral researchers). Preserve other names and pending facts.
+
+## Latest readability and navbar refinement
+
+The user now requests justified section paragraphs and a far-left SMARTT-27 navbar logo. These override the earlier centered-logo layout. Keep the brand first in DOM/keyboard order, followed by section links (the menu on compact widths), switches and application action. Preserve the scramble, cinematic return and sliding active selection. Justify body paragraphs with a natural final line and keep that alignment through text-wipe splitting/restoration. Opening copy uses a centered final line. Behind the opening text, use a softly blurred white strip at 20% alpha in light mode and #020927 at 20% alpha in dark mode; it must follow the identity's entry/return visibility and never intercept pointer input.

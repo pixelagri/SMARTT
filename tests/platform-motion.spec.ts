@@ -190,12 +190,11 @@ test("pointer or touch entry plays the film then preserves responsive navigation
   const wordmark = await page.locator(".header-wordmark").boundingBox()
   expect(header).not.toBeNull()
   expect(wordmark).not.toBeNull()
-  expect(Math.abs(wordmark!.x + wordmark!.width / 2 - page.viewportSize()!.width / 2)).toBeLessThan(
-    2,
-  )
+  expect(wordmark!.x - header!.x).toBeGreaterThanOrEqual(4)
+  expect(wordmark!.x - header!.x).toBeLessThanOrEqual(10)
   await page.getByRole("switch", { name: "Version anglaise", exact: true }).click()
   await expect(page.locator("html")).toHaveAttribute("lang", "en")
-  if (page.viewportSize()!.width < 1000) {
+  if (await page.locator(".menu-button").isVisible()) {
     await page.getByRole("button", { name: "Open menu", exact: true }).click()
     await expect(page.locator("#mobile-navigation")).toBeVisible()
     await page.screenshot({ path: testInfo.outputPath("english-menu.png") })
@@ -206,7 +205,7 @@ test("pointer or touch entry plays the film then preserves responsive navigation
   await expect(page).toHaveURL(/lang=en.*#programme$/)
   await expect(page.locator("html")).not.toHaveAttribute("data-section-scrolling", "true")
   await page.locator(".event-footer").scrollIntoViewIfNeeded()
-  await expect(page.locator(".footer-institutions img")).toHaveCount(6)
+  await expect(page.locator(".footer-institutions img")).toHaveCount(5)
   await expect
     .poll(() =>
       page

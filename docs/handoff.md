@@ -1,6 +1,8 @@
 # Deployment handoff — 30 October 2026
 
-The user approved the final website after removal of the redundant Coordination section. Application source corresponds to commit `432a372ef97333d86714cf4110507364e4b5b027`; subsequent handoff changes only update documentation. The final main branch and annotated `handoff-2026-10-30` tag are the starting points for deployment. Older checkpoint tags and the review branch remain available.
+Update, 3 November 2026: `main` now includes the user’s further content/navigation/opening revisions. The `handoff-2026-10-30` tag continues to preserve the earlier accepted version exactly. Use current `main` for the latest content; deployment remains Haytam’s responsibility.
+
+The original 30 October handoff followed removal of the redundant Coordination section. That snapshot's application source corresponds to commit `432a372ef97333d86714cf4110507364e4b5b027` and is preserved by the annotated `handoff-2026-10-30` tag. Current `main` includes the further 3 November revisions. Older checkpoint tags and the review branch remain available.
 
 ## For Haytam
 

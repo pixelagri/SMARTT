@@ -38,8 +38,8 @@ export default function App() {
       ?.setAttribute(
         "content",
         language === "fr"
-          ? "SMARTT-27 : télédétection spatiale et ressources en eau, du 4 au 7 janvier 2027 à la FSTG de Marrakech. Participation gratuite. Candidatures jusqu’au 1er décembre 2026."
-          : "SMARTT-27: satellite remote sensing and water resources, 4–7 January 2027 at FSTG Marrakech. Free participation. Application deadline: 1 December 2026.",
+          ? "SMARTT-27 : télédétection spatiale et ressources en eau, du 4 au 7 janvier 2027 à la FSTG de Marrakech. Participation gratuite. Candidatures jusqu’au 15 décembre 2026."
+          : "SMARTT-27: satellite remote sensing and water resources, 4–7 January 2027 at FSTG Marrakech. Free participation. Application deadline: 15 December 2026.",
       )
     const url = new URL(window.location.href)
     if (language === "en") url.searchParams.set("lang", "en")

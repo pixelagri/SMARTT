@@ -107,22 +107,20 @@ const speakers = [
 
 const copy = {
   fr: {
-    schoolTitle: "L’eau nous relie.\nL’espace nous éclaire.",
-    schoolName:
-      "SMARTT-27 — Observations et méthodes avancées pour un meilleur suivi des ressources en eau par télédétection spatiale.",
-    schoolIntro:
-      "Face au changement climatique et aux sécheresses récurrentes, mieux comprendre les ressources en eau devient essentiel. La télédétection spatiale permet de suivre la pluie, la neige, les cours d’eau et les milieux naturels à différentes échelles.",
-    schoolBody:
-      "Du 4 au 7 janvier 2027, SMARTT-27 réunit à Marrakech conférences, échanges avec des experts et ateliers pratiques pour développer les compétences en observation spatiale et en exploitation des données satellitaires.",
-    schoolNote:
-      "Une école thématique organisée par la Faculté des Sciences et Techniques de Marrakech de l’Université Cadi Ayyad, en collaboration avec Météo-France, le CNES et le CNRS.",
+    schoolTitle: "Contexte et objectifs de l’école SMARTT-27",
+    schoolParagraphs: [
+      "Face aux changements climatiques, à la récurrence des sécheresses et à la pression croissante sur les ressources en eau, le développement de méthodes innovantes pour observer, comprendre et anticiper les dynamiques hydrologiques constitue un enjeu scientifique et opérationnel majeur. La télédétection spatiale offre aujourd’hui des possibilités considérables pour le suivi des composantes du cycle de l’eau, notamment la pluie, la neige, les cours d’eau, les réservoirs et les milieux naturels, à différentes échelles spatiales et temporelles.",
+      "Les progrès récents des missions satellitaires, ainsi que le développement des méthodes de traitement d’images, de fusion multi-capteurs et d’intelligence artificielle, ouvrent de nouvelles perspectives pour l’estimation des variables hydrologiques et environnementales.",
+      "Dans ce contexte, l’École thématique SMARTT 2027, organisée par la Faculté des Sciences et Techniques de l’Université Cadi Ayyad, en partenariat avec Météo-France et le CNES, vise à proposer une formation scientifique et technique de haut niveau, combinant apports théoriques, présentations d’experts internationaux et ateliers pratiques.",
+      "L’objectif général de SMARTT 2027 est de renforcer les compétences en observation spatiale et en exploitation avancée des données satellitaires pour le suivi des ressources en eau et des systèmes environnementaux.",
+    ],
     schoolLink: "Explorer le programme",
     facts: [
       { label: "Dates", value: "4–7 janvier 2027" },
       { label: "Lieu", value: "FSTG Marrakech · Université Cadi Ayyad" },
-      { label: "Candidatures jusqu’au", value: "1er décembre 2026" },
+      { label: "Candidatures jusqu’au", value: "15 décembre 2026" },
     ],
-    programTitle: "Du signal satellite\naux enjeux de terrain.",
+    programTitle: "Au programme",
     programIntro:
       "Comprendre la mesure, traiter les données, puis les confronter aux questions de l’eau et de l’environnement.",
     themes: [
@@ -167,31 +165,31 @@ const copy = {
       "Programme préliminaire. Le détail des interventions et l’attribution des ateliers seront précisés. Les horaires sont indiqués en heure locale de Marrakech.",
     agenda: [
       {
-        date: "Lundi 4 janvier",
+        date: "Lundi 4 janvier 2027",
         hours: "14 h–18 h · Accueil dès 13 h",
         title: "Introduction et observations",
         body: "Accueil des participants, ouverture de l’école et enjeux de la gestion de l’eau. Présentation des missions satellitaires et des portails de données, démonstrations, puis vérification des accès, des comptes et de l’environnement Python.",
       },
       {
-        date: "Mardi 5 janvier",
+        date: "Mardi 5 janvier 2027",
         hours: "9 h–18 h",
         title: "De la mesure à la variable physique",
         body: "Présentations et démonstrations sur les observations SAR, optiques et hyperspectrales, ainsi que sur les produits SWOT et MTG. L’après-midi est consacré à l’accès aux données, à leur préparation et au partage des premiers résultats.",
       },
       {
-        date: "Mercredi 6 janvier",
+        date: "Mercredi 6 janvier 2027",
         hours: "9 h–18 h",
         title: "Méthodes et cas d’usage",
         body: "Détection de la neige et des zones d’eau, segmentation, fusion d’observations et démélange spectral. Applications à l’hydrologie, à la biodiversité et à la modélisation, avec des approches d’apprentissage automatique et des ateliers pratiques.",
       },
       {
-        date: "Jeudi 7 janvier",
+        date: "Jeudi 7 janvier 2027",
         hours: "9 h–13 h",
         title: "Ateliers, restitutions et perspectives",
         body: "Poursuite des ateliers, échanges sur la pérennisation des outils et présentation des résultats. La matinée se termine par une discussion sur les perspectives et la clôture de l’école.",
       },
     ],
-    speakersTitle: "Des savoirs\nqui se rencontrent.",
+    speakersTitle: "Intervenants",
     speakersIntro:
       "Des échanges entre observation spatiale, hydrologie, mathématiques et écologie.",
     provisional:
@@ -206,7 +204,7 @@ const copy = {
     year: "4–7 janvier 2027",
     dateLabel: "Dates",
     dateNote:
-      "École en présentiel. Accueil le lundi 4 janvier dès 13 h ; clôture le jeudi 7 janvier à 13 h.",
+      "École en présentiel. Accueil le lundi 4 janvier 2027 dès 13 h ; clôture le jeudi 7 janvier 2027 à 13 h.",
     faqs: [
       {
         question: "À qui s’adresse l’école ?",
@@ -216,7 +214,7 @@ const copy = {
       {
         question: "Comment candidater ?",
         answer:
-          "Remplissez le formulaire de candidature au plus tard le 1er décembre 2026. Préparez un CV court et une présentation de votre motivation. Le nombre de places est limité.",
+          "Remplissez le formulaire de candidature au plus tard le 15 décembre 2026. Préparez un CV court et une présentation de votre motivation. Le nombre de places est limité.",
       },
       {
         question: "Faut-il apporter un ordinateur ?",
@@ -244,28 +242,26 @@ const copy = {
     applicationBody:
       "Développez vos compétences en télédétection des ressources en eau, échangez avec les experts et mettez les méthodes en pratique. La participation est gratuite, sur candidature, dans la limite des places disponibles.",
     applicationStatus:
-      "Candidatures jusqu’au 1er décembre 2026. Préparez un CV court et une présentation de votre motivation, puis remplissez le formulaire.",
+      "Candidatures jusqu’au 15 décembre 2026. Préparez un CV court et une présentation de votre motivation, puis remplissez le formulaire.",
     applicationLink: "Remplir le formulaire de candidature",
     organizer: "Organisation",
     collaboration: "En collaboration avec",
   },
   en: {
-    schoolTitle: "Water connects us.\nSpace brings clarity.",
-    schoolName:
-      "SMARTT-27 — Observations and advanced methods for improved water resource monitoring through satellite remote sensing.",
-    schoolIntro:
-      "With climate change and recurring droughts, understanding water resources is essential. Satellite remote sensing helps monitor rainfall, snow, rivers and natural environments at different scales.",
-    schoolBody:
-      "From 4 to 7 January 2027, SMARTT-27 brings together lectures, expert discussions and practical workshops in Marrakech to develop skills in satellite observation and the use of satellite data.",
-    schoolNote:
-      "A thematic school organised by the Faculty of Sciences and Techniques of Marrakech at Cadi Ayyad University, in collaboration with Météo-France, CNES and CNRS.",
+    schoolTitle: "Context and objectives of the SMARTT-27 thematic school",
+    schoolParagraphs: [
+      "In the face of climate change, recurring droughts and increasing pressure on water resources, developing innovative methods to observe, understand and anticipate hydrological dynamics is a major scientific and operational challenge. Satellite remote sensing now offers considerable opportunities to monitor components of the water cycle, including rainfall, snow, rivers, reservoirs and natural environments, at different spatial and temporal scales.",
+      "Recent advances in satellite missions, together with developments in image processing, multi-sensor fusion and artificial intelligence, are opening up new possibilities for estimating hydrological and environmental variables.",
+      "Against this backdrop, the SMARTT 2027 thematic school, organised by the Faculty of Sciences and Techniques at Cadi Ayyad University in partnership with Météo-France and CNES, aims to provide advanced scientific and technical training that combines theoretical foundations, presentations by international experts and practical workshops.",
+      "The overall objective of SMARTT 2027 is to strengthen skills in satellite observation and the advanced use of satellite data to monitor water resources and environmental systems.",
+    ],
     schoolLink: "Explore the programme",
     facts: [
       { label: "Dates", value: "4–7 January 2027" },
       { label: "Venue", value: "FSTG Marrakech · Cadi Ayyad University" },
-      { label: "Application deadline", value: "1 December 2026" },
+      { label: "Application deadline", value: "15 December 2026" },
     ],
-    programTitle: "From satellite signals\nto questions on the ground.",
+    programTitle: "Programme",
     programIntro:
       "Understand the measurements, process the data, then connect them to questions about water and the environment.",
     themes: [
@@ -310,31 +306,31 @@ const copy = {
       "Preliminary programme. Individual sessions and workshop assignments will be confirmed. All times are local to Marrakech.",
     agenda: [
       {
-        date: "Monday 4 January",
+        date: "Monday 4 January 2027",
         hours: "14:00–18:00 · Welcome from 13:00",
         title: "Introduction and observations",
         body: "Participant welcome, opening session and water management challenges. An introduction to satellite missions and data portals, demonstrations, then checks of data access, accounts and the Python environment.",
       },
       {
-        date: "Tuesday 5 January",
+        date: "Tuesday 5 January 2027",
         hours: "09:00–18:00",
         title: "From measurements to physical variables",
         body: "Talks and demonstrations on SAR, optical and hyperspectral observations, alongside SWOT and MTG products. Afternoon workshops cover data access and preparation, followed by a discussion of initial results.",
       },
       {
-        date: "Wednesday 6 January",
+        date: "Wednesday 6 January 2027",
         hours: "09:00–18:00",
         title: "Methods and applications",
         body: "Snow and water detection, segmentation, observation fusion and spectral unmixing. Applications to hydrology, biodiversity and modelling, including machine learning approaches and practical workshops.",
       },
       {
-        date: "Thursday 7 January",
+        date: "Thursday 7 January 2027",
         hours: "09:00–13:00",
         title: "Workshops, results and next steps",
         body: "Continued practical work, discussion of how to maintain the tools and presentation of results. The morning concludes with a discussion of future directions and the closing session.",
       },
     ],
-    speakersTitle: "Where different\nperspectives meet.",
+    speakersTitle: "Speakers",
     speakersIntro:
       "A conversation across satellite observation, hydrology, mathematics and ecology.",
     provisional:
@@ -349,7 +345,7 @@ const copy = {
     year: "4–7 January 2027",
     dateLabel: "Dates",
     dateNote:
-      "In person. Welcome from 13:00 on Monday 4 January; closing at 13:00 on Thursday 7 January.",
+      "In person. Welcome from 13:00 on Monday 4 January 2027; closing at 13:00 on Thursday 7 January 2027.",
     faqs: [
       {
         question: "Who is the school for?",
@@ -359,7 +355,7 @@ const copy = {
       {
         question: "How do I apply?",
         answer:
-          "Complete the application form by 1 December 2026. Prepare a short CV and a statement of motivation. Places are limited.",
+          "Complete the application form by 15 December 2026. Prepare a short CV and a statement of motivation. Places are limited.",
       },
       {
         question: "Do I need to bring a laptop?",
@@ -387,7 +383,7 @@ const copy = {
     applicationBody:
       "Develop your skills in remote sensing for water resources, exchange ideas with experts and put the methods into practice. Participation is free, subject to application and available places.",
     applicationStatus:
-      "Apply by 1 December 2026. Prepare a short CV and a statement of motivation, then complete the application form.",
+      "Apply by 15 December 2026. Prepare a short CV and a statement of motivation, then complete the application form.",
     applicationLink: "Complete the application form",
     organizer: "Organised by",
     collaboration: "In collaboration with",
@@ -401,11 +397,6 @@ const institutions = [
     group: "organizer",
   },
   { image: "uca", name: "Université Cadi Ayyad", group: "organizer" },
-  {
-    image: "l3g",
-    name: "L3G — Laboratoire de Géoressources, Géoenvironnement et Génie civil",
-    group: "organizer",
-  },
   { image: "meteo-france", name: "Météo-France", group: "collaboration" },
   { image: "cnes", name: "CNES — Centre national d’études spatiales", group: "collaboration" },
   {
@@ -453,7 +444,6 @@ export const EventContent = memo(function EventContent({
               <Lines text={t.schoolTitle} />
             </h2>
           </div>
-          <p className="school-full-name">{t.schoolName}</p>
           <dl className="school-facts">
             {t.facts.map((fact) => (
               <div key={fact.label}>
@@ -466,17 +456,20 @@ export const EventContent = memo(function EventContent({
           </dl>
           <div className="school-body-grid">
             <div className="school-introduction">
-              <p>{t.schoolIntro}</p>
+              {t.schoolParagraphs.slice(0, 2).map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
             <div className="school-supporting">
               <div className="school-summary">
-                <p>{t.schoolBody}</p>
+                {t.schoolParagraphs.slice(2).map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
               <a className="event-text-link" href="#programme">
                 <span>{t.schoolLink}</span>
                 <ArrowDown size={17} aria-hidden="true" />
               </a>
-              <p className="school-organization-note">{t.schoolNote}</p>
             </div>
           </div>
         </section>
@@ -578,10 +571,10 @@ export const EventContent = memo(function EventContent({
               </li>
             ))}
           </ul>
-          <div className="committee-section" aria-labelledby="committee-heading">
+          <section className="committee-section" id="comite" aria-labelledby="committee-heading">
             <h3 id="committee-heading">{t.committee}</h3>
             <OrganisingCommittee language={language} />
-          </div>
+          </section>
         </section>
 
         <section

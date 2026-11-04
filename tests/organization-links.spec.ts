@@ -17,6 +17,7 @@ for (const profile of [
     browser,
     baseURL,
   }) => {
+    test.setTimeout(60000)
     const context = await browser.newContext({
       viewport: { width: profile.width, height: 900 },
       hasTouch: profile.width < 600,
@@ -41,7 +42,7 @@ for (const profile of [
       ]) {
         const links = page.locator(selector)
         const inHero = selector.startsWith(".hero-sequence")
-        await expect(links).toHaveCount(inHero ? 4 : 6)
+        await expect(links).toHaveCount(inHero ? 6 : 5)
         for (const link of await links.all()) {
           const source = await link.locator("img").getAttribute("src")
           const organization = source!

@@ -33,9 +33,7 @@
     opacity: 0.28;
   }
 
-  html[data-theme="dark"] .school-section p.school-full-name,
   html[data-theme="dark"] .school-facts dt,
-  html[data-theme="dark"] .school-supporting p.school-organization-note,
   html[data-theme="dark"] .programme-theme-heading > span,
   html[data-theme="dark"] .workshop-list p,
   html[data-theme="dark"] .programme-agenda p.agenda-status,

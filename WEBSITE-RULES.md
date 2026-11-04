@@ -1,6 +1,6 @@
 # SMARTT website rules
 
-Project foundation, updated 28 October 2026. Read with `PRODUCT.md` and `DESIGN.md`. The user has authorised full implementation and the refined clean landing, gated frame entrance and compact unified header. Confirmed content now includes 4–7 January 2027 at FSTG Marrakech, a 1 December 2026 application deadline and the public Google Form. Remaining uncertainties are recorded in `docs/content-follow-up.md`.
+Project foundation, updated 28 October 2026. Read with `PRODUCT.md` and `DESIGN.md`. The user has authorised full implementation and the refined clean landing, gated frame entrance and compact unified header. Confirmed content now includes 4–7 January 2027 at FSTG Marrakech, a 15 December 2026 application deadline and the public Google Form. Remaining uncertainties are recorded in `docs/content-follow-up.md`.
 
 ## Authority and working area
 
@@ -29,7 +29,7 @@ Project foundation, updated 28 October 2026. Read with `PRODUCT.md` and `DESIGN.
 - French is the default; provide a complete English version with equivalent navigation, application information, validation messages, and accessibility labels.
 - Use stable language URLs, appropriate document language, translated metadata, and a language switch that preserves the corresponding page or section where practical.
 - Store repeated event facts in one content source. Preserve the status and provenance of dates, venue, speaker topics, and application details.
-- The organiser's 28 October email supersedes the poster deadline: use 1 December 2026. The public Google Form still shows 15 November and needs an organiser correction. Deadline time and time zone are unknown. Do not invent a countdown.
+- The user’s 3 November update supersedes earlier deadlines: use 15 December 2026. The public Google Form was previously observed showing 15 November and needs organiser verification and alignment. Deadline time and time zone are unknown. Do not invent a countdown.
 - The flyer contains topics marked « À préciser » and a blank QR area. Do not invent talk titles, profile photos, application links, prices, capacity numbers, or confirmation status.
 - Menara is the artwork subject, not the venue. The supplied public form states FSTG Marrakech, Université Cadi Ayyad, in person, 4–7 January 2027. The room and arrival directions remain pending. The agenda is preliminary; never manufacture missing talk times or assignments.
 - The approved first viewport contains landscape, identity, satellite, the entry control and the quiet “École thématique / 2027” label opposite the shared language switch. Translate it to “Thematic school / 2027”; keep the top row safe-area-aware and hidden/inert during progression and return. Language changes must not restart the player. Explain the school and application route on the reading surface after entry; retain the keyboard skip. Use « Candidater » / « Apply » for the application-information destination. Do not introduce ticket pricing or paid checkout without evidence.
@@ -127,3 +127,8 @@ Free participation and five supplied speaker topics are confirmed; accommodation
 ## Latest review refinement — 29 October 2026
 
 Follow AGENTS.md's Review refinement contract: common glass logo groups, reserved disabled theme switch, blue formal title, contextual animated CTA rim/arrow, document-relative shared-column grid, solid native disclosures, coordinated photo wipe and source-faithful visible footer motion. Preserve main/checkpoint and all cinematic gate/return behaviour. New footer source archive is private reference material, with no invented licence.
+
+
+## Latest content refinement — 3 November 2026
+
+Follow the corresponding AGENTS.md update: unmasked foreground identity with supporting school label/copy below; six opening institution links; five footer institution links (no L3G); supplied bilingual context and objectives; January dates include 2027; application deadline 15 December 2026; direct #comite navigation and 21 committee members. Preserve cinematic timing, palette, typography, accessibility and native media quality.

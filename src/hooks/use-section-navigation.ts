@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 
-const sectionIds = ["ecole", "programme", "intervenants", "infos", "candidature"] as const
+const sectionIds = ["ecole", "programme", "intervenants", "comite", "infos", "candidature"] as const
 
 function headerBottom() {
   const header = document.querySelector<HTMLElement>(".site-header")
@@ -11,7 +11,7 @@ function headerBottom() {
 
 export function sectionScrollTop(section: HTMLElement) {
   if (section.id === "ecole") return 0
-  const heading = section.querySelector("h2") ?? section
+  const heading = section.querySelector("h2, h3") ?? section
   const top = window.scrollY + heading.getBoundingClientRect().top - headerBottom() - 32
   return Math.max(0, Math.min(top, document.documentElement.scrollHeight - window.innerHeight))
 }
@@ -40,7 +40,7 @@ export function useSectionNavigation(enabled: boolean) {
       const readingLine = headerBottom() + 48
       let current = sections[0]?.id ?? "ecole"
       for (const section of sections) {
-        const heading = section.querySelector("h2") ?? section
+        const heading = section.querySelector("h2, h3") ?? section
         if (heading.getBoundingClientRect().top <= readingLine) current = section.id
       }
       if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2)
@@ -70,6 +70,7 @@ export function useSectionNavigation(enabled: boolean) {
       }
       const duration = Math.min(1050, 480 + Math.abs(distance) * 0.12)
       const start = performance.now()
+      let settledFrames = 0
       document.documentElement.dataset.sectionScrolling = "true"
       const step = (now: number) => {
         if (!section.isConnected) {
@@ -82,7 +83,16 @@ export function useSectionNavigation(enabled: boolean) {
         // Follow the live destination so the heading still lands below the bar.
         const liveDistance = sectionScrollTop(section) - from
         window.scrollTo({ top: from + liveDistance * eased, behavior: "instant" })
-        if (progress < 1) scrollFrame = requestAnimationFrame(step)
+        // A line wipe can restore its original markup after arrival and reflow
+        // earlier copy. Keep the live destination through that bounded cleanup;
+        // wheel, touch, keys and another click still release it immediately.
+        const waitingForText =
+          progress === 1 &&
+          // The longest grouped wipe is 1.625s; allow its final cleanup paint.
+          now - start < duration + 1800 &&
+          document.querySelector('.content-arrival [data-reveal-state="revealing"]') !== null
+        if (progress < 1 || waitingForText || settledFrames++ < 2)
+          scrollFrame = requestAnimationFrame(step)
         else {
           cancel()
           scheduleSpy()

@@ -123,7 +123,8 @@ test("compact glass navbar scrambles SMARTT on hover and keyboard focus without 
   const header = await page.locator(".glass-header").boundingBox()
   expect(header!.height).toBeLessThanOrEqual(58)
   expect(initial!.height).toBeGreaterThanOrEqual(44)
-  expect(Math.abs(initial!.x + initial!.width / 2 - 720)).toBeLessThan(2)
+  expect(initial!.x - header!.x).toBeGreaterThanOrEqual(5)
+  expect(initial!.x - header!.x).toBeLessThanOrEqual(10)
   await expect(mark).toHaveAccessibleName("SMARTT-27 — Revenir au paysage")
   await page.evaluate(() => {
     const text = document.querySelector(".header-wordmark .wordmark-text")!
@@ -154,8 +155,8 @@ test("compact glass navbar scrambles SMARTT on hover and keyboard focus without 
   await page.evaluate(() => {
     ;(window as unknown as { markSamples: unknown[] }).markSamples.length = 0
   })
-  await page.locator(".desktop-links a").last().focus()
-  await page.keyboard.press("Tab")
+  await page.locator(".desktop-links a").first().focus()
+  await page.keyboard.press("Shift+Tab")
   await expect(mark).toBeFocused()
   await expect.poll(sampledScramble).toBe(true)
   await expect(mark).toHaveAccessibleName("SMARTT-27 — Revenir au paysage")

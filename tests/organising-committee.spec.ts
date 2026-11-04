@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test"
 
-// This content contract follows the user's 30 October roster, independently of the component.
+// This content contract follows the user's 30 October roster plus the 3 November addition, independently of the component.
 const professors = [
   "Abdelghani Boudhar",
   "Ali Rhoujjati",
+  "Anas CHARBAOUI",
   "Chakir Adnane",
   "Fatima Karbou",
   "Hassan Ibouh",
@@ -32,7 +33,7 @@ for (const scenario of [
   { width: 768, height: 1024, language: "fr", theme: "dark", columns: 2 },
   { width: 390, height: 844, language: "en", theme: "light", columns: 1 },
 ] as const) {
-  test(`committee preserves all 20 names and affiliations: ${scenario.language}/${scenario.theme}/${scenario.width}`, async ({
+  test(`committee preserves all 21 names and affiliations: ${scenario.language}/${scenario.theme}/${scenario.width}`, async ({
     page,
   }, testInfo) => {
     const errors: string[] = []
@@ -64,6 +65,7 @@ for (const scenario of [
       ? "Faculté des Sciences et Techniques · UCA, Marrakech"
       : "Faculty of Sciences and Techniques · UCA, Marrakech"
     await expect(committee.locator(".committee-member-affiliation")).toHaveText([
+      facultyAffiliation,
       facultyAffiliation,
       facultyAffiliation,
       facultyAffiliation,

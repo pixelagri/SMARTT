@@ -60,7 +60,7 @@ for (const viewport of [
     await expect(fees.locator(".disclosure-content")).toContainText(
       "Une candidature reste nécessaire",
     )
-    await expect(page.locator(".committee-faculty-list > li")).toHaveCount(12)
+    await expect(page.locator(".committee-faculty-list > li")).toHaveCount(13)
     await expect(page.locator(".committee-doctoral-list > li")).toHaveCount(8)
     const map = page.locator(".venue-map iframe")
     await expect(map).toHaveAttribute("title", "Carte de situation de la FSTG Marrakech")
@@ -81,7 +81,7 @@ for (const viewport of [
     await expect(
       page.locator(".smartt-footer .rdf-credit, .smartt-footer .rdf-social"),
     ).toHaveCount(0)
-    await expect(page.locator(".footer-institutions img")).toHaveCount(6)
+    await expect(page.locator(".footer-institutions img")).toHaveCount(5)
     await expect
       .poll(() =>
         page.locator(".smartt-footer canvas").evaluate((node) => (node as HTMLCanvasElement).width),
@@ -97,6 +97,7 @@ for (const viewport of [
       "#ecole",
       "#programme",
       "#intervenants",
+      "#comite",
       "#infos",
       "#candidature",
       "#accueil",
@@ -106,7 +107,10 @@ for (const viewport of [
     await page.locator(".smartt-footer .rdf-link[href='#ecole']").click()
     await expect(page).toHaveURL(/#ecole$/)
     await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThanOrEqual(1)
-    await page.locator(".site-header").getByRole("switch").click()
+    await page
+      .locator(".site-header")
+      .getByRole("switch", { name: /Version anglaise|French version/ })
+      .click()
     await expect(page.locator("html")).toHaveAttribute("lang", "en")
     for (const [name, , english] of topics) {
       await expect(
@@ -135,13 +139,20 @@ test("photo banner is an explicit review option and keeps the title below naviga
   await expect
     .poll(() => photo.evaluate((node) => (node as HTMLImageElement).naturalWidth))
     .toBeGreaterThan(1000)
-  await expect(page.locator("#school-heading")).toContainText("L’eau nous relie.")
+  await expect(page.locator("#school-heading")).toContainText(
+    "Contexte et objectifs de l’école SMARTT-27",
+  )
   const header = await page.locator(".site-header").boundingBox()
   const title = await page.locator("#school-heading").boundingBox()
   expect(title!.y).toBeGreaterThan(header!.y + header!.height)
-  await page.locator(".site-header").getByRole("switch").click()
+  await page
+    .locator(".site-header")
+    .getByRole("switch", { name: /Version anglaise|French version/ })
+    .click()
   await expect(page).toHaveURL(/banner=photo/)
   await expect(photo).toBeVisible()
-  await expect(page.locator("#school-heading")).toContainText("Water connects us.")
+  await expect(page.locator("#school-heading")).toContainText(
+    "Context and objectives of the SMARTT-27 thematic school",
+  )
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })

@@ -21,8 +21,9 @@
 .glass-header {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: 116px minmax(0, 1fr) auto;
   align-items: center;
+  column-gap: 12px;
   min-height: 56px;
   padding: 6px;
   border-radius: 999px;
@@ -44,9 +45,21 @@
   /* Keep dark labels readable above the application film, with the lens rim exposed. */
   opacity: 0.8;
 }
-.header-left,
-.header-right,
-.desktop-links {
+.header-sections,
+.header-right {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+}
+.header-sections {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.header-right {
+  grid-template-columns: 150px 116px;
+  gap: 6px;
+}
+.desktop-links,
+.desktop-practical {
   display: contents;
 }
 .header-utilities {
@@ -74,6 +87,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
   min-width: 0;
   min-height: 44px;
   font: 400 50px/0.85 var(--font-display);
@@ -185,15 +199,13 @@
     width: calc(100% - 80px);
   }
 }
-@media (max-width: 999px) {
+@media (max-width: 1100px) {
   .glass-header {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 116px minmax(44px, 1fr) 150px;
+    column-gap: 8px;
     min-height: 56px;
   }
-  .glass-header:has(.header-utilities) {
-    grid-template-columns: minmax(44px, 1fr) minmax(80px, 1fr) 150px;
-  }
-  .header-left,
+  .header-sections,
   .header-right {
     display: flex;
     align-items: center;
@@ -329,30 +341,27 @@
     font-size: 11px;
   }
 }
-@media (max-width: 359px) {
+@media (max-width: 420px) {
+  .glass-header {
+    grid-template-columns: minmax(0, 1fr) 44px 148px;
+    column-gap: 4px;
+  }
+  .header-utilities {
+    width: 148px;
+    gap: 4px;
+  }
   .menu-label {
     display: none;
   }
-}
-@media (max-width: 420px) {
-  .glass-header:has(.header-utilities) {
-    grid-template-columns: 44px minmax(0, 1fr) 150px;
-  }
-  .glass-header:has(.header-utilities) .menu-label {
-    display: none;
-  }
-  .glass-header:has(.header-utilities) .header-wordmark {
+  .header-wordmark {
+    justify-self: start;
+    max-width: 100px;
     font-size: 38px;
   }
 }
 @media (max-width: 359px) {
-  .glass-header:has(.header-utilities) .header-wordmark {
+  .header-wordmark {
     font-size: 32px;
-  }
-}
-@media (min-width: 600px) and (max-width: 999px) {
-  .glass-header:has(.header-utilities) {
-    grid-template-columns: 150px minmax(0, 1fr) 150px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

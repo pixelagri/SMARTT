@@ -32,7 +32,7 @@ npm run test:e2e
 npm run test:platforms
 ```
 
-The focused final checks cover both languages/themes, desktop/phone/tablet layouts, entry/white handoff/return, official logo links and all 20 committee members. See [latest QA](docs/l3g-committee-qa-2026-10-30.md) and [matched entry pacing](docs/menara-pacing-2026-10-30.md). Browser emulation does not certify every physical device. Historical QA documents describe the revision/date indicated in each file.
+The focused checks cover both languages/themes, desktop/phone/tablet and short-window layouts, entry/white handoff/return, official logo links and all 21 committee members. See [readability and left-aligned navigation QA](docs/readability-qa-2026-11-04.md), [content revision QA](docs/content-revision-qa-2026-11-03.md) and [matched entry pacing](docs/menara-pacing-2026-10-30.md). Browser emulation does not certify every physical device. Historical QA documents describe the revision/date indicated in each file.
 
 ## Project structure
 

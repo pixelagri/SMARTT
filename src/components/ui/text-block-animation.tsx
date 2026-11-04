@@ -69,6 +69,12 @@ export default function TextBlockAnimation({
           const split = SplitText.create(target, {
             type: "lines",
             linesClass: "text-reveal-line",
+            // Native text can wrap after a literal hyphen. Keep that opportunity
+            // when measuring plain paragraphs so cleanup cannot remove a line.
+            wordDelimiter:
+              target.matches("p") && !target.children.length && target.textContent?.includes("-")
+                ? /(?<=-)|(?= )|(?<= )/
+                : undefined,
             autoSplit: true,
             // Keep native link/summary names and heading semantics throughout.
             aria: "none",

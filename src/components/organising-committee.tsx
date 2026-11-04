@@ -24,6 +24,7 @@ const affiliations = {
 const faculty = [
   { name: "Abdelghani Boudhar", affiliation: "fst" },
   { name: "Ali Rhoujjati", affiliation: "fst" },
+  { name: "Anas CHARBAOUI", affiliation: "fst" },
   { name: "Chakir Adnane", affiliation: "fst" },
   { name: "Fatima Karbou", affiliation: "meteo" },
   { name: "Hassan Ibouh", affiliation: "fst" },

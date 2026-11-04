@@ -1,6 +1,6 @@
 # Content update and organiser follow-up
 
-Updated 28 October 2026. The user authorised these website changes and the application form link. Original Word, poster and email materials remain unchanged. No email was sent and no Google Form was edited or submitted.
+Updated 3 November 2026. The latest user instruction sets the application deadline to 15 December 2026, supplies the new context/objectives, and adds Anas CHARBAOUI (FST/UCA Marrakech), for 21 committee members. Earlier evidence below is historical. The user authorised these website changes and the application form link. Original Word, poster and email materials remain unchanged. No email was sent and no Google Form was edited or submitted.
 
 ## Evidence and decisions
 
@@ -11,14 +11,14 @@ Updated 28 October 2026. The user authorised these website changes and the appli
 - Add Roberto Colombo and Claudia Ravasio (University of Milan). Retain Mohamed El Mehdi Saidi and Adrien Mauss provisionally: absence from a draft does not confirm cancellation. Keep all participants/topics explicitly provisional.
 - Add the authentic CNRS logo and reflect Météo-France/CNRS in Fatima Karbou's affiliation. No funding or sponsorship claim is inferred.
 - Preserve the intro artwork, animations, compact navigation, fonts and palette. The requested future looping background is a prompt deliverable only; no generated video has been supplied or integrated.
-- Committee follow-up, 30 October 2026: the user provided all 20 organising-committee members (12 professors/researchers and eight doctoral researchers from L3G). Their names and affiliations are published in the supplied order, with capitalisation normalised and bilingual group labels. No coordinator was identified; that role remains pending.
+- Committee follow-up, 30 October 2026: the user provided all 20 organising-committee members (12 professors/researchers and eight doctoral researchers from L3G). Their names and affiliations are published in the supplied order, with capitalisation normalised and bilingual group labels. The user subsequently confirmed that coordination is covered by this committee.
 
 ## Questions and corrections for organisers
 
-1. Update the Google Form deadline from **15 November 2026** to **1 December 2026**, to match the latest email and website. Confirm the closing hour/time zone if needed; the website publishes none.
+1. Verify the Google Form deadline and align it with **15 December 2026**, as requested on 3 November. It was last observed showing **15 November 2026**; no form edit has been made. Confirm the closing hour/time zone if needed; the website publishes none.
 2. Confirm whether **Mohamed El Mehdi Saidi** and **Adrien Mauss** remain on the programme. Confirm the remaining Moroccan experts and identify the water-basin agency representative.
 3. Confirm session titles, talk/workshop leaders and missing individual time slots. The website publishes only the preliminary day-level structure. The form's “two days of expert lectures and two days of hands-on workshops” does not describe the draft's mixed daily format precisely; prefer “Expert lectures and hands-on workshops over four days.”
-4. Provide the room/building and arrival directions at FSTG Marrakech, the public event contact, participation fees if any, and any accommodation or financial support arrangements. None is invented on the site.
+4. Provide the room/building and arrival directions at FSTG Marrakech, the public event contact and any accommodation or financial support arrangements. None is invented on the site.
 5. Confirm submission requirements, selection notification date and any software preparation instructions beyond bringing a laptop. Short CV/motivation are retained from the supplied flyer; Python/data-account preparation is described in the preliminary agenda, without prescribing unconfirmed versions or installations.
 6. Correct the visible first page of the Google Form: “Cadi Ayyad **Univesity**” → “Cadi Ayyad **University**”; “National \"Moroccan\" University” → “Other Moroccan university”; “International University” → “University outside Morocco”; “About you [briefly]” → “About you”. Align terminology with the website. Only the public first page was inspected; later pages and submission were not tested.
 7. Resolved on 30 October: the user confirmed coordination is covered by the organising committee. The separate Coordination section and pending notice have been removed in both languages.

@@ -41,9 +41,9 @@ test("arrival shows event facts, institution marks, live gradient identity and e
   await expect(page.locator("#ecole")).toHaveCount(0)
   await expect(page.locator(".hero-information, .hero-apply")).toHaveCount(0)
   await expect(page.locator(".intro-information")).toBeVisible()
-  await expect(page.locator(".intro-information")).toContainText("4–7 janvier 2027")
-  await expect(page.locator(".intro-information")).toContainText("Participation gratuite")
-  await expect(page.locator(".intro-host img, .intro-partners img")).toHaveCount(3)
+  await expect(page.locator(".identity-plane")).toContainText("4–7 janvier 2027")
+  await expect(page.locator(".identity-plane")).toContainText("Participation gratuite")
+  await expect(page.locator(".intro-host img, .intro-partners img")).toHaveCount(6)
   await expect(page.locator(".place-title")).toHaveText("MARRAKESH")
   await expect(enter(page)).toBeVisible()
   const gradient = await page
@@ -325,7 +325,8 @@ test("the entry button plays the same sequence and reveals the compact navigatio
     .toBeGreaterThanOrEqual(19)
   const logo = await page.locator(".header-wordmark").boundingBox()
   const header = await page.locator(".glass-header").boundingBox()
-  expect(Math.abs(logo!.x + logo!.width / 2 - 720)).toBeLessThan(2)
+  expect(logo!.x - header!.x).toBeGreaterThanOrEqual(5)
+  expect(logo!.x - header!.x).toBeLessThanOrEqual(10)
   expect(header!.height).toBeLessThanOrEqual(66)
   expect(errors).toEqual([])
 })
@@ -349,7 +350,7 @@ test("intro and authored content reveals are active by default", async ({ page }
   await expect(page.locator("#ecole")).toHaveCount(0)
   await page.locator(".skip-link").focus()
   await page.keyboard.press("Enter")
-  await expect(page.locator("#school-heading")).toContainText("Water connects us", {
+  await expect(page.locator("#school-heading")).toContainText("Context and objectives", {
     timeout: 2000,
   })
   await expect(page.locator("#school-heading")).toHaveAttribute("data-reveal-state", "revealed", {
@@ -453,7 +454,7 @@ test("small screens preserve menu focus, language and application details after 
   await page.keyboard.press("Escape")
   await expect(menu).toBeFocused()
   await expect(menu).toHaveAttribute("aria-expanded", "false")
-  await page.getByRole("switch").click()
+  await page.getByRole("switch", { name: /Version anglaise|French version/ }).click()
   await expect(page.locator("html")).toHaveAttribute("lang", "en")
   await menu.click()
   await page.locator("#mobile-navigation").getByRole("link", { name: "Apply", exact: true }).click()
@@ -515,13 +516,16 @@ test("keyboard skip, section links, bilingual copy and all five institutional lo
     "aria-current",
     "location",
   )
-  await page.getByRole("switch").click()
+  await page.getByRole("switch", { name: /Version anglaise|French version/ }).click()
   await expect(page).toHaveURL(/\?lang=en#programme$/)
-  await expect(page.locator("#programme h2")).toContainText("From satellite signals")
-  await page.locator(".desktop-practical a").click()
-  await expect(page.locator(".desktop-practical a")).toHaveAttribute("aria-current", "location")
+  await expect(page.locator("#programme h2")).toContainText("Programme")
+  await page.locator(".desktop-practical a[href='#infos']").click()
+  await expect(page.locator(".desktop-practical a[href='#infos']")).toHaveAttribute(
+    "aria-current",
+    "location",
+  )
   await page.locator(".event-footer").scrollIntoViewIfNeeded()
-  await expect(page.locator(".footer-institutions img")).toHaveCount(6)
+  await expect(page.locator(".footer-institutions img")).toHaveCount(5)
   await expect
     .poll(() =>
       page
