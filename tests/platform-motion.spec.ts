@@ -249,7 +249,7 @@ test("reduced-motion browsers get default scramble and scroll with no enable ste
   await page.emulateMedia({ reducedMotion: "reduce" })
   await openReady(page)
   await expect(page.locator("#menara-intro")).toHaveAttribute("data-motion-enabled", "true")
-  await expect(page.locator(".enter-school")).toContainText("Découvrir & Candidater")
+  await expect(page.locator(".enter-school")).toContainText("Découvrir l’école")
   await expect(page.locator(".motion-options")).toHaveCount(0)
   await expect(page.locator(".place-title")).toHaveText("SMARTT-27")
   await expect(page.locator(".place-title")).toHaveText("MARRAKESH")

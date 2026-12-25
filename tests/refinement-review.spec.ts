@@ -58,7 +58,7 @@ for (const viewport of [
     ).not.toBe("none")
     await page.locator(".intro-controls .language-switch").click()
     await expect(theme).toHaveAccessibleName("Mode sombre")
-    await expect(page.locator(".enter-school")).toContainText("Découvrir & Candidater")
+    await expect(page.locator(".enter-school")).toContainText("Découvrir l’école")
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   })
 }

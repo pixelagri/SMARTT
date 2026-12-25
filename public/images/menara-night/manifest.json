@@ -1,6 +1,6 @@
 {
   "source": "user-provided-night-video",
-  "version": "50be28d004ba-night-q93-q90",
+  "version": "50be28d004ba-1920-q76-q68",
   "sourceFilename": "menara-night-source.mp4",
   "sourceSha256": "50be28d004ba0924846cfe244c88e69bcfd49e56280787da3a26aca608ff0463",
   "sourceDuration": 5.958333,
@@ -12,8 +12,8 @@
   "finalNearWhiteFraction": 0.9985416666666667,
   "width": 1920,
   "height": 1080,
-  "quality": 93,
-  "bytes": 15899408,
+  "quality": 76,
+  "bytes": 6765858,
   "frames": [
     "/images/menara-night/desktop/frame-000.webp",
     "/images/menara-night/desktop/frame-001.webp",
@@ -163,8 +163,8 @@
     "mobile": {
       "width": 1920,
       "height": 1080,
-      "quality": 90,
-      "bytes": 12242080,
+      "quality": 68,
+      "bytes": 5923958,
       "frames": [
         "/images/menara-night/mobile/frame-000.webp",
         "/images/menara-night/mobile/frame-001.webp",

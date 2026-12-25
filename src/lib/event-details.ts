@@ -1,4 +1,3 @@
-// Public respondent URL resolved from the organiser's Google Forms editor link.
-// Never expose the editor route or collect application data on this website.
-export const APPLICATION_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSeBvFNU5SIHR36XP6XDNTsorlZ6vaAQbfaqGNA38P74FvKhcA/viewform"
+// Applications closed on 15 December 2026, confirmed by the organisers on 25 December 2026.
+export const LINKEDIN_URL = "https://www.linkedin.com/showcase/nivatlas/"
+export const SITE_URL = "https://www.smartt.website/"

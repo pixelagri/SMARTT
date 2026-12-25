@@ -3,17 +3,17 @@ import { expect, test } from "@playwright/test"
 // This content contract follows the user's 30 October roster plus the 3 November addition, independently of the component.
 const professors = [
   "Abdelghani Boudhar",
+  "Lahoucine Hanich",
+  "Fatima Karbou",
+  "Nadia Rhoujjati",
+  "Haytam El Youssfi",
   "Ali Rhoujjati",
   "Anas CHARBAOUI",
   "Chakir Adnane",
-  "Fatima Karbou",
   "Hassan Ibouh",
-  "Haytam El Youssfi",
   "Jalal Moustadraf",
-  "Lahoucine Hanich",
   "Meriem Lghoul",
   "Mohamed Elmehdi Saidi",
-  "Nadia Rhoujjati",
   "Nifa Karima",
 ]
 const doctoralResearchers = [
@@ -67,15 +67,15 @@ for (const scenario of [
     await expect(committee.locator(".committee-member-affiliation")).toHaveText([
       facultyAffiliation,
       facultyAffiliation,
-      facultyAffiliation,
-      facultyAffiliation,
       "Météo-France / CNRS · France",
       facultyAffiliation,
       "IrrigSense / ABS · UM6P, Rabat",
       facultyAffiliation,
       facultyAffiliation,
-      "École normale supérieure · UCA, Marrakech",
       facultyAffiliation,
+      facultyAffiliation,
+      facultyAffiliation,
+      "École normale supérieure · UCA, Marrakech",
       facultyAffiliation,
       facultyAffiliation,
     ])

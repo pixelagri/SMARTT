@@ -21,16 +21,14 @@ async function openReading(page: Page, url = "/") {
   await page.waitForTimeout(1000)
 }
 
-const topics = [
+const speakers = [
+  ["Roberto Colombo", "Université de Milano-Bicocca", "University of Milano-Bicocca"],
   [
-    "Abdelghani Boudhar",
-    "Télédétection et suivi des ressources en eau",
-    "Remote sensing and water resource monitoring",
+    "Rachida Lyazidi",
+    "DRPE · Ministère de l’Équipement et de l’Eau",
+    "DRPE · Ministry of Equipment and Water",
   ],
-  ["Roberto Colombo", "Télédétection et environnement", "Remote sensing and the environment"],
-  ["Adina Racoviteanu", "Télédétection et glaciologie", "Remote sensing and glaciology"],
-  ["Claudia Ravasio", "Télédétection et hydrologie nivale", "Remote sensing and snow hydrology"],
-  ["Mohamed El Mehdi Saidi", "Hydrologie de surface", "Surface hydrology"],
+  ["Hind Oubanas", "INRAE, G-EAU · Montpellier", "INRAE, G-EAU · Montpellier"],
 ] as const
 
 for (const viewport of [
@@ -45,20 +43,22 @@ for (const viewport of [
     await openReading(page)
     await expect(page).toHaveTitle(/SMARTT-27/)
     await expect(page.locator(".school-photo-banner")).toHaveCount(0)
-    for (const [name, french] of topics) {
+    for (const [name, french] of speakers) {
       await expect(
         page
           .locator(".speaker", { has: page.getByRole("heading", { name, exact: true }) })
-          .locator(".speaker-topic"),
+          .locator(".speaker-affiliation"),
       ).toHaveText(french)
     }
+    await expect(page.locator(".speaker")).toHaveCount(14)
+    await expect(page.locator(".speaker > *")).toHaveCount(28)
     const fees = page.locator("details", {
       has: page.getByText("La participation est-elle gratuite ?", { exact: true }),
     })
     await fees.locator("summary").click()
     await expect(fees).toHaveAttribute("open", "")
     await expect(fees.locator(".disclosure-content")).toContainText(
-      "Une candidature reste nécessaire",
+      "Les candidatures sont désormais closes",
     )
     await expect(page.locator(".committee-faculty-list > li")).toHaveCount(13)
     await expect(page.locator(".committee-doctoral-list > li")).toHaveCount(8)
@@ -100,6 +100,7 @@ for (const viewport of [
       "#comite",
       "#infos",
       "#candidature",
+      "https://www.linkedin.com/showcase/nivatlas/",
       "#accueil",
     ])
     expect(links.every((link) => link.height >= 44)).toBe(true)
@@ -112,14 +113,14 @@ for (const viewport of [
       .getByRole("switch", { name: /Version anglaise|French version/ })
       .click()
     await expect(page.locator("html")).toHaveAttribute("lang", "en")
-    for (const [name, , english] of topics) {
+    for (const [name, , english] of speakers) {
       await expect(
         page
           .locator(".speaker", { has: page.getByRole("heading", { name, exact: true }) })
-          .locator(".speaker-topic"),
+          .locator(".speaker-affiliation"),
       ).toHaveText(english)
     }
-    await expect(page.locator("#candidature")).toContainText("Participation is free")
+    await expect(page.locator("#candidature")).toContainText("closed on 15 December 2026")
     await expect(page.locator(".venue-map iframe")).toHaveAttribute(
       "title",
       "Map of the FSTG Marrakech campus",

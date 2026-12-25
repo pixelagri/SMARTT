@@ -1,6 +1,6 @@
 # SMARTT-27 website
 
-Bilingual (French/English) thematic-school website built with React, TypeScript, Vite and Tailwind. The accepted version includes day/night Menara entry and return animations, liquid-glass navigation, the complete organising committee, authentic institutional logos and the external application form.
+Bilingual (French/English) thematic-school website built with React, TypeScript, Vite and Tailwind. The accepted version includes day/night Menara entry and return animations, liquid-glass navigation, the complete organising committee, authentic institutional logos and the detailed programme. Applications are closed.
 
 ## Deployment handoff
 
@@ -45,6 +45,6 @@ The focused checks cover both languages/themes, desktop/phone/tablet and short-w
 
 Preserve native 1080p media, MiSans Latin, Six Caps and the approved poster palette. Keep original assets, commit history and checkpoint tags. Do not commit credentials, dependencies or generated build output. The current Google Form is linked externally; the website collects no candidate data.
 
-The optional photographic school-heading band remains available with `?banner=photo`; light mode is the fresh-visitor default and `?theme=dark` selects night mode. Keep `noindex, nofollow` until launch content is approved. Outstanding content items are recorded in [organiser follow-up](docs/content-follow-up.md).
+The optional photographic school-heading band remains available with `?banner=photo`; light mode is the fresh-visitor default and `?theme=dark` selects night mode. Indexing was enabled on 25 December 2026. After changing `src/lib/programme.ts`, run `npm run programme:files`. Outstanding content items are recorded in [organiser follow-up](docs/content-follow-up.md).
 
 Read `AGENTS.md`, `PRODUCT.md`, `DESIGN.md` and `WEBSITE-RULES.md` before further changes. The latest dated instruction supersedes older historical descriptions. See [third-party notices](THIRD-PARTY-NOTICES.md); supplied artwork and institutional marks are not covered by an open-source package licence.

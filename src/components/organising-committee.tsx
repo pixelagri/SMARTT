@@ -21,19 +21,20 @@ const affiliations = {
 } as const
 
 // Supplied by the organising team on 30 October 2026. Preserve name order/spelling.
+// The first five names follow the order requested on 25 December 2026.
 const faculty = [
   { name: "Abdelghani Boudhar", affiliation: "fst" },
+  { name: "Lahoucine Hanich", affiliation: "fst" },
+  { name: "Fatima Karbou", affiliation: "meteo" },
+  { name: "Nadia Rhoujjati", affiliation: "fst" },
+  { name: "Haytam El Youssfi", affiliation: "um6p" },
   { name: "Ali Rhoujjati", affiliation: "fst" },
   { name: "Anas CHARBAOUI", affiliation: "fst" },
   { name: "Chakir Adnane", affiliation: "fst" },
-  { name: "Fatima Karbou", affiliation: "meteo" },
   { name: "Hassan Ibouh", affiliation: "fst" },
-  { name: "Haytam El Youssfi", affiliation: "um6p" },
   { name: "Jalal Moustadraf", affiliation: "fst" },
-  { name: "Lahoucine Hanich", affiliation: "fst" },
   { name: "Meriem Lghoul", affiliation: "ens" },
   { name: "Mohamed Elmehdi Saidi", affiliation: "fst" },
-  { name: "Nadia Rhoujjati", affiliation: "fst" },
   { name: "Nifa Karima", affiliation: "fst" },
 ] as const
 

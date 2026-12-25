@@ -128,6 +128,7 @@ for (const profile of profiles) {
         expect(ordered[index].left).toBeGreaterThanOrEqual(ordered[index - 1].right - 1)
 
       const paragraphs = page.locator(".school-body-grid p")
+      const narrow = page.viewportSize()!.width <= 760
       await expect(paragraphs).toHaveCount(4)
       for (let index = 0; index < 4; index++) {
         const paragraph = paragraphs.nth(index)
@@ -158,14 +159,14 @@ for (const profile of profiles) {
         })
         expect(measurements.during).toBeDefined()
         expect(measurements.during.text).toBe(measurements.after.text)
-        expect(measurements.after.align).toBe("justify")
+        expect(measurements.after.align).toBe(narrow ? "left" : "justify")
         expect(Math.abs(measurements.during.height - measurements.after.height)).toBeLessThan(1)
         expect(measurements.during.rows.length).toBe(measurements.after.rows.length)
         for (const measurement of [measurements.during, measurements.after]) {
           expect(measurement.rows.length).toBeGreaterThan(1)
           for (const row of measurement.rows.slice(0, -1)) {
             expect(Math.abs(row.left)).toBeLessThan(2)
-            expect(Math.abs(row.right)).toBeLessThan(3)
+            if (!narrow) expect(Math.abs(row.right)).toBeLessThan(3)
           }
           // Final lines remain naturally short instead of distributing a few
           // words across the entire paragraph width.

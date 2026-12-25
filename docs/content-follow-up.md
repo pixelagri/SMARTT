@@ -2,6 +2,10 @@
 
 Updated 3 November 2026. The latest user instruction sets the application deadline to 15 December 2026, supplies the new context/objectives, and adds Anas CHARBAOUI (FST/UCA Marrakech), for 21 committee members. Earlier evidence below is historical. The user authorised these website changes and the application form link. Original Word, poster and email materials remain unchanged. No email was sent and no Google Form was edited or submitted.
 
+## Programme update — 25 December 2026
+
+The organisers supplied `SMARTT27_Programme_Tableau-A4_v06_2026-12-25.docx`. Its complete session table replaces the earlier day-level agenda in both languages (`src/lib/programme.ts`). It remains preliminary. The closing session is now Wednesday 6 January at 18:00 and Thursday 7 January is reserved for speakers, so the practical date note was aligned. No time was supplied for the Thursday round table; none is published.
+
 ## Evidence and decisions
 
 - Latest forwarded email, “TR: Agenda Ecole thématique”, 28 October 2026: add CNRS, dates/venue and a 1 December deadline. The year 2026 follows the supplied 2027 event/application cycle. No cutoff hour was supplied.

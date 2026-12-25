@@ -336,7 +336,7 @@ test("intro and authored content reveals are active by default", async ({ page }
   await page.goto("/?lang=en")
   await expect(page.locator(".site-header")).toBeHidden()
   await expect(page.locator(".ambient-toggle")).toHaveCount(0)
-  await expect(page.locator(".enter-school")).toContainText("Discover & Apply")
+  await expect(page.locator(".enter-school")).toContainText("Discover the school")
   await expect(page.locator(".motion-options")).toHaveCount(0)
   await expect(page.locator(".place-title")).toHaveText("SMARTT-27")
   expect(
@@ -457,11 +457,14 @@ test("small screens preserve menu focus, language and application details after 
   await page.getByRole("switch", { name: /Version anglaise|French version/ }).click()
   await expect(page.locator("html")).toHaveAttribute("lang", "en")
   await menu.click()
-  await page.locator("#mobile-navigation").getByRole("link", { name: "Apply", exact: true }).click()
+  await page
+    .locator("#mobile-navigation")
+    .getByRole("link", { name: "Applications closed", exact: true })
+    .click()
   await expect(page).toHaveURL(/\?lang=en#candidature$/)
   await expect(page.locator(".mobile-menu-drawer")).toHaveAttribute("inert", "")
   await expect(page.locator("#mobile-navigation")).toBeHidden()
-  await expect(page.locator(".application-status")).toContainText("form")
+  await expect(page.locator("#application-heading")).toContainText("closed")
 })
 
 test("touch gestures scrub the opening on a mobile viewport without moving the document", async ({
