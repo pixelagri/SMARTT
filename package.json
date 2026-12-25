@@ -10,6 +10,7 @@
     "typecheck": "tsc -b",
     "format": "prettier --write src tests playwright.config.ts playwright.platform.config.ts vite.config.ts",
     "format:check": "prettier --check src tests playwright.config.ts playwright.platform.config.ts vite.config.ts",
+    "programme:files": "node scripts/build-programme-files.mjs",
     "test:e2e": "playwright test",
     "test:platforms": "npm run build && playwright test --config playwright.platform.config.ts"
   },

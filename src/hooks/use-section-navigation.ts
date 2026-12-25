@@ -1,6 +1,13 @@
 import { useEffect, useState } from "react"
 
-const sectionIds = ["ecole", "programme", "intervenants", "comite", "infos", "candidature"] as const
+export const sectionIds = [
+  "ecole",
+  "programme",
+  "intervenants",
+  "comite",
+  "infos",
+  "candidature",
+] as const
 
 function headerBottom() {
   const header = document.querySelector<HTMLElement>(".site-header")

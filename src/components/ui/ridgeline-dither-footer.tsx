@@ -37,6 +37,8 @@ export interface RidgelineLink {
   label: string
   href?: string
   onClick?: React.MouseEventHandler<HTMLAnchorElement>
+  /** Opens in a new tab; the text is announced after the label. */
+  newTabLabel?: string
 }
 
 export interface RidgelineColumn {
@@ -890,8 +892,15 @@ export default function RidgelineDitherFooter({
                     className="rdf-r"
                     style={{ "--d": 330 + ci * 110 + li * 55 } as React.CSSProperties}
                   >
-                    <a className="rdf-link" href={l.href || "#"} onClick={l.onClick}>
+                    <a
+                      className="rdf-link"
+                      href={l.href || "#"}
+                      onClick={l.onClick}
+                      target={l.newTabLabel ? "_blank" : undefined}
+                      rel={l.newTabLabel ? "noopener noreferrer" : undefined}
+                    >
                       {l.label}
+                      {l.newTabLabel && <span className="sr-only"> {l.newTabLabel}</span>}
                     </a>
                   </li>
                 ))}

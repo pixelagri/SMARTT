@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
-import { ArrowDown, LoaderCircle } from "lucide-react"
+import { ArrowDown, ChevronsRight, LoaderCircle } from "lucide-react"
 import gsap from "gsap"
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin"
 import type { Language } from "@/App"
@@ -673,8 +673,8 @@ export function MenaraHero({
             aria-busy={loading}
             aria-label={
               language === "fr"
-                ? "Découvrir & Candidater — découvrir l’école et les modalités de candidature"
-                : "Discover & Apply — explore the school and application details"
+                ? "Découvrir l’école — lancer l’animation d’entrée"
+                : "Discover the school — play the opening animation"
             }
           >
             <GlowingShadow />
@@ -688,15 +688,28 @@ export function MenaraHero({
             ) : (
               <ArrowDown className="entry-arrow" size={22} strokeWidth={1.6} aria-hidden="true" />
             )}
-            <span>{language === "fr" ? "Découvrir & Candidater" : "Discover & Apply"}</span>
+            <span>{language === "fr" ? "Découvrir l’école" : "Discover the school"}</span>
           </button>
         </LiquidGlassButton>
         {assetError && (
           <p className="sequence-error" role="status">
             {language === "fr"
-              ? "Animation indisponible. « Découvrir & Candidater » ouvre le contenu."
-              : "Animation unavailable. Choose “Discover & Apply” to continue."}
+              ? "Animation indisponible. « Découvrir l’école » ouvre le contenu."
+              : "Animation unavailable. Choose “Discover the school” to continue."}
           </p>
+        )}
+        {!returning && (
+          <button
+            type="button"
+            className="skip-intro"
+            onClick={() => {
+              window.history.replaceState(null, "", "#ecole")
+              skip.current()
+            }}
+          >
+            {language === "fr" ? "Passer l’intro" : "Skip intro"}
+            <ChevronsRight size={17} aria-hidden="true" />
+          </button>
         )}
         <div className="scene-white-light" aria-hidden="true" />
       </div>

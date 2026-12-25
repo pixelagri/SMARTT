@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { ArrowUpRight, Menu, X } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import gsap from "gsap"
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin"
 import type { Language } from "@/App"
@@ -19,7 +19,7 @@ const labels = {
     speakers: "Intervenants",
     committee: "Comité",
     practical: "Infos pratiques",
-    apply: "Candidater",
+    apply: "Candidatures closes",
     navigation: "Navigation principale",
     menu: "Ouvrir le menu",
     close: "Fermer le menu",
@@ -30,7 +30,7 @@ const labels = {
     speakers: "Speakers",
     committee: "Committee",
     practical: "Practical info",
-    apply: "Apply",
+    apply: "Applications closed",
     navigation: "Main navigation",
     menu: "Open menu",
     close: "Close menu",
@@ -208,7 +208,6 @@ export function NavBar({
                 aria-current={activeId === "candidature" ? "location" : undefined}
               >
                 {t.apply}
-                <ArrowUpRight size={15} aria-hidden="true" />
                 <span className="nav-lamp" aria-hidden="true" />
               </a>
             </LiquidGlassButton>
@@ -241,7 +240,6 @@ export function NavBar({
                   onClick={() => setMenuOpen(false)}
                 >
                   {t.apply}
-                  <ArrowUpRight size={18} aria-hidden="true" />
                   <span className="nav-lamp" aria-hidden="true" />
                 </a>
               </LiquidGlassButton>

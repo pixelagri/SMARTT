@@ -133,3 +133,17 @@ Use the supplied four-paragraph context and objectives in French with equivalent
 ## Latest readability and navbar refinement
 
 The user now requests justified section paragraphs and a far-left SMARTT-27 navbar logo. These override the earlier centered-logo layout. Keep the brand first in DOM/keyboard order, followed by section links (the menu on compact widths), switches and application action. Preserve the scramble, cinematic return and sliding active selection. Justify body paragraphs with a natural final line and keep that alignment through text-wipe splitting/restoration. Opening copy uses a centered final line. Behind the opening text, use a softly blurred white strip at 20% alpha in light mode and #020927 at 20% alpha in dark mode; it must follow the identity's entry/return visibility and never intercept pointer input.
+
+## Closed applications, access and delivery update — 25 December 2026
+
+The user confirmed that applications are closed and approved the following, which supersedes earlier conflicting instructions:
+
+- Every application action states closure; no form link remains. The entry label is « Découvrir l’école » / “Discover the school”.
+- Participants attend 4–6 January; 7 January is for speakers only. Practical information is marked as being prepared.
+- The speaker list contains exactly the people named in the 25 December programme (`src/lib/programme.ts`).
+- Section links (`#programme`, …) bypass the intro, and a visible “Passer l’intro” / “Skip intro” button accompanies the keyboard skip.
+- Below 761px, reading paragraphs are left-aligned; wider layouts stay justified.
+- Entry frames are WebP q76 desktop / q68 mobile at native 1920 × 1080 (frame 000 untouched); the satellite film is CRF28. Use `scripts/compress-delivery-media.py` with the original exports.
+- Indexing is allowed. Canonical, sharing and Event metadata use https://www.smartt.website/. `npm run programme:files` regenerates the PDF, calendar, static programme pages and sharing image: run it after any programme change.
+- LinkedIn: https://www.linkedin.com/showcase/nivatlas/
+- Committee order: Boudhar, Hanich, Karbou, Nadia Rhoujjati, Haytam El Youssfi, then the other members in their previous order.

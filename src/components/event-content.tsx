@@ -3,11 +3,13 @@ import { useTheme } from "@/lib/theme"
 import { organizationLogo } from "@/lib/organization-logo"
 import { OrganizationLink } from "./organization-link"
 import { OrganisingCommittee } from "./organising-committee"
-import { ArrowDown, ArrowUpRight, ChevronDown } from "lucide-react"
+import { ArrowDown, ArrowUp, ArrowUpRight, CalendarPlus, ChevronDown, Download } from "lucide-react"
 import TextBlockAnimation from "@/components/ui/text-block-animation"
 import { AnimatedDisclosure } from "@/components/ui/animated-disclosure"
 import { LiquidGlassButton } from "@/components/ui/apple-tahoe-liquid-glass-button"
-import { APPLICATION_URL } from "@/lib/event-details"
+import { LINKEDIN_URL } from "@/lib/event-details"
+import { programme, marrakechDate } from "@/lib/programme"
+import { AgendaTable } from "./agenda-table"
 import { ApplicationBackground } from "./application-background"
 import { InteractiveGrid } from "@/components/ui/interactive-grid"
 import { SmarttFooter } from "./smartt-footer"
@@ -17,91 +19,67 @@ import "./event-content.css"
 
 type Language = "fr" | "en"
 
-// Alphabetical by family name; all participation remains provisional.
+// Everyone named in the "Intervenants" column of the 25 December 2026 programme,
+// alphabetical by family name. Names and affiliations only.
 const speakers = [
   {
     name: "Abdelghani Boudhar",
-    affiliation: "UCA · Marrakech",
-    fr: "Télédétection et suivi des ressources en eau",
-    en: "Remote sensing and water resource monitoring",
-  },
-  {
-    name: "Philippe Choler",
-    affiliation: "LECA · Grenoble",
-    fr: "Écologie alpine",
-    en: "Alpine ecology",
+    affiliation: "FSTG · UCA, Marrakech",
   },
   {
     name: "Roberto Colombo",
-    affiliation: "Remote Sensing of Environmental Dynamics Laboratory · University of Milan",
-    fr: "Télédétection et environnement",
-    en: "Remote sensing and the environment",
+    affiliation: { fr: "Université de Milano-Bicocca", en: "University of Milano-Bicocca" },
   },
   {
     name: "Guillaume Eynard-Bontemps",
     affiliation: "CNES · Toulouse",
-    fr: "Produits neige, prétraitement et visualisation",
-    en: "Snow products, preprocessing and visualisation",
   },
   {
     name: "Laurent Ferro-Famil",
     affiliation: "CESBIO · Toulouse",
-    fr: "Imagerie SAR",
-    en: "SAR imaging",
   },
   {
     name: "Roger Fjørtoft",
     affiliation: "CNES · Toulouse",
-    fr: "Produits SWOT et physique de la mesure",
-    en: "SWOT products and measurement physics",
+  },
+  {
+    name: "Abdessamad Hadri",
+    affiliation: "UM6P-IWRI",
+  },
+  {
+    name: "Lahoucine Hanich",
+    affiliation: "FSTG · UCA, Marrakech",
   },
   {
     name: "Jean-Baptiste Hernandez",
     affiliation: "Météo-France · CMS Lannion",
-    fr: "Observations et produits Meteosat Third Generation",
-    en: "Meteosat Third Generation observations and products",
   },
   {
     name: "Guillaume James",
     affiliation: "LJK · Grenoble",
-    fr: "Classification et segmentation d’images satellitaires",
-    en: "Satellite image classification and segmentation",
   },
   {
     name: "Fatima Karbou",
     affiliation: "CNRM/CEN · Météo-France/CNRS · Grenoble",
-    fr: "Télédétection SAR et applications nivo-hydrologiques",
-    en: "SAR remote sensing and snow hydrology",
   },
   {
-    name: "Adrien Mauss",
-    affiliation: "Météo-France · CMS Lannion",
-    fr: "Produits MTG et prétraitement des images SAR",
-    en: "MTG products and SAR image preprocessing",
+    name: "Rachida Lyazidi",
+    affiliation: {
+      fr: "DRPE · Ministère de l’Équipement et de l’Eau",
+      en: "DRPE · Ministry of Equipment and Water",
+    },
   },
   {
     name: "Hind Oubanas",
-    affiliation: "G-EAU · Montpellier",
-    fr: "Mission SWOT : algorithmes et science",
-    en: "The SWOT mission: algorithms and science",
+    affiliation: "INRAE, G-EAU · Montpellier",
   },
   {
     name: "Adina Racoviteanu",
     affiliation: "IGE · Grenoble",
-    fr: "Télédétection et glaciologie",
-    en: "Remote sensing and glaciology",
   },
   {
     name: "Claudia Ravasio",
-    affiliation: "Remote Sensing of Environmental Dynamics Laboratory · University of Milan",
-    fr: "Télédétection et hydrologie nivale",
-    en: "Remote sensing and snow hydrology",
-  },
-  {
-    name: "Mohamed El Mehdi Saidi",
-    affiliation: "UCA · Marrakech",
-    fr: "Hydrologie de surface",
-    en: "Surface hydrology",
+    affiliation: { fr: "Université de Milano-Bicocca", en: "University of Milano-Bicocca" },
   },
 ] as const
 
@@ -116,9 +94,17 @@ const copy = {
     ],
     schoolLink: "Explorer le programme",
     facts: [
-      { label: "Dates", value: "4–7 janvier 2027" },
+      {
+        label: "Dates",
+        value: "4–7 janvier 2027",
+        note: "Participants : du 4 au 6 janvier. Le 7 janvier est réservé aux intervenants.",
+      },
       { label: "Lieu", value: "FSTG Marrakech · Université Cadi Ayyad" },
-      { label: "Candidatures jusqu’au", value: "15 décembre 2026" },
+      {
+        label: "Candidatures",
+        value: "Closes",
+        note: "Date limite : 15 décembre 2026.",
+      },
     ],
     programTitle: "Au programme",
     programIntro:
@@ -160,51 +146,27 @@ const copy = {
         body: "Détecter la neige, suivre les zones d’eau et leur évolution, croiser les observations et explorer la modélisation hydrologique et écologique.",
       },
     ],
-    agendaTitle: "Quatre jours pour approfondir.",
+    agendaTitle: "Le programme, jour par jour.",
     agendaStatus:
-      "Programme préliminaire. Le détail des interventions et l’attribution des ateliers seront précisés. Les horaires sont indiqués en heure locale de Marrakech.",
-    agenda: [
-      {
-        date: "Lundi 4 janvier 2027",
-        hours: "14 h–18 h · Accueil dès 13 h",
-        title: "Introduction et observations",
-        body: "Accueil des participants, ouverture de l’école et enjeux de la gestion de l’eau. Présentation des missions satellitaires et des portails de données, démonstrations, puis vérification des accès, des comptes et de l’environnement Python.",
-      },
-      {
-        date: "Mardi 5 janvier 2027",
-        hours: "9 h–18 h",
-        title: "De la mesure à la variable physique",
-        body: "Présentations et démonstrations sur les observations SAR, optiques et hyperspectrales, ainsi que sur les produits SWOT et MTG. L’après-midi est consacré à l’accès aux données, à leur préparation et au partage des premiers résultats.",
-      },
-      {
-        date: "Mercredi 6 janvier 2027",
-        hours: "9 h–18 h",
-        title: "Méthodes et cas d’usage",
-        body: "Détection de la neige et des zones d’eau, segmentation, fusion d’observations et démélange spectral. Applications à l’hydrologie, à la biodiversité et à la modélisation, avec des approches d’apprentissage automatique et des ateliers pratiques.",
-      },
-      {
-        date: "Jeudi 7 janvier 2027",
-        hours: "9 h–13 h",
-        title: "Ateliers, restitutions et perspectives",
-        body: "Poursuite des ateliers, échanges sur la pérennisation des outils et présentation des résultats. La matinée se termine par une discussion sur les perspectives et la clôture de l’école.",
-      },
-    ],
+      "Programme préliminaire au 25 décembre 2026, susceptible de modifications. Les horaires sont indiqués en heure locale de Marrakech.",
+    programmePdf: "Télécharger le programme (PDF)",
+    programmeCalendar: "Ajouter à mon agenda",
     speakersTitle: "Intervenants",
-    speakersIntro:
-      "Des échanges entre observation spatiale, hydrologie, mathématiques et écologie.",
+    speakersIntro: "Des échanges entre observation spatiale, hydrologie, neige et mathématiques.",
     provisional:
-      "Intervenants présentés par ordre alphabétique. Les thématiques sont indiquées à titre de présentation ; les participations, les titres des interventions et les créneaux seront confirmés dans le programme définitif.",
-    topicPending: "Thématique à préciser",
+      "Liste alphabétique établie d’après le programme préliminaire du 25 décembre 2026, susceptible de modifications.",
     practicalTitle: "Préparer\nsa venue.",
     practicalIntro:
       "L’école s’adresse aux étudiantes et étudiants de master 2 et du cycle ingénieur, aux doctorants, aux chercheurs et aux gestionnaires des ressources en eau.",
+    practicalPending:
+      "Informations pratiques en cours de préparation. La salle, l’accès, l’hébergement et les consignes d’installation seront publiés ici.",
     location: "FSTG Marrakech",
     locationLabel: "Lieu",
     locationNote: "Université Cadi Ayyad · Marrakech, Maroc. La salle sera précisée.",
     year: "4–7 janvier 2027",
     dateLabel: "Dates",
     dateNote:
-      "École en présentiel. Accueil le lundi 4 janvier 2027 dès 13 h ; clôture le jeudi 7 janvier 2027 à 13 h.",
+      "Participants : du lundi 4 janvier (accueil dès 13 h) au mercredi 6 janvier (clôture de 18 h à 18 h 30), en présentiel. Jeudi 7 janvier : réservé aux intervenants.",
     faqs: [
       {
         question: "À qui s’adresse l’école ?",
@@ -212,9 +174,9 @@ const copy = {
           "Aux étudiantes et étudiants de master 2 et du cycle ingénieur, aux doctorants, aux chercheurs et aux gestionnaires qui souhaitent développer leurs compétences en télédétection et en suivi des ressources en eau.",
       },
       {
-        question: "Comment candidater ?",
+        question: "Peut-on encore candidater ?",
         answer:
-          "Remplissez le formulaire de candidature au plus tard le 15 décembre 2026. Préparez un CV court et une présentation de votre motivation. Le nombre de places est limité.",
+          "Non, les candidatures sont closes. La date limite était fixée au 15 décembre 2026.",
       },
       {
         question: "Faut-il apporter un ordinateur ?",
@@ -224,7 +186,7 @@ const copy = {
       {
         question: "La participation est-elle gratuite ?",
         answer:
-          "Oui, la participation à l’école est gratuite. Une candidature reste nécessaire et le nombre de places est limité.",
+          "Oui, la participation à l’école est gratuite. Les candidatures sont désormais closes.",
       },
       {
         question: "Quelles sont les possibilités d’hébergement et de prise en charge ?",
@@ -238,12 +200,13 @@ const copy = {
       },
     ],
     committee: "Comité d’organisation",
-    applicationTitle: "Rejoignez\nSMARTT-27.",
+    applicationTitle: "Candidatures\ncloses.",
     applicationBody:
-      "Développez vos compétences en télédétection des ressources en eau, échangez avec les experts et mettez les méthodes en pratique. La participation est gratuite, sur candidature, dans la limite des places disponibles.",
-    applicationStatus:
-      "Candidatures jusqu’au 15 décembre 2026. Préparez un CV court et une présentation de votre motivation, puis remplissez le formulaire.",
-    applicationLink: "Remplir le formulaire de candidature",
+      "Les candidatures à SMARTT-27 sont closes depuis le 15 décembre 2026. Merci à toutes les personnes qui ont candidaté.",
+    applicationStatus: "Retrouvez le programme sur cette page et suivez l’actualité sur LinkedIn.",
+    applicationLink: "Consulter le programme",
+    linkedin: "Suivre sur LinkedIn",
+    newTab: " (nouvel onglet)",
     organizer: "Organisation",
     collaboration: "En collaboration avec",
   },
@@ -257,9 +220,17 @@ const copy = {
     ],
     schoolLink: "Explore the programme",
     facts: [
-      { label: "Dates", value: "4–7 January 2027" },
+      {
+        label: "Dates",
+        value: "4–7 January 2027",
+        note: "Participants: 4–6 January. 7 January is for speakers only.",
+      },
       { label: "Venue", value: "FSTG Marrakech · Cadi Ayyad University" },
-      { label: "Application deadline", value: "15 December 2026" },
+      {
+        label: "Applications",
+        value: "Closed",
+        note: "Deadline: 15 December 2026.",
+      },
     ],
     programTitle: "Programme",
     programIntro:
@@ -301,51 +272,28 @@ const copy = {
         body: "Detect snow, track changes in water bodies, combine observations and explore hydrological and ecological modelling.",
       },
     ],
-    agendaTitle: "Four days to deepen your knowledge.",
+    agendaTitle: "The programme, day by day.",
     agendaStatus:
-      "Preliminary programme. Individual sessions and workshop assignments will be confirmed. All times are local to Marrakech.",
-    agenda: [
-      {
-        date: "Monday 4 January 2027",
-        hours: "14:00–18:00 · Welcome from 13:00",
-        title: "Introduction and observations",
-        body: "Participant welcome, opening session and water management challenges. An introduction to satellite missions and data portals, demonstrations, then checks of data access, accounts and the Python environment.",
-      },
-      {
-        date: "Tuesday 5 January 2027",
-        hours: "09:00–18:00",
-        title: "From measurements to physical variables",
-        body: "Talks and demonstrations on SAR, optical and hyperspectral observations, alongside SWOT and MTG products. Afternoon workshops cover data access and preparation, followed by a discussion of initial results.",
-      },
-      {
-        date: "Wednesday 6 January 2027",
-        hours: "09:00–18:00",
-        title: "Methods and applications",
-        body: "Snow and water detection, segmentation, observation fusion and spectral unmixing. Applications to hydrology, biodiversity and modelling, including machine learning approaches and practical workshops.",
-      },
-      {
-        date: "Thursday 7 January 2027",
-        hours: "09:00–13:00",
-        title: "Workshops, results and next steps",
-        body: "Continued practical work, discussion of how to maintain the tools and presentation of results. The morning concludes with a discussion of future directions and the closing session.",
-      },
-    ],
+      "Preliminary programme as of 25 December 2026, subject to change. All times are local to Marrakech.",
+    programmePdf: "Download the programme (PDF)",
+    programmeCalendar: "Add to my calendar",
     speakersTitle: "Speakers",
     speakersIntro:
-      "A conversation across satellite observation, hydrology, mathematics and ecology.",
+      "A conversation across satellite observation, hydrology, snow science and mathematics.",
     provisional:
-      "Speakers are listed alphabetically, with an overview of their topics. Participation, session titles and time slots will be confirmed in the final programme.",
-    topicPending: "Topic to be confirmed",
+      "Listed alphabetically, following the preliminary programme of 25 December 2026, which is subject to change.",
     practicalTitle: "Plan\nyour visit.",
     practicalIntro:
       "The school is intended for second-year master’s students, engineering students, doctoral students, researchers and water resource managers.",
+    practicalPending:
+      "Practical information is being prepared. The room, access, accommodation and software setup instructions will be published here.",
     location: "FSTG Marrakech",
     locationLabel: "Venue",
     locationNote: "Cadi Ayyad University · Marrakech, Morocco. The room will be announced.",
     year: "4–7 January 2027",
     dateLabel: "Dates",
     dateNote:
-      "In person. Welcome from 13:00 on Monday 4 January 2027; closing at 13:00 on Thursday 7 January 2027.",
+      "Participants: Monday 4 January (welcome from 13:00) to Wednesday 6 January (closing session 18:00–18:30), in person. Thursday 7 January: speakers only.",
     faqs: [
       {
         question: "Who is the school for?",
@@ -353,9 +301,8 @@ const copy = {
           "Second-year master’s students, engineering students, doctoral students, researchers and managers who want to develop skills in remote sensing and water resource monitoring.",
       },
       {
-        question: "How do I apply?",
-        answer:
-          "Complete the application form by 15 December 2026. Prepare a short CV and a statement of motivation. Places are limited.",
+        question: "Can I still apply?",
+        answer: "No, applications are closed. The deadline was 15 December 2026.",
       },
       {
         question: "Do I need to bring a laptop?",
@@ -364,8 +311,7 @@ const copy = {
       },
       {
         question: "Is participation free?",
-        answer:
-          "Yes, participation in the school is free. An application is still required and places are limited.",
+        answer: "Yes, participation in the school is free. Applications are now closed.",
       },
       {
         question: "What accommodation and financial support are available?",
@@ -379,12 +325,13 @@ const copy = {
       },
     ],
     committee: "Organising committee",
-    applicationTitle: "Join\nSMARTT-27.",
+    applicationTitle: "Applications\nclosed.",
     applicationBody:
-      "Develop your skills in remote sensing for water resources, exchange ideas with experts and put the methods into practice. Participation is free, subject to application and available places.",
-    applicationStatus:
-      "Apply by 15 December 2026. Prepare a short CV and a statement of motivation, then complete the application form.",
-    applicationLink: "Complete the application form",
+      "Applications for SMARTT-27 closed on 15 December 2026. Thank you to everyone who applied.",
+    applicationStatus: "Explore the programme on this page and follow the latest news on LinkedIn.",
+    applicationLink: "View the programme",
+    linkedin: "Follow on LinkedIn",
+    newTab: " (new tab)",
     organizer: "Organised by",
     collaboration: "In collaboration with",
   },
@@ -425,6 +372,8 @@ export const EventContent = memo(function EventContent({
 }) {
   const t = copy[language]
   const { theme } = useTheme()
+  // During the school, today's panel is already open.
+  const today = marrakechDate()
 
   return (
     <>
@@ -450,6 +399,7 @@ export const EventContent = memo(function EventContent({
                 <dt>{fact.label}</dt>
                 <dd>
                   <span>{fact.value}</span>
+                  {"note" in fact && <small>{fact.note}</small>}
                 </dd>
               </div>
             ))}
@@ -514,23 +464,38 @@ export const EventContent = memo(function EventContent({
           <div className="programme-agenda">
             <h3>{t.agendaTitle}</h3>
             <p className="agenda-status">{t.agendaStatus}</p>
+            <div className="agenda-actions">
+              <a
+                className="event-text-link"
+                href={`/programme/smartt-27-programme-${language}.pdf`}
+                download
+              >
+                <span>{t.programmePdf}</span>
+                <Download size={17} aria-hidden="true" />
+              </a>
+              <a className="event-text-link" href={`/programme/smartt-27-${language}.ics`} download>
+                <span>{t.programmeCalendar}</span>
+                <CalendarPlus size={17} aria-hidden="true" />
+              </a>
+            </div>
             <div className="agenda-days">
-              {t.agenda.map((day) => (
+              {programme.map((day) => (
                 <AnimatedDisclosure
                   className="agenda-day"
-                  key={day.date}
+                  key={day.date.fr}
+                  defaultOpen={day.isoDate === today}
                   summaryClassName="agenda-toggle"
                   summary={
                     <>
-                      <span className="agenda-date">{day.date}</span>
-                      <span className="agenda-title">{day.title}</span>
+                      <span className="agenda-date">{day.date[language]}</span>
+                      <span className="agenda-title">{day.title[language]}</span>
                       <ChevronDown size={20} aria-hidden="true" />
                     </>
                   }
                 >
                   <div className="agenda-description">
-                    <p className="agenda-hours">{day.hours}</p>
-                    <p>{day.body}</p>
+                    <p className="agenda-hours">{day.hours[language]}</p>
+                    <AgendaTable day={day} language={language} />
                   </div>
                 </AnimatedDisclosure>
               ))}
@@ -560,13 +525,10 @@ export const EventContent = memo(function EventContent({
             {speakers.map((speaker) => (
               <li className="speaker" key={speaker.name}>
                 <h3>{speaker.name}</h3>
-                <p className="speaker-affiliation">{speaker.affiliation}</p>
-                <p
-                  className={
-                    speaker[language] ? "speaker-topic" : "speaker-topic speaker-topic-pending"
-                  }
-                >
-                  {speaker[language] ?? t.topicPending}
+                <p className="speaker-affiliation">
+                  {typeof speaker.affiliation === "string"
+                    ? speaker.affiliation
+                    : speaker.affiliation[language]}
                 </p>
               </li>
             ))}
@@ -591,6 +553,7 @@ export const EventContent = memo(function EventContent({
             <div className="practical-summary">
               <p>{t.practicalIntro}</p>
             </div>
+            <p className="practical-pending">{t.practicalPending}</p>
             <dl className="practical-facts">
               <div>
                 <dt>{t.locationLabel}</dt>
@@ -645,13 +608,23 @@ export const EventContent = memo(function EventContent({
               </div>
               <p className="application-status">{t.applicationStatus}</p>
               <LiquidGlassButton asChild appearance="light" material="regular" interactive>
-                <a className="application-form-link" href={APPLICATION_URL}>
+                <a className="application-form-link" href="#programme">
                   <span className="application-form-label">{t.applicationLink}</span>
                   <span className="application-form-arrow" aria-hidden="true">
-                    <ArrowUpRight size={22} strokeWidth={1.8} />
+                    <ArrowUp size={22} strokeWidth={1.8} />
                   </span>
                 </a>
               </LiquidGlassButton>
+              <a
+                className="event-text-link application-linkedin"
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{t.linkedin}</span>
+                <ArrowUpRight size={17} aria-hidden="true" />
+                <span className="sr-only">{t.newTab}</span>
+              </a>
             </div>
           </div>
         </section>

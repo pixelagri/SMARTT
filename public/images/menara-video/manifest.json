@@ -1,6 +1,6 @@
 {
   "source": "user-provided-video",
-  "version": "2dbc896eb45e-native-1920-q90-q85",
+  "version": "2dbc896eb45e-1920-q76-q68",
   "sourceFilename": "menara-door-source.mp4",
   "sourceSha256": "2dbc896eb45ecf3680c3fc077381262406966d8cd7664f1b34ca63907a236263",
   "sourceDuration": 6,
@@ -11,8 +11,8 @@
   "firstNearWhiteFrame": 128,
   "width": 1920,
   "height": 1080,
-  "quality": 90,
-  "bytes": 14370336,
+  "quality": 76,
+  "bytes": 8133768,
   "frames": [
     "/images/menara-video/desktop/frame-000.webp",
     "/images/menara-video/desktop/frame-001.webp",
@@ -163,8 +163,8 @@
     "mobile": {
       "width": 1920,
       "height": 1080,
-      "quality": 85,
-      "bytes": 11307140,
+      "quality": 68,
+      "bytes": 7289098,
       "frames": [
         "/images/menara-video/mobile/frame-000.webp",
         "/images/menara-video/mobile/frame-001.webp",

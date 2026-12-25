@@ -2,8 +2,9 @@ import { useCallback, useEffect, useLayoutEffect, useState } from "react"
 import { NavBar } from "@/components/ui/tubelight-navbar"
 import { MenaraHero } from "@/components/menara-hero"
 import { EventContent } from "@/components/event-content"
-import { sectionScrollTop, useSectionNavigation } from "@/hooks/use-section-navigation"
+import { sectionIds, sectionScrollTop, useSectionNavigation } from "@/hooks/use-section-navigation"
 import { useTheme } from "@/lib/theme"
+import { SITE_URL } from "@/lib/event-details"
 
 export type Language = "fr" | "en"
 
@@ -14,7 +15,10 @@ export default function App() {
   const [language, setLanguage] = useState<Language>(() =>
     new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "fr",
   )
-  const [phase, setPhase] = useState<"intro" | "reading" | "return-cover" | "return-video">("intro")
+  // A shared link such as #programme goes straight to its section.
+  const [phase, setPhase] = useState<"intro" | "reading" | "return-cover" | "return-video">(() =>
+    (sectionIds as readonly string[]).includes(window.location.hash.slice(1)) ? "reading" : "intro",
+  )
   const introComplete = phase === "reading"
   const activeId = useSectionNavigation(introComplete)
   const showContent = introComplete || phase === "return-cover"
@@ -38,9 +42,12 @@ export default function App() {
       ?.setAttribute(
         "content",
         language === "fr"
-          ? "SMARTT-27 : télédétection spatiale et ressources en eau, du 4 au 7 janvier 2027 à la FSTG de Marrakech. Participation gratuite. Candidatures jusqu’au 15 décembre 2026."
-          : "SMARTT-27: satellite remote sensing and water resources, 4–7 January 2027 at FSTG Marrakech. Free participation. Application deadline: 15 December 2026.",
+          ? "SMARTT-27 : télédétection spatiale et ressources en eau, du 4 au 7 janvier 2027 à la FSTG de Marrakech. Programme, intervenants et informations pratiques."
+          : "SMARTT-27: satellite remote sensing and water resources, 4–7 January 2027 at FSTG Marrakech. Programme, speakers and practical information.",
       )
+    document
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute("href", language === "en" ? `${SITE_URL}?lang=en` : SITE_URL)
     const url = new URL(window.location.href)
     if (language === "en") url.searchParams.set("lang", "en")
     else url.searchParams.delete("lang")
@@ -66,9 +73,13 @@ export default function App() {
     // Consume the tail of the gesture that finished the video. The reading page
     // stays at its intended arrival position while the header descends.
     const start = performance.now()
-    const arrivalY = window.scrollY
     let lastInput = start
     let released = false
+    // Resolve the destination live: on a direct link, late fonts move the section.
+    const holdPosition = () => {
+      const top = element ? sectionScrollTop(element) : 0
+      if (Math.abs(window.scrollY - top) >= 1) window.scrollTo({ top, behavior: "instant" })
+    }
     let timer: ReturnType<typeof setTimeout>
     document.documentElement.dataset.entrySettling = "true"
     const release = () => {
@@ -84,6 +95,7 @@ export default function App() {
       window.removeEventListener("click", release, true)
     }
     const check = () => {
+      holdPosition()
       const now = performance.now()
       if (now - start >= 2000 || (now - start >= 900 && now - lastInput >= 180)) release()
       else timer = setTimeout(check, 60)
@@ -103,7 +115,6 @@ export default function App() {
         return
       consume(event)
     }
-    const holdPosition = () => window.scrollTo({ top: arrivalY, behavior: "instant" })
     window.addEventListener("wheel", consume, { passive: false, capture: true })
     window.addEventListener("touchmove", consume, { passive: false, capture: true })
     window.addEventListener("keydown", consumeKey, true)

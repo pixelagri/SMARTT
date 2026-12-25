@@ -38,7 +38,7 @@ for (const viewport of [
     await expect(page.locator("html")).toHaveAttribute("lang", "en")
     await expect(language).toHaveAttribute("aria-checked", "true")
     await expect(topbar.locator(".intro-edition")).toContainText("Thematic school")
-    await expect(page.locator(".enter-school")).toContainText("Discover & Apply")
+    await expect(page.locator(".enter-school")).toContainText("Discover the school")
     await expect(page.locator(".sequence-canvas")).toHaveAttribute("data-frame", "0")
     expect(
       await page.evaluate((node) => node === document.querySelector(".sequence-canvas"), canvas),
@@ -178,9 +178,7 @@ test("Chromium uses the refractive glass layer without changing button semantics
   await expect
     .poll(() => lens.evaluate((node) => getComputedStyle(node).backdropFilter))
     .toContain("url(")
-  await expect(button).toHaveAccessibleName(
-    "Découvrir & Candidater — découvrir l’école et les modalités de candidature",
-  )
+  await expect(button).toHaveAccessibleName("Découvrir l’école — lancer l’animation d’entrée")
   expect(await button.evaluate((node) => node.tagName)).toBe("BUTTON")
   expect(await lens.evaluate((node) => getComputedStyle(node).pointerEvents)).toBe("none")
   await expect(button).toBeEnabled()
@@ -214,9 +212,7 @@ for (const engine of [firefox, webkit]) {
       expect(backdrop).toContain("blur(")
       expect(backdrop).not.toContain("url(")
       await page.locator(".intro-topbar .language-switch").click()
-      await expect(button).toHaveAccessibleName(
-        "Discover & Apply — explore the school and application details",
-      )
+      await expect(button).toHaveAccessibleName("Discover the school — play the opening animation")
       await expect(page.locator(".intro-edition")).toContainText("Thematic school")
       expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(
         false,

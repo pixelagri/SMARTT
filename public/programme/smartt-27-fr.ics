@@ -1,0 +1,83 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SMARTT-27//Programme//FR
+BEGIN:VTIMEZONE
+TZID:Africa/Casablanca
+BEGIN:STANDARD
+DTSTART:20260101T000000
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0100
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:2027-01-04@smartt.website
+DTSTAMP:20261225T120000Z
+DTSTART;TZID=Africa/Casablanca:20270104T130000
+DTEND;TZID=Africa/Casablanca:20270104T180000
+SUMMARY:SMARTT-27 — Introduction et observations
+LOCATION:FSTG\, Avenue Abdelkarim Elkhattabi\, Marrakech
+DESCRIPTION:Programme préliminaire au 25 décembre 2026\, susceptible de
+  modifications. Heure locale de Marrakech. La journée du 7 janvier est r
+ éservée aux intervenants.\n\n13:00 – 13:45 Accueil des participants\n
+ 13:45 – 14:20 Mots de bienvenue et introductions\n14:20 – 14:30 Prés
+ entation du programme de l’école\n14:30 – 14:45 Gestion de l’eau d
+ ’aujourd’hui et de demain : état des lieux\, besoins en observation 
+ et méthodes\n14:45 – 15:10 Estimer par télédétection les variations
+  du stockage des eaux souterraines : nappe du Haouz-Mejjate\n15:10 – 15
+ :30 Beyond Rainfall Deficit: Rethinking Drought Characterization in Arid 
+ Environment\n15:30 – 15:45 Pause café\n15:45 – 16:30 Observations et
+  produits satellites : nouveaux portails\, missions actuelles et futures\
+ n16:30 – 17:15 Démonstration : portails GEODES\, Hydroweb.Next\, Data 
+ Terra et Copernicus\n17:15 – 18:00 Vérifications techniques : accès c
+ loud\, Python\, comptes et données
+URL:https://www.smartt.website/#programme
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-05@smartt.website
+DTSTAMP:20261225T120000Z
+DTSTART;TZID=Africa/Casablanca:20270105T090000
+DTEND;TZID=Africa/Casablanca:20270105T180000
+SUMMARY:SMARTT-27 — De la physique de la mesure à la variable physique
+LOCATION:FSTG\, Avenue Abdelkarim Elkhattabi\, Marrakech
+DESCRIPTION:Programme préliminaire au 25 décembre 2026\, susceptible de
+  modifications. Heure locale de Marrakech. La journée du 7 janvier est r
+ éservée aux intervenants.\n\n09:00 – 09:45 Observations SAR de la nei
+ ge et de l’eau : de la mesure à la variable physique\n09:50 – 10:10 
+ Observations optiques de la neige et de l’eau : algorithmes et produits
+  (LIS\, SurfWater)\n10:15 – 11:00 Observations et produits SWOT HR\n11:
+ 00 – 11:25 Pause café et session posters\n11:30 – 12:00 Meteosat Thi
+ rd Generation (MTG)\n12:00 – 12:45 Télédétection hyperspectrale et t
+ hermique des surfaces enneigées\n12:45 – 14:00 Déjeuner\n14:00 – 15
+ :00 Atelier : accès aux données et produits (portails\, STAC\, EODag\, 
+ Jupyter)\n15:00 – 16:00 Atelier : démélange spectral et classificatio
+ n\n16:00 – 16:25 Pause café et session posters\n16:30 – 18:00 Atelie
+ r : produits élaborés MTG (neige\, nuages\, orages…) et cas d’usage
+URL:https://www.smartt.website/#programme
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-06@smartt.website
+DTSTAMP:20261225T120000Z
+DTSTART;TZID=Africa/Casablanca:20270106T093000
+DTEND;TZID=Africa/Casablanca:20270106T183000
+SUMMARY:SMARTT-27 — Méthodes et cas d’usage
+LOCATION:FSTG\, Avenue Abdelkarim Elkhattabi\, Marrakech
+DESCRIPTION:Programme préliminaire au 25 décembre 2026\, susceptible de
+  modifications. Heure locale de Marrakech. La journée du 7 janvier est r
+ éservée aux intervenants.\n\n09:30 – 10:30 Segmentation et fusion de 
+ données optiques/radar : exemple de la neige et des retenues d’eau\n10
+ :30 – 11:10 Cartographie des paramètres de la neige à partir de donn
+ ées PRISMA : indices spectraux et transfert radiatif\n11:10 – 11:40 Pa
+ use café et session posters\n11:45 – 12:20 Applications de SWOT sur le
+ s eaux continentales\n12:20 – 14:00 Déjeuner\n14:00 – 15:00 Atelier 
+ : analyse et visualisation de données à l’échelle (Xarray\, JupyterG
+ IS)\n15:00 – 15:45 Atelier : détecter la neige et les zones d’eau\, 
+ suivre leur évolution\n15:45 – 16:15 Atelier : détecter la neige dans
+  mon bassin versant (lignes de neige\, dates de déneigement)\n16:15 – 
+ 16:40 Pause café et session posters\n16:45 – 17:30 Atelier : paramètr
+ es de la neige à partir de données PRISMA (indices spectraux\, transfer
+ t radiatif)\n17:30 – 18:00 Ateliers personnels : échanges sur les thé
+ matiques de recherche des participants volontaires\n18:00 – 18:30 Séan
+ ce de clôture
+URL:https://www.smartt.website/#programme
+END:VEVENT
+END:VCALENDAR

@@ -179,6 +179,15 @@
   line-height: 1.5;
   font-weight: 500;
 }
+.school-facts dd small {
+  display: block;
+  margin-top: 6px;
+  max-width: 36ch;
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
 .school-body-grid {
   display: grid;
   grid-template-columns: repeat(24, minmax(0, 1fr));
@@ -315,6 +324,13 @@
   font-size: 14px;
   line-height: 1.65;
 }
+.agenda-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin-top: 20px;
+  color: var(--primary);
+}
 .agenda-days {
   margin-top: 32px;
 }
@@ -377,7 +393,6 @@
   transform: rotate(180deg);
 }
 .agenda-description {
-  max-width: 75ch;
   padding: 24px var(--layout-unit);
   font-size: 16px;
   line-height: 1.75;
@@ -389,6 +404,47 @@
   font-size: 14px;
   font-weight: 500;
 }
+.agenda-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: left;
+}
+.agenda-table th {
+  padding: 8px 16px 8px 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+.agenda-table th:first-child {
+  width: 140px;
+}
+.agenda-table th:last-child {
+  width: 36%;
+}
+.agenda-table td {
+  padding: 14px 16px 14px 0;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+.agenda-table .agenda-time {
+  color: var(--primary);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.agenda-table .agenda-session {
+  color: var(--foreground);
+}
+.agenda-table .agenda-pause td {
+  padding-block: 9px;
+  background: var(--muted);
+}
+.agenda-table .agenda-pause .agenda-session {
+  color: inherit;
+}
 .speakers-section {
   padding-top: 42px;
 }
@@ -396,7 +452,7 @@
   display: grid;
   grid-template-columns: repeat(24, minmax(0, 1fr));
   gap: 0;
-  align-items: end;
+  align-items: start;
 }
 .speakers-introduction > :first-child {
   grid-column: 1 / 13;
@@ -438,16 +494,6 @@
   font-size: 13px;
   line-height: 1.6;
   color: var(--primary);
-}
-.speaker p.speaker-topic {
-  margin-top: 18px;
-  max-width: 32ch;
-  font-size: 14px;
-  line-height: 1.65;
-  color: #516078;
-}
-.speaker p.speaker-topic-pending {
-  font-size: 13px;
 }
 .committee-section {
   scroll-margin-top: 110px;
@@ -496,6 +542,16 @@
   max-width: 43ch;
   font-size: 18px;
   line-height: 1.65;
+}
+.practical-introduction p.practical-pending {
+  margin-top: 24px;
+  padding: 14px 18px;
+  max-width: 54ch;
+  border-radius: 14px;
+  background: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
 }
 .practical-facts {
   display: grid;
@@ -679,6 +735,11 @@
 }
 .application-copy .application-form-link {
   color: #263e7a;
+}
+.application-copy .application-linkedin {
+  display: flex;
+  width: fit-content;
+  margin-top: 20px;
 }
 .application-form-arrow {
   display: grid;
@@ -926,6 +987,49 @@ html[data-theme="dark"] .application-form-link:is(:hover, :focus-visible) {
   .agenda-description {
     font-size: 15px;
   }
+  /* Narrow columns leave wide gaps between justified words. */
+  .event-content p,
+  .smartt-footer .rdf-tag {
+    text-align: left;
+  }
+  .event-content p .text-reveal-line:not(:last-child) {
+    text-align-last: start;
+  }
+  .agenda-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .agenda-table,
+  .agenda-table tbody,
+  .agenda-table tr,
+  .agenda-table td {
+    display: block;
+  }
+  .agenda-table tr {
+    padding-block: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .agenda-table td,
+  .agenda-table .agenda-pause td {
+    padding: 0;
+    border: 0;
+  }
+  .agenda-table td + td {
+    margin-top: 4px;
+  }
+  .agenda-table .agenda-time:empty {
+    display: none;
+  }
+  .agenda-table .agenda-speakers {
+    font-size: 14px;
+  }
+  .agenda-table .agenda-pause {
+    padding: 10px 12px;
+    background: var(--muted);
+  }
   .speakers-section {
     padding-top: 18px;
   }
@@ -950,13 +1054,6 @@ html[data-theme="dark"] .application-form-link:is(:hover, :focus-visible) {
     overflow-wrap: anywhere;
   }
   .speaker-affiliation {
-    font-size: 11px;
-  }
-  .speaker p.speaker-topic {
-    margin-top: 13px;
-    font-size: 12px;
-  }
-  .speaker p.speaker-topic-pending {
     font-size: 11px;
   }
   .practical-summary {
@@ -1040,9 +1137,6 @@ html[data-theme="dark"] .application-form-link:is(:hover, :focus-visible) {
   }
   .speaker-affiliation {
     font-size: 13px;
-  }
-  .speaker p.speaker-topic {
-    font-size: 14px;
   }
 }
 

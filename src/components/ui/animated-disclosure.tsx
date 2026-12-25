@@ -6,6 +6,8 @@ interface AnimatedDisclosureProps {
   summaryClassName: string
   summary: ReactNode
   children: ReactNode
+  /** Initial state only; the reader stays in control afterwards. */
+  defaultOpen?: boolean
 }
 
 /** Native disclosure semantics with an interruptible, measured body reveal. */
@@ -14,10 +16,12 @@ export function AnimatedDisclosure({
   summaryClassName,
   summary,
   children,
+  defaultOpen = false,
 }: AnimatedDisclosureProps) {
   const detailsRef = useRef<HTMLDetailsElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
+  const initiallyOpen = useRef(defaultOpen)
 
   useEffect(() => {
     const details = detailsRef.current
@@ -27,6 +31,8 @@ export function AnimatedDisclosure({
     if (!details || !panel || !content || !trigger) return
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    if (initiallyOpen.current) details.open = true
+    initiallyOpen.current = false
     let expanded = details.open
     let animation: Animation | null = null
     let endTime = 0

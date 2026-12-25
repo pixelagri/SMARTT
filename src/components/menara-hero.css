@@ -369,6 +369,35 @@ html[data-theme="dark"] .identity-plane::before {
   font-weight: 500;
   white-space: nowrap;
 }
+.skip-intro {
+  position: absolute;
+  z-index: 6;
+  right: max(clamp(18px, 3vw, 44px), env(safe-area-inset-right));
+  bottom: max(29px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgb(38 62 122 / 22%);
+  border-radius: 24px;
+  background: rgb(244 245 251 / 88%);
+  color: #263e7a;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.skip-intro:hover {
+  background: #fff;
+}
+html[data-theme="dark"] .skip-intro {
+  border-color: rgb(185 201 255 / 28%);
+  background: rgb(15 24 46 / 82%);
+  color: #e8ecf8;
+}
+html[data-theme="dark"] .skip-intro:hover {
+  background: #1b2a48;
+}
 .entry-arrow {
   animation: entry-arrow-hint 4.5s cubic-bezier(0.22, 1, 0.36, 1) infinite paused;
 }
@@ -561,6 +590,34 @@ html[data-theme="dark"] .identity-plane::before {
   .satellite-orbit {
     top: 80px;
     width: 24px;
+  }
+}
+/* Phones have partner marks along the bottom: keep the skip under the switches. */
+@media (max-width: 599px) {
+  .skip-intro {
+    top: calc(80px + env(safe-area-inset-top));
+    bottom: auto;
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+}
+@media (max-height: 700px) and (max-width: 599px) {
+  .skip-intro {
+    top: 66px;
+    min-height: 36px;
+  }
+}
+/* No free corner remains here; the keyboard skip and entry button stay available. */
+@media (max-height: 500px) and (max-width: 599px) {
+  .skip-intro {
+    display: none;
+  }
+}
+/* The entry button takes this corner on short, wide screens. */
+@media (max-height: 500px) and (min-width: 600px) {
+  .skip-intro {
+    top: 68px;
+    bottom: auto;
   }
 }
 /* Compact browser panes need a height-led title as well as phone width rules. */
