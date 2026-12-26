@@ -60,7 +60,7 @@ for (const viewport of [
     await expect(fees.locator(".disclosure-content")).toContainText(
       "Les candidatures sont désormais closes",
     )
-    await expect(page.locator(".committee-faculty-list > li")).toHaveCount(13)
+    await expect(page.locator(".committee-faculty-list > li")).toHaveCount(14)
     await expect(page.locator(".committee-doctoral-list > li")).toHaveCount(8)
     const map = page.locator(".venue-map iframe")
     await expect(map).toHaveAttribute("title", "Carte de situation de la FSTG Marrakech")

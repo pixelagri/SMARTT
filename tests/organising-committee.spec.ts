@@ -9,6 +9,7 @@ const professors = [
   "Haytam El Youssfi",
   "Ali Rhoujjati",
   "Anas CHARBAOUI",
+  "Bouchra Bargam",
   "Chakir Adnane",
   "Hassan Ibouh",
   "Jalal Moustadraf",
@@ -33,7 +34,7 @@ for (const scenario of [
   { width: 768, height: 1024, language: "fr", theme: "dark", columns: 2 },
   { width: 390, height: 844, language: "en", theme: "light", columns: 1 },
 ] as const) {
-  test(`committee preserves all 21 names and affiliations: ${scenario.language}/${scenario.theme}/${scenario.width}`, async ({
+  test(`committee preserves all 22 names and affiliations: ${scenario.language}/${scenario.theme}/${scenario.width}`, async ({
     page,
   }, testInfo) => {
     const errors: string[] = []
@@ -72,6 +73,7 @@ for (const scenario of [
       "IrrigSense / ABS · UM6P, Rabat",
       facultyAffiliation,
       facultyAffiliation,
+      "ACDI, University of Cape Town (UCT), South Africa",
       facultyAffiliation,
       facultyAffiliation,
       facultyAffiliation,

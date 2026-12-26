@@ -133,7 +133,7 @@ for (const profile of [
       })
       await expect(link).toHaveAttribute("aria-current", "location")
       await expect(page.locator("#comite")).toBeFocused()
-      await expect(page.locator(".committee-faculty-list > li")).toHaveCount(13)
+      await expect(page.locator(".committee-faculty-list > li")).toHaveCount(14)
       await expect(page.locator(".committee-doctoral-list > li")).toHaveCount(8)
       await expect(page.locator(".committee-faculty-list")).toContainText("Anas CHARBAOUI")
       const clearance = await page.evaluate(
