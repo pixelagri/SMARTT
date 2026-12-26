@@ -89,7 +89,7 @@ const copy = {
     schoolParagraphs: [
       "Face aux changements climatiques, à la récurrence des sécheresses et à la pression croissante sur les ressources en eau, le développement de méthodes innovantes pour observer, comprendre et anticiper les dynamiques hydrologiques constitue un enjeu scientifique et opérationnel majeur. La télédétection spatiale offre aujourd’hui des possibilités considérables pour le suivi des composantes du cycle de l’eau, notamment la pluie, la neige, les cours d’eau, les réservoirs et les milieux naturels, à différentes échelles spatiales et temporelles.",
       "Les progrès récents des missions satellitaires, ainsi que le développement des méthodes de traitement d’images, de fusion multi-capteurs et d’intelligence artificielle, ouvrent de nouvelles perspectives pour l’estimation des variables hydrologiques et environnementales.",
-      "Dans ce contexte, l’École thématique SMARTT 2027, organisée par la Faculté des Sciences et Techniques de l’Université Cadi Ayyad, en partenariat avec Météo-France et le CNES, vise à proposer une formation scientifique et technique de haut niveau, combinant apports théoriques, présentations d’experts internationaux et ateliers pratiques.",
+      "Dans ce contexte, l’École thématique SMARTT 2027, organisée par la Faculté des Sciences et Techniques de l’Université Cadi Ayyad, en partenariat avec Météo-France, le CNES et le CNRS, vise à proposer une formation scientifique et technique de haut niveau, combinant apports théoriques, présentations d’experts internationaux et ateliers pratiques.",
       "L’objectif général de SMARTT 2027 est de renforcer les compétences en observation spatiale et en exploitation avancée des données satellitaires pour le suivi des ressources en eau et des systèmes environnementaux.",
     ],
     schoolLink: "Explorer le programme",
@@ -146,15 +146,13 @@ const copy = {
         body: "Détecter la neige, suivre les zones d’eau et leur évolution, croiser les observations et explorer la modélisation hydrologique et écologique.",
       },
     ],
-    agendaTitle: "Le programme, jour par jour.",
+    agendaTitle: "Le programme SMARTT27",
     agendaStatus:
       "Programme préliminaire au 25 décembre 2026, susceptible de modifications. Les horaires sont indiqués en heure locale de Marrakech.",
     programmePdf: "Télécharger le programme (PDF)",
     programmeCalendar: "Ajouter à mon agenda",
     speakersTitle: "Intervenants",
     speakersIntro: "Des échanges entre observation spatiale, hydrologie, neige et mathématiques.",
-    provisional:
-      "Liste alphabétique établie d’après le programme préliminaire du 25 décembre 2026, susceptible de modifications.",
     practicalTitle: "Préparer\nsa venue.",
     practicalIntro:
       "L’école s’adresse aux étudiantes et étudiants de master 2 et du cycle ingénieur, aux doctorants, aux chercheurs et aux gestionnaires des ressources en eau.",
@@ -215,7 +213,7 @@ const copy = {
     schoolParagraphs: [
       "In the face of climate change, recurring droughts and increasing pressure on water resources, developing innovative methods to observe, understand and anticipate hydrological dynamics is a major scientific and operational challenge. Satellite remote sensing now offers considerable opportunities to monitor components of the water cycle, including rainfall, snow, rivers, reservoirs and natural environments, at different spatial and temporal scales.",
       "Recent advances in satellite missions, together with developments in image processing, multi-sensor fusion and artificial intelligence, are opening up new possibilities for estimating hydrological and environmental variables.",
-      "Against this backdrop, the SMARTT 2027 thematic school, organised by the Faculty of Sciences and Techniques at Cadi Ayyad University in partnership with Météo-France and CNES, aims to provide advanced scientific and technical training that combines theoretical foundations, presentations by international experts and practical workshops.",
+      "Against this backdrop, the SMARTT 2027 thematic school, organised by the Faculty of Sciences and Techniques at Cadi Ayyad University in partnership with Météo-France, CNES and CNRS, aims to provide advanced scientific and technical training that combines theoretical foundations, presentations by international experts and practical workshops.",
       "The overall objective of SMARTT 2027 is to strengthen skills in satellite observation and the advanced use of satellite data to monitor water resources and environmental systems.",
     ],
     schoolLink: "Explore the programme",
@@ -272,7 +270,7 @@ const copy = {
         body: "Detect snow, track changes in water bodies, combine observations and explore hydrological and ecological modelling.",
       },
     ],
-    agendaTitle: "The programme, day by day.",
+    agendaTitle: "The SMARTT27 programme",
     agendaStatus:
       "Preliminary programme as of 25 December 2026, subject to change. All times are local to Marrakech.",
     programmePdf: "Download the programme (PDF)",
@@ -280,8 +278,6 @@ const copy = {
     speakersTitle: "Speakers",
     speakersIntro:
       "A conversation across satellite observation, hydrology, snow science and mathematics.",
-    provisional:
-      "Listed alphabetically, following the preliminary programme of 25 December 2026, which is subject to change.",
     practicalTitle: "Plan\nyour visit.",
     practicalIntro:
       "The school is intended for second-year master’s students, engineering students, doctoral students, researchers and water resource managers.",
@@ -518,7 +514,6 @@ export const EventContent = memo(function EventContent({
               <div className="speakers-summary">
                 <p>{t.speakersIntro}</p>
               </div>
-              <p className="programme-status">{t.provisional}</p>
             </div>
           </div>
           <ul className="speaker-list">

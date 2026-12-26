@@ -13,7 +13,7 @@
 @font-face { font-family: MiSans; font-weight: 400; src: url(/fonts/MiSansLatin-Regular.woff2); }
 @font-face { font-family: MiSans; font-weight: 500; src: url(/fonts/MiSansLatin-Medium.woff2); }
 @font-face { font-family: SixCaps; src: url(/fonts/SixCaps.woff2); }
-@page { size: A4; margin: 11mm 13mm; }
+@page { size: A4; margin: 11mm 13mm 21mm; }
 * { box-sizing: border-box; }
 body { max-width: 900px; margin: 0 auto; padding: 24px 20px; font: 400 14px/1.45 MiSans, sans-serif; color: #161f38; }
 .mark { font: 400 72px/1 SixCaps, sans-serif; color: #4960a0; }
@@ -24,8 +24,8 @@ table { width: 100%; border-collapse: collapse; } tr { break-inside: avoid; }
 th, td { padding: 6px 12px 6px 0; border-top: 1px solid #d9d7f0; text-align: left; vertical-align: top; }
 th { border: 0; font-size: 12px; font-weight: 500; color: #516078; }
 th:first-child, td.time { width: 112px; padding-left: 12px; white-space: nowrap; color: #4960a0; }
-th:last-child { width: 34%; } .pause td { background: #f0eff9; color: #516078; } a { color: #263e7a; }
-@media print { body { max-width: none; padding: 0; font-size: 10px; } .mark { font-size: 46px; } h1 { font-size: 14px; } h2 { margin-top: 9px; padding: 4px 8px; font-size: 11.5px; } .status, .hours, th { font-size: 9px; } th, td { padding-block: 2.6px; } nav { display: none; } section:nth-of-type(3) { break-before: page; } .pause td, h2 { print-color-adjust: exact; } th:first-child, td.time { width: 84px; } }
+footer img { display: block; width: 100%; height: auto; margin-top: 28px; } th:last-child { width: 34%; } .pause td { background: #f0eff9; color: #516078; } a { color: #263e7a; }
+@media print { body { max-width: none; padding: 0; font-size: 10px; } .mark { font-size: 46px; } h1 { font-size: 14px; } h2 { margin-top: 9px; padding: 4px 8px; font-size: 11.5px; } .status, .hours, th { font-size: 9px; } th, td { padding-block: 2.6px; } nav, footer { display: none; } section:nth-of-type(3) { break-before: page; } .pause td, h2 { print-color-adjust: exact; } th:first-child, td.time { width: 84px; } }
 </style>
 </head>
 <body>
@@ -84,5 +84,6 @@ th:last-child { width: 34%; } .pause td { background: #f0eff9; color: #516078; }
 <tr><td class="time"></td><td>Round table: review of the school and future collaborations</td><td>Speakers only</td></tr>
 </tbody></table></section>
 </main>
+<footer><img src="/programme/logos.png" width="2160" height="205" alt="Logos: FSTG, Cadi Ayyad University, Météo-France, CNES, CNRS and AMUSS" /></footer>
 </body>
 </html>
