@@ -19,8 +19,8 @@ const affiliations = {
     en: "École normale supérieure · UCA, Marrakech",
   },
   acdi: {
-    fr: "African Climate and Development Initiative (ACDI) · Université du Cap (UCT), Afrique du Sud",
-    en: "African Climate and Development Initiative (ACDI) · University of Cape Town (UCT), South Africa",
+    fr: "ACDI, University of Cape Town (UCT), South Africa",
+    en: "ACDI, University of Cape Town (UCT), South Africa",
   },
 } as const
 

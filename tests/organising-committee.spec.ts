@@ -73,9 +73,7 @@ for (const scenario of [
       "IrrigSense / ABS · UM6P, Rabat",
       facultyAffiliation,
       facultyAffiliation,
-      french
-        ? "African Climate and Development Initiative (ACDI) · Université du Cap (UCT), Afrique du Sud"
-        : "African Climate and Development Initiative (ACDI) · University of Cape Town (UCT), South Africa",
+      "ACDI, University of Cape Town (UCT), South Africa",
       facultyAffiliation,
       facultyAffiliation,
       facultyAffiliation,
