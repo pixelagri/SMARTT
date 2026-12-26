@@ -146,15 +146,13 @@ const copy = {
         body: "Détecter la neige, suivre les zones d’eau et leur évolution, croiser les observations et explorer la modélisation hydrologique et écologique.",
       },
     ],
-    agendaTitle: "Le programme, jour par jour.",
+    agendaTitle: "Le programme SMARTT27",
     agendaStatus:
       "Programme préliminaire au 25 décembre 2026, susceptible de modifications. Les horaires sont indiqués en heure locale de Marrakech.",
     programmePdf: "Télécharger le programme (PDF)",
     programmeCalendar: "Ajouter à mon agenda",
     speakersTitle: "Intervenants",
     speakersIntro: "Des échanges entre observation spatiale, hydrologie, neige et mathématiques.",
-    provisional:
-      "Liste alphabétique établie d’après le programme préliminaire du 25 décembre 2026, susceptible de modifications.",
     practicalTitle: "Préparer\nsa venue.",
     practicalIntro:
       "L’école s’adresse aux étudiantes et étudiants de master 2 et du cycle ingénieur, aux doctorants, aux chercheurs et aux gestionnaires des ressources en eau.",
@@ -272,7 +270,7 @@ const copy = {
         body: "Detect snow, track changes in water bodies, combine observations and explore hydrological and ecological modelling.",
       },
     ],
-    agendaTitle: "The programme, day by day.",
+    agendaTitle: "The SMARTT27 programme",
     agendaStatus:
       "Preliminary programme as of 25 December 2026, subject to change. All times are local to Marrakech.",
     programmePdf: "Download the programme (PDF)",
@@ -280,8 +278,6 @@ const copy = {
     speakersTitle: "Speakers",
     speakersIntro:
       "A conversation across satellite observation, hydrology, snow science and mathematics.",
-    provisional:
-      "Listed alphabetically, following the preliminary programme of 25 December 2026, which is subject to change.",
     practicalTitle: "Plan\nyour visit.",
     practicalIntro:
       "The school is intended for second-year master’s students, engineering students, doctoral students, researchers and water resource managers.",
@@ -518,7 +514,6 @@ export const EventContent = memo(function EventContent({
               <div className="speakers-summary">
                 <p>{t.speakersIntro}</p>
               </div>
-              <p className="programme-status">{t.provisional}</p>
             </div>
           </div>
           <ul className="speaker-list">

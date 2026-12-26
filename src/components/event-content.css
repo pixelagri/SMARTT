@@ -465,13 +465,6 @@
   line-height: 1.55;
   max-width: 34ch;
 }
-.speakers-introduction p.programme-status {
-  margin-top: 22px;
-  max-width: 54ch;
-  font-size: 13px;
-  line-height: 1.65;
-  color: #516078;
-}
 .speaker-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1035,10 +1028,6 @@ html[data-theme="dark"] .application-form-link:is(:hover, :focus-visible) {
   }
   .speakers-summary {
     font-size: 18px;
-  }
-  .speakers-introduction p.programme-status {
-    font-size: 12px;
-    margin-top: 18px;
   }
   .speaker-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));

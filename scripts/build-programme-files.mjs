@@ -22,6 +22,7 @@ const copy = {
       "Programme préliminaire au 25 décembre 2026, susceptible de modifications. Heure locale de Marrakech. La journée du 7 janvier est réservée aux intervenants.",
     heads: ["Horaire", "Session", "Intervenants"],
     back: "Site de SMARTT-27",
+    logos: "Logos : FSTG, Université Cadi Ayyad, Météo-France, CNES, CNRS et AMUSS",
   },
   en: {
     title: "SMARTT-27 — Thematic school programme",
@@ -34,6 +35,7 @@ const copy = {
       "Preliminary programme as of 25 December 2026, subject to change. Marrakech local time. 7 January is for speakers only.",
     heads: ["Time", "Session", "Speakers"],
     back: "SMARTT-27 website",
+    logos: "Logos: FSTG, Cadi Ayyad University, Météo-France, CNES, CNRS and AMUSS",
   },
 }
 
@@ -69,7 +71,7 @@ ${day.sessions
 @font-face { font-family: MiSans; font-weight: 400; src: url(/fonts/MiSansLatin-Regular.woff2); }
 @font-face { font-family: MiSans; font-weight: 500; src: url(/fonts/MiSansLatin-Medium.woff2); }
 @font-face { font-family: SixCaps; src: url(/fonts/SixCaps.woff2); }
-@page { size: A4; margin: 11mm 13mm; }
+@page { size: A4; margin: 11mm 13mm 21mm; }
 * { box-sizing: border-box; }
 body { max-width: 900px; margin: 0 auto; padding: 24px 20px; font: 400 14px/1.45 MiSans, sans-serif; color: #161f38; }
 .mark { font: 400 72px/1 SixCaps, sans-serif; color: #4960a0; }
@@ -80,8 +82,8 @@ table { width: 100%; border-collapse: collapse; } tr { break-inside: avoid; }
 th, td { padding: 6px 12px 6px 0; border-top: 1px solid #d9d7f0; text-align: left; vertical-align: top; }
 th { border: 0; font-size: 12px; font-weight: 500; color: #516078; }
 th:first-child, td.time { width: 112px; padding-left: 12px; white-space: nowrap; color: #4960a0; }
-th:last-child { width: 34%; } .pause td { background: #f0eff9; color: #516078; } a { color: #263e7a; }
-@media print { body { max-width: none; padding: 0; font-size: 10px; } .mark { font-size: 46px; } h1 { font-size: 14px; } h2 { margin-top: 9px; padding: 4px 8px; font-size: 11.5px; } .status, .hours, th { font-size: 9px; } th, td { padding-block: 2.6px; } nav { display: none; } section:nth-of-type(3) { break-before: page; } .pause td, h2 { print-color-adjust: exact; } th:first-child, td.time { width: 84px; } }
+footer img { display: block; width: 100%; height: auto; margin-top: 28px; } th:last-child { width: 34%; } .pause td { background: #f0eff9; color: #516078; } a { color: #263e7a; }
+@media print { body { max-width: none; padding: 0; font-size: 10px; } .mark { font-size: 46px; } h1 { font-size: 14px; } h2 { margin-top: 9px; padding: 4px 8px; font-size: 11.5px; } .status, .hours, th { font-size: 9px; } th, td { padding-block: 2.6px; } nav, footer { display: none; } section:nth-of-type(3) { break-before: page; } .pause td, h2 { print-color-adjust: exact; } th:first-child, td.time { width: 84px; } }
 </style>
 </head>
 <body>
@@ -90,6 +92,7 @@ th:last-child { width: 34%; } .pause td { background: #f0eff9; color: #516078; }
 <main>
 ${days}
 </main>
+<footer><img src="/programme/logos.png" width="2160" height="205" alt="${escape(t.logos)}" /></footer>
 </body>
 </html>
 `
@@ -158,6 +161,8 @@ b { display: block; font: 400 215px/1 SixCaps; color: #4960a0; } p { margin: 6px
 
 await mkdir(out, { recursive: true })
 await mkdir(new URL("public/share/", root), { recursive: true })
+// Logo strip taken unchanged from the footer of the supplied Word programme; repeated on each PDF page.
+const logos = await readFile(new URL("logos.png", out), "base64")
 const browser = await chromium.launch({ channel: "chrome" })
 try {
   const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } })
@@ -179,6 +184,9 @@ try {
       path: fileURLToPath(new URL(`smartt-27-programme-${lang}.pdf`, out)),
       preferCSSPageSize: true,
       printBackground: true,
+      displayHeaderFooter: true,
+      headerTemplate: "<span></span>",
+      footerTemplate: `<style>#footer { padding: 0 !important; }</style><img src="data:image/png;base64,${logos}" alt="${escape(copy[lang].logos)}" style="display: block; width: 100%" />`,
     })
   }
   await tab.goto("http://smartt.local/share")
