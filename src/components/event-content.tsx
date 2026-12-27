@@ -91,10 +91,20 @@ const copy = {
     programmePdf: "Télécharger le programme (PDF)",
     programmeCalendar: "Ajouter à mon agenda",
     speakersTitle: "Intervenants",
-    expertsTitle: "Rencontrer les experts",
-    expertsBody:
-      "Rencontres et échanges avec les intervenants du CNES, de Météo-France, de l’INRAE, du CESBIO et d’autres organismes.",
-    expertsSheet: "Affiche « Rencontrer les experts »",
+    moments: [
+      {
+        image: "/images/meet-the-experts",
+        title: "Rencontrer les experts",
+        body: "Rencontres et échanges avec les intervenants du CNES, de Météo-France, de l’INRAE, du CESBIO et d’autres organismes.",
+        sheet: "Affiche « Rencontrer les experts »",
+      },
+      {
+        image: "/images/poster-session",
+        title: "Session posters",
+        body: "Découvrez les travaux de recherche des participants et rencontrez leurs auteurs pendant les pauses café.",
+        sheet: "Affiche « Session posters »",
+      },
+    ],
     speakersIntro: "Des échanges entre observation spatiale, hydrologie, neige et mathématiques.",
     practicalTitle: "Préparer\nsa venue.",
     practicalIntro:
@@ -220,10 +230,20 @@ const copy = {
     programmePdf: "Download the programme (PDF)",
     programmeCalendar: "Add to my calendar",
     speakersTitle: "Speakers",
-    expertsTitle: "Meet the experts",
-    expertsBody:
-      "Meeting and networking with the speakers from CNES, Météo-France, INRAE, CESBIO and more.",
-    expertsSheet: "“Meet the experts” poster",
+    moments: [
+      {
+        image: "/images/meet-the-experts",
+        title: "Meet the experts",
+        body: "Meeting and networking with the speakers from CNES, Météo-France, INRAE, CESBIO and more.",
+        sheet: "“Meet the experts” poster",
+      },
+      {
+        image: "/images/poster-session",
+        title: "Poster session",
+        body: "Discover participants’ research and meet its authors during the coffee breaks.",
+        sheet: "“Poster session” poster",
+      },
+    ],
     speakersIntro:
       "A conversation across satellite observation, hydrology, snow science and mathematics.",
     practicalTitle: "Plan\nyour visit.",
@@ -475,19 +495,23 @@ export const EventContent = memo(function EventContent({
             </div>
           </div>
           <SpeakerList language={language} />
-          <div className="meet-experts">
-            <div className="meet-experts-poster">
-              <Poster
-                image="/images/meet-the-experts"
-                title={t.expertsSheet}
-                width={960}
-                language={language}
-              />
-            </div>
-            <div>
-              <h3>{t.expertsTitle}</h3>
-              <p>{t.expertsBody}</p>
-            </div>
+          <div className="school-moments">
+            {t.moments.map((moment) => (
+              <article className="school-moment" key={moment.image}>
+                <div>
+                  <Poster
+                    image={moment.image}
+                    title={moment.sheet}
+                    width={960}
+                    language={language}
+                  />
+                </div>
+                <div>
+                  <h3>{moment.title}</h3>
+                  <p>{moment.body}</p>
+                </div>
+              </article>
+            ))}
           </div>
           <section className="committee-section" id="comite" aria-labelledby="committee-heading">
             <h3 id="committee-heading">{t.committee}</h3>

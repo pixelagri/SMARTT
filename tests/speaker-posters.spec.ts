@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 for (const width of [1440, 390]) {
-  test(`both sheets and every speaker poster load, enlarge and close at ${width}px`, async ({
+  test(`the three sheets and every speaker poster load, enlarge and close at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 844 })
@@ -12,13 +12,15 @@ for (const width of [1440, 390]) {
     await expect(page.locator("html")).not.toHaveAttribute("data-entry-settling", "true")
     await expect(page.locator("html")).not.toHaveAttribute("data-section-scrolling", "true")
     const posters = page.locator(".poster-button")
-    await expect(posters).toHaveCount(14)
+    await expect(posters).toHaveCount(15)
     const dialog = page.locator(".poster-dialog")
-    for (let index = 0; index < 14; index++) {
+    for (let index = 0; index < 15; index++) {
       const poster = posters.nth(index)
       await poster.scrollIntoViewIfNeeded()
       const loaded = (image: HTMLImageElement) => image.complete && image.naturalWidth
-      await expect.poll(() => poster.locator("img").evaluate(loaded)).toBe(index % 13 ? 640 : 960)
+      await expect
+        .poll(() => poster.locator("img").evaluate(loaded))
+        .toBe(index > 0 && index < 13 ? 640 : 960)
       await poster.click()
       await expect(dialog).toBeVisible()
       await expect.poll(() => dialog.locator("img").evaluate(loaded)).toBe(1440)
