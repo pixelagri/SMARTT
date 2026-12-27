@@ -28,7 +28,7 @@ const speakers: {
   {
     name: "Laurent Ferro-Famil",
     poster: "laurent-ferro-famil",
-    affiliation: "CESBIO · Toulouse",
+    affiliation: "ISAE-SUPAERO & CESBIO, Toulouse, France",
   },
   {
     name: "Roger Fjørtoft",
@@ -73,7 +73,7 @@ const speakers: {
   {
     name: "Adina Racoviteanu",
     poster: "adina-racoviteanu",
-    affiliation: "IGE · Grenoble",
+    affiliation: "Institut de Recherche pour le Développement (IRD), France",
   },
   {
     name: "Claudia Ravasio",

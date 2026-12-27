@@ -28,6 +28,16 @@ const speakers = [
     "PhD, Chief Engineer, DRPE, Ministry of Equipment, Water and Forests",
     "PhD, Chief Engineer, DRPE, Ministry of Equipment, Water and Forests",
   ],
+  [
+    "Laurent Ferro-Famil",
+    "ISAE-SUPAERO & CESBIO, Toulouse, France",
+    "ISAE-SUPAERO & CESBIO, Toulouse, France",
+  ],
+  [
+    "Adina Racoviteanu",
+    "Institut de Recherche pour le Développement (IRD), France",
+    "Institut de Recherche pour le Développement (IRD), France",
+  ],
   ["Hind Oubanas", "INRAE, G-EAU · Montpellier", "INRAE, G-EAU · Montpellier"],
 ] as const
 

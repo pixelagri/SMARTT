@@ -134,7 +134,7 @@ export const programme: ProgrammeDay[] = [
           fr: "Observations SAR de la neige et de l’eau : de la mesure à la variable physique",
           en: "SAR observations of snow and water: from measurements to physical variables",
         },
-        speakers: same("Laurent Ferro-Famil (CESBIO), Fatima Karbou (CNRM)"),
+        speakers: same("Laurent Ferro-Famil (ISAE-SUPAERO & CESBIO), Fatima Karbou (CNRM)"),
       },
       {
         time: "09:50 – 10:10",
@@ -181,7 +181,7 @@ export const programme: ProgrammeDay[] = [
           fr: "Atelier : démélange spectral et classification",
           en: "Workshop: spectral unmixing and classification",
         },
-        speakers: same("Adina Racoviteanu (IGE)"),
+        speakers: same("Adina Racoviteanu (IRD)"),
       },
       { time: "16:00 – 16:25", title: posters, pause: true },
       {
