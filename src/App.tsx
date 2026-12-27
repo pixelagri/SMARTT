@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from "react"
 import { NavBar } from "@/components/ui/tubelight-navbar"
-import { MenaraHero } from "@/components/menara-hero"
-import { EventContent } from "@/components/event-content"
+import { MenaraHero } from "@/components/intro/menara-hero"
+import { EventContent } from "@/components/sections/event-content"
 import { sectionIds, sectionScrollTop, useSectionNavigation } from "@/hooks/use-section-navigation"
+import type { Language } from "@/lib/language"
 import { useTheme } from "@/lib/theme"
-import { SITE_URL } from "@/lib/event-details"
-
-export type Language = "fr" | "en"
+import { SITE_URL } from "@/content/links"
 
 export default function App() {
   const { theme } = useTheme()

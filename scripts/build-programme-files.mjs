@@ -1,9 +1,9 @@
-// Regenerates public/programme/* and public/share/smartt-27.jpg from src/lib/programme.ts.
+// Regenerates public/programme/* and public/share/smartt-27.jpg from src/content/programme.ts.
 // Run `npm run programme:files` after changing the programme. Needs Node 24+ and Chrome.
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
 import { chromium } from "@playwright/test"
-import { programme } from "../src/lib/programme.ts"
+import { programme } from "../src/content/programme.ts"
 
 const root = new URL("../", import.meta.url)
 const out = new URL("public/programme/", root)

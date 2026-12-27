@@ -1,4 +1,4 @@
-import type { ProgrammeDay } from "@/lib/programme"
+import type { ProgrammeDay } from "@/content/programme"
 
 const headings = {
   fr: { time: "Horaire", session: "Session", speakers: "Intervenants" },

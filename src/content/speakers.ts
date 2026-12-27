@@ -1,10 +1,7 @@
-import type { Language } from "@/App"
-import { Poster } from "./poster"
-
 // Everyone named in the "Intervenants" column of the 25 December 2026 programme,
 // alphabetical by family name. Posters were supplied on
 // 27 December 2026; people without one follow as text.
-const speakers: {
+export const speakers: {
   name: string
   poster?: string
   affiliation: string | { fr: string; en: string }
@@ -79,30 +76,3 @@ const speakers: {
     affiliation: { fr: "Université de Milano-Bicocca", en: "University of Milano-Bicocca" },
   },
 ]
-
-const ordered = [...speakers.filter((s) => s.poster), ...speakers.filter((s) => !s.poster)]
-
-export function SpeakerList({ language }: { language: Language }) {
-  return (
-    <ul className="speaker-list">
-      {ordered.map((speaker) => (
-        <li className="speaker" key={speaker.name}>
-          {speaker.poster && (
-            <Poster
-              image={`/images/speakers/${speaker.poster}`}
-              title={`${language === "fr" ? "Affiche de" : "Poster of"} ${speaker.name}`}
-              width={640}
-              language={language}
-            />
-          )}
-          <h3>{speaker.name}</h3>
-          <p className="speaker-affiliation">
-            {typeof speaker.affiliation === "string"
-              ? speaker.affiliation
-              : speaker.affiliation[language]}
-          </p>
-        </li>
-      ))}
-    </ul>
-  )
-}

@@ -20,4 +20,4 @@ Build output, local dependencies, test artifacts and credentials are excluded fr
 
 ## Final verification
 
-The accepted application source and assets are unchanged by this handoff. On 30 October 2026, `npm run build -- --outDir C:/Users/hatim/AppData/Local/Temp/smartt-final-handoff-build-20261030`, `npm run format:check` and `git diff --check` passed. Earlier browser checks are recorded in `docs/l3g-committee-qa-2026-10-30.md`. The GitHub invitation for `haytamelyo` was created with write permission; acceptance is required before he can push.
+The accepted application source and assets are unchanged by this handoff. On 30 October 2026, `npm run build -- --outDir C:/Users/hatim/AppData/Local/Temp/smartt-final-handoff-build-20261030`, `npm run format:check` and `git diff --check` passed. Earlier browser checks are recorded in `docs/archive/l3g-committee-qa-2026-10-30.md`. The GitHub invitation for `haytamelyo` was created with write permission; acceptance is required before he can push.

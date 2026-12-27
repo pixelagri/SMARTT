@@ -4,7 +4,7 @@ Updated 3 November 2026. The latest user instruction sets the application deadli
 
 ## Programme update — 25 December 2026
 
-The organisers supplied `SMARTT27_Programme_Tableau-A4_v06_2026-12-25.docx`. Its complete session table replaces the earlier day-level agenda in both languages (`src/lib/programme.ts`). It remains preliminary. The closing session is now Wednesday 6 January at 18:00 and Thursday 7 January is reserved for speakers, so the practical date note was aligned. No time was supplied for the Thursday round table; none is published.
+The organisers supplied `SMARTT27_Programme_Tableau-A4_v06_2026-12-25.docx`. Its complete session table replaces the earlier day-level agenda in both languages (`src/content/programme.ts`). It remains preliminary. The closing session is now Wednesday 6 January at 18:00 and Thursday 7 January is reserved for speakers, so the practical date note was aligned. No time was supplied for the Thursday round table; none is published.
 
 ## Evidence and decisions
 

@@ -2,7 +2,7 @@ import { memo, useEffect, useRef, type MouseEvent } from "react"
 import gsap from "gsap"
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin"
 import RidgelineDitherFooter from "@/components/ui/ridgeline-dither-footer"
-import { LINKEDIN_URL, LINKTREE_URL } from "@/lib/event-details"
+import { LINKEDIN_URL, LINKTREE_URL } from "@/content/links"
 import "./smartt-footer.css"
 
 gsap.registerPlugin(ScrambleTextPlugin)
