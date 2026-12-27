@@ -43,7 +43,7 @@ test("arrival shows event facts, institution marks, live gradient identity and e
   await expect(page.locator(".intro-information")).toBeVisible()
   await expect(page.locator(".identity-plane")).toContainText("4–7 janvier 2027")
   await expect(page.locator(".identity-plane")).toContainText("Participation gratuite")
-  await expect(page.locator(".intro-host img, .intro-partners img")).toHaveCount(7)
+  await expect(page.locator(".intro-host img, .intro-partners img")).toHaveCount(6)
   await expect(page.locator(".place-title")).toHaveText("MARRAKESH")
   await expect(enter(page)).toBeVisible()
   const gradient = await page

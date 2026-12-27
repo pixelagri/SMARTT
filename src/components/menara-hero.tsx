@@ -541,15 +541,6 @@ export function MenaraHero({
                     }
                   />
                 </OrganizationLink>
-                <OrganizationLink organization="l3g" language={language}>
-                  <img
-                    className="intro-lab-logo"
-                    src={organizationLogo("l3g", theme)}
-                    width="800"
-                    height={theme === "dark" ? 597 : 586}
-                    alt="L3G — Laboratoire de Géoressources, Géoenvironnement et Génie civil"
-                  />
-                </OrganizationLink>
               </div>
             </div>
           </LiquidGlass>

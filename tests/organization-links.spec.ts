@@ -6,7 +6,6 @@ const destinations = {
   cnrs: "https://www.cnrs.fr/",
   "meteo-france": "https://meteofrance.fr/",
   cnes: "https://cnes.fr/",
-  l3g: "https://ucarech.uca.ma/open-research/laboratoire.php?id=162",
 } as const
 
 for (const profile of [
@@ -42,13 +41,13 @@ for (const profile of [
       ]) {
         const links = page.locator(selector)
         const inHero = selector.startsWith(".hero-sequence")
-        await expect(links).toHaveCount(inHero ? 6 : 5)
+        await expect(links).toHaveCount(5)
         for (const link of await links.all()) {
           const source = await link.locator("img").getAttribute("src")
           const organization = source!
             .split("/")
             .pop()!
-            .replace(/(?:-white)?\.(?:png|webp)$/, "") as keyof typeof destinations
+            .replace(/(?:-white)?\.(?:png)$/, "") as keyof typeof destinations
           await expect(link).toHaveAttribute("href", destinations[organization])
           await expect(link).toHaveAttribute("target", "_blank")
           await expect(link).toHaveAttribute("rel", "noopener noreferrer")
