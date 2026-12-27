@@ -3,6 +3,7 @@ import { useTheme } from "@/lib/theme"
 import { organizationLogo } from "@/lib/organization-logo"
 import { OrganizationLink } from "./organization-link"
 import { OrganisingCommittee } from "./organising-committee"
+import { SpeakerList } from "./speaker-list"
 import { ArrowDown, ArrowUp, ArrowUpRight, CalendarPlus, ChevronDown, Download } from "lucide-react"
 import TextBlockAnimation from "@/components/ui/text-block-animation"
 import { AnimatedDisclosure } from "@/components/ui/animated-disclosure"
@@ -19,77 +20,13 @@ import "./event-content.css"
 
 type Language = "fr" | "en"
 
-// Everyone named in the "Intervenants" column of the 25 December 2026 programme,
-// alphabetical by family name. Names and affiliations only.
-const speakers = [
-  {
-    name: "Abdelghani Boudhar",
-    affiliation: "FSTG · UCA, Marrakech",
-  },
-  {
-    name: "Roberto Colombo",
-    affiliation: { fr: "Université de Milano-Bicocca", en: "University of Milano-Bicocca" },
-  },
-  {
-    name: "Guillaume Eynard-Bontemps",
-    affiliation: "CNES · Toulouse",
-  },
-  {
-    name: "Laurent Ferro-Famil",
-    affiliation: "CESBIO · Toulouse",
-  },
-  {
-    name: "Roger Fjørtoft",
-    affiliation: "CNES · Toulouse",
-  },
-  {
-    name: "Abdessamad Hadri",
-    affiliation: "UM6P-IWRI",
-  },
-  {
-    name: "Lahoucine Hanich",
-    affiliation: "FSTG · UCA, Marrakech",
-  },
-  {
-    name: "Jean-Baptiste Hernandez",
-    affiliation: "Météo-France · CMS Lannion",
-  },
-  {
-    name: "Guillaume James",
-    affiliation: "LJK · Grenoble",
-  },
-  {
-    name: "Fatima Karbou",
-    affiliation: "CNRM/CEN · Météo-France/CNRS · Grenoble",
-  },
-  {
-    name: "Rachida Lyazidi",
-    affiliation: {
-      fr: "DRPE · Ministère de l’Équipement et de l’Eau",
-      en: "DRPE · Ministry of Equipment and Water",
-    },
-  },
-  {
-    name: "Hind Oubanas",
-    affiliation: "INRAE, G-EAU · Montpellier",
-  },
-  {
-    name: "Adina Racoviteanu",
-    affiliation: "IGE · Grenoble",
-  },
-  {
-    name: "Claudia Ravasio",
-    affiliation: { fr: "Université de Milano-Bicocca", en: "University of Milano-Bicocca" },
-  },
-] as const
-
 const copy = {
   fr: {
     schoolTitle: "Contexte et objectifs de l’école SMARTT-27",
     schoolParagraphs: [
       "Face aux changements climatiques, à la récurrence des sécheresses et à la pression croissante sur les ressources en eau, le développement de méthodes innovantes pour observer, comprendre et anticiper les dynamiques hydrologiques constitue un enjeu scientifique et opérationnel majeur. La télédétection spatiale offre aujourd’hui des possibilités considérables pour le suivi des composantes du cycle de l’eau, notamment la pluie, la neige, les cours d’eau, les réservoirs et les milieux naturels, à différentes échelles spatiales et temporelles.",
       "Les progrès récents des missions satellitaires, ainsi que le développement des méthodes de traitement d’images, de fusion multi-capteurs et d’intelligence artificielle, ouvrent de nouvelles perspectives pour l’estimation des variables hydrologiques et environnementales.",
-      "Dans ce contexte, l’École thématique SMARTT 2027, organisée par la Faculté des Sciences et Techniques de l’Université Cadi Ayyad, en partenariat avec Météo-France, le CNES et le CNRS, vise à proposer une formation scientifique et technique de haut niveau, combinant apports théoriques, présentations d’experts internationaux et ateliers pratiques.",
+      "Dans ce contexte, l’École thématique SMARTT 2027, organisée par la Faculté des Sciences et Techniques de l’Université Cadi Ayyad, en partenariat avec Météo-France, le CNES, le CNRS et l’AMUSS, vise à proposer une formation scientifique et technique de haut niveau, combinant apports théoriques, présentations d’experts internationaux et ateliers pratiques.",
       "L’objectif général de SMARTT 2027 est de renforcer les compétences en observation spatiale et en exploitation avancée des données satellitaires pour le suivi des ressources en eau et des systèmes environnementaux.",
     ],
     schoolLink: "Explorer le programme",
@@ -213,7 +150,7 @@ const copy = {
     schoolParagraphs: [
       "In the face of climate change, recurring droughts and increasing pressure on water resources, developing innovative methods to observe, understand and anticipate hydrological dynamics is a major scientific and operational challenge. Satellite remote sensing now offers considerable opportunities to monitor components of the water cycle, including rainfall, snow, rivers, reservoirs and natural environments, at different spatial and temporal scales.",
       "Recent advances in satellite missions, together with developments in image processing, multi-sensor fusion and artificial intelligence, are opening up new possibilities for estimating hydrological and environmental variables.",
-      "Against this backdrop, the SMARTT 2027 thematic school, organised by the Faculty of Sciences and Techniques at Cadi Ayyad University in partnership with Météo-France, CNES and CNRS, aims to provide advanced scientific and technical training that combines theoretical foundations, presentations by international experts and practical workshops.",
+      "Against this backdrop, the SMARTT 2027 thematic school, organised by the Faculty of Sciences and Techniques at Cadi Ayyad University in partnership with Météo-France, CNES, CNRS and AMUSS, aims to provide advanced scientific and technical training that combines theoretical foundations, presentations by international experts and practical workshops.",
       "The overall objective of SMARTT 2027 is to strengthen skills in satellite observation and the advanced use of satellite data to monitor water resources and environmental systems.",
     ],
     schoolLink: "Explore the programme",
@@ -516,18 +453,7 @@ export const EventContent = memo(function EventContent({
               </div>
             </div>
           </div>
-          <ul className="speaker-list">
-            {speakers.map((speaker) => (
-              <li className="speaker" key={speaker.name}>
-                <h3>{speaker.name}</h3>
-                <p className="speaker-affiliation">
-                  {typeof speaker.affiliation === "string"
-                    ? speaker.affiliation
-                    : speaker.affiliation[language]}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <SpeakerList language={language} />
           <section className="committee-section" id="comite" aria-labelledby="committee-heading">
             <h3 id="committee-heading">{t.committee}</h3>
             <OrganisingCommittee language={language} />

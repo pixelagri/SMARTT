@@ -80,8 +80,8 @@ export const programme: ProgrammeDay[] = [
           en: "Estimating groundwater storage variations by remote sensing: the Haouz-Mejjate aquifer",
         },
         speakers: {
-          fr: "Rachida Lyazidi (DRPE, Ministère de l’Équipement et de l’Eau)",
-          en: "Rachida Lyazidi (DRPE, Ministry of Equipment and Water)",
+          fr: "Rachida Lyazidi (DRPE, Ministère de l’Équipement, de l’Eau et des Forêts)",
+          en: "Rachida Lyazidi (DRPE, Ministry of Equipment, Water and Forests)",
         },
       },
       {

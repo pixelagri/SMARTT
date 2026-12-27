@@ -25,8 +25,8 @@ const speakers = [
   ["Roberto Colombo", "Université de Milano-Bicocca", "University of Milano-Bicocca"],
   [
     "Rachida Lyazidi",
-    "DRPE · Ministère de l’Équipement et de l’Eau",
-    "DRPE · Ministry of Equipment and Water",
+    "PhD, Chief Engineer, DRPE, Ministry of Equipment, Water and Forests",
+    "PhD, Chief Engineer, DRPE, Ministry of Equipment, Water and Forests",
   ],
   ["Hind Oubanas", "INRAE, G-EAU · Montpellier", "INRAE, G-EAU · Montpellier"],
 ] as const
@@ -51,7 +51,8 @@ for (const viewport of [
       ).toHaveText(french)
     }
     await expect(page.locator(".speaker")).toHaveCount(14)
-    await expect(page.locator(".speaker > *")).toHaveCount(28)
+    await expect(page.locator(".speaker > *")).toHaveCount(40)
+    await expect(page.locator(".speaker-poster")).toHaveCount(12)
     const fees = page.locator("details", {
       has: page.getByText("La participation est-elle gratuite ?", { exact: true }),
     })
