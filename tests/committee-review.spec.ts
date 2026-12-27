@@ -112,6 +112,7 @@ for (const viewport of [
       "#infos",
       "#candidature",
       "https://www.linkedin.com/showcase/nivatlas/",
+      "https://linktr.ee/smartt.fst",
       "#accueil",
     ])
     expect(links.every((link) => link.height > 43.99)).toBe(true)

@@ -9,7 +9,7 @@ import { ArrowDown, ArrowUp, ArrowUpRight, CalendarPlus, ChevronDown, Download }
 import TextBlockAnimation from "@/components/ui/text-block-animation"
 import { AnimatedDisclosure } from "@/components/ui/animated-disclosure"
 import { LiquidGlassButton } from "@/components/ui/apple-tahoe-liquid-glass-button"
-import { LINKEDIN_URL } from "@/lib/event-details"
+import { LINKEDIN_URL, LINKTREE_URL } from "@/lib/event-details"
 import { programme, marrakechDate } from "@/lib/programme"
 import { AgendaTable } from "./agenda-table"
 import { ApplicationBackground } from "./application-background"
@@ -157,6 +157,8 @@ const copy = {
     applicationStatus: "Retrouvez le programme sur cette page et suivez l’actualité sur LinkedIn.",
     applicationLink: "Consulter le programme",
     linkedin: "Suivre sur LinkedIn",
+    linktreeTitle: "Tous les liens utiles",
+    linktreeBody: "Scannez le QR code ou ouvrez la page Linktree de l’école.",
     newTab: " (nouvel onglet)",
     organizer: "Organisation",
     collaboration: "En collaboration avec",
@@ -295,6 +297,8 @@ const copy = {
     applicationStatus: "Explore the programme on this page and follow the latest news on LinkedIn.",
     applicationLink: "View the programme",
     linkedin: "Follow on LinkedIn",
+    linktreeTitle: "All useful links",
+    linktreeBody: "Scan the QR code or open the school’s Linktree page.",
     newTab: " (new tab)",
     organizer: "Organised by",
     collaboration: "In collaboration with",
@@ -605,6 +609,29 @@ export const EventContent = memo(function EventContent({
                 <ArrowUpRight size={17} aria-hidden="true" />
                 <span className="sr-only">{t.newTab}</span>
               </a>
+            </div>
+            <div className="application-linktree">
+              <img
+                src="/images/linktree-qr.svg"
+                alt="QR code : linktr.ee/smartt.fst"
+                width="148"
+                height="148"
+                loading="lazy"
+              />
+              <div>
+                <h3>{t.linktreeTitle}</h3>
+                <p>{t.linktreeBody}</p>
+                <a
+                  className="event-text-link"
+                  href={LINKTREE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>linktr.ee/smartt.fst</span>
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                  <span className="sr-only">{t.newTab}</span>
+                </a>
+              </div>
             </div>
           </div>
         </section>
