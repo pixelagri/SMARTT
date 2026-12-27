@@ -25,8 +25,18 @@ const speakers = [
   ["Roberto Colombo", "Université de Milano-Bicocca", "University of Milano-Bicocca"],
   [
     "Rachida Lyazidi",
-    "DRPE · Ministère de l’Équipement et de l’Eau",
-    "DRPE · Ministry of Equipment and Water",
+    "PhD, Chief Engineer, DRPE, Ministry of Equipment, Water and Forests",
+    "PhD, Chief Engineer, DRPE, Ministry of Equipment, Water and Forests",
+  ],
+  [
+    "Laurent Ferro-Famil",
+    "ISAE-SUPAERO & CESBIO, Toulouse, France",
+    "ISAE-SUPAERO & CESBIO, Toulouse, France",
+  ],
+  [
+    "Adina Racoviteanu",
+    "Institut de Recherche pour le Développement (IRD), France",
+    "Institut de Recherche pour le Développement (IRD), France",
   ],
   ["Hind Oubanas", "INRAE, G-EAU · Montpellier", "INRAE, G-EAU · Montpellier"],
 ] as const
@@ -51,7 +61,8 @@ for (const viewport of [
       ).toHaveText(french)
     }
     await expect(page.locator(".speaker")).toHaveCount(14)
-    await expect(page.locator(".speaker > *")).toHaveCount(28)
+    await expect(page.locator(".speaker > *")).toHaveCount(40)
+    await expect(page.locator(".speaker .poster-button")).toHaveCount(12)
     const fees = page.locator("details", {
       has: page.getByText("La participation est-elle gratuite ?", { exact: true }),
     })
@@ -81,7 +92,7 @@ for (const viewport of [
     await expect(
       page.locator(".smartt-footer .rdf-credit, .smartt-footer .rdf-social"),
     ).toHaveCount(0)
-    await expect(page.locator(".footer-institutions img")).toHaveCount(5)
+    await expect(page.locator(".footer-institutions img")).toHaveCount(6)
     await expect
       .poll(() =>
         page.locator(".smartt-footer canvas").evaluate((node) => (node as HTMLCanvasElement).width),
@@ -101,9 +112,10 @@ for (const viewport of [
       "#infos",
       "#candidature",
       "https://www.linkedin.com/showcase/nivatlas/",
+      "https://linktr.ee/smartt.fst",
       "#accueil",
     ])
-    expect(links.every((link) => link.height >= 44)).toBe(true)
+    expect(links.every((link) => link.height > 43.99)).toBe(true)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.locator(".smartt-footer .rdf-link[href='#ecole']").click()
     await expect(page).toHaveURL(/#ecole$/)

@@ -106,9 +106,6 @@ html[data-theme="dark"] .sequence-error {
   height: 50px;
   object-fit: contain;
 }
-.intro-host-logos img.intro-lab-logo {
-  width: 68px;
-}
 .intro-host-logos .organization-link {
   min-height: 44px;
   display: flex;
@@ -204,6 +201,9 @@ html[data-theme="dark"] .sequence-error {
 }
 .intro-partners > :nth-child(2) img {
   width: 40px;
+}
+.intro-partners > :last-child img {
+  width: 112px;
 }
 .scene-video-plane {
   position: absolute;
@@ -450,7 +450,7 @@ html[data-theme="dark"] .skip-intro:hover {
     transform: translate(12px, -7px) rotate(3deg);
   }
 }
-@media (max-width: 1199px) {
+@media (max-width: 1359px) {
   .enter-school {
     bottom: max(100px, calc(env(safe-area-inset-bottom) + 88px));
   }
@@ -469,6 +469,21 @@ html[data-theme="dark"] .skip-intro:hover {
     width: 50px;
   }
 }
+@media (max-width: 767px) {
+  .intro-partners {
+    gap: 9px;
+    padding-inline: 12px;
+  }
+  .intro-partners img {
+    width: 52px;
+  }
+  .intro-partners > :nth-child(2) img {
+    width: 32px;
+  }
+  .intro-partners > :last-child img {
+    width: 72px;
+  }
+}
 @media (max-width: 599px) {
   .intro-host {
     padding: 5px 12px;
@@ -480,9 +495,6 @@ html[data-theme="dark"] .skip-intro:hover {
   }
   .intro-host-logos {
     gap: 10px;
-  }
-  .intro-host-logos img.intro-lab-logo {
-    width: 51px;
   }
   .intro-topbar {
     gap: 12px;
@@ -514,15 +526,10 @@ html[data-theme="dark"] .skip-intro:hover {
   .intro-partners {
     left: 20px;
     bottom: max(14px, env(safe-area-inset-bottom));
-    gap: 12px;
     padding: 6px 12px;
   }
   .intro-partners img {
-    width: 58px;
     height: 36px;
-  }
-  .intro-partners > :nth-child(2) img {
-    width: 34px;
   }
   .enter-school {
     bottom: max(88px, calc(env(safe-area-inset-bottom) + 76px));
@@ -535,8 +542,17 @@ html[data-theme="dark"] .skip-intro:hover {
 }
 @media (max-width: 370px) {
   .intro-partners {
-    gap: 8px;
+    gap: 6px;
     padding-inline: 8px;
+  }
+  .intro-partners img {
+    width: 44px;
+  }
+  .intro-partners > :nth-child(2) img {
+    width: 28px;
+  }
+  .intro-partners > :last-child img {
+    width: 62px;
   }
   .intro-topbar {
     gap: 8px;
@@ -546,15 +562,6 @@ html[data-theme="dark"] .skip-intro:hover {
   }
   .intro-host {
     padding-inline: 6px;
-  }
-  .intro-host-logos {
-    gap: 6px;
-  }
-  .intro-host-logos img {
-    width: 64px;
-  }
-  .intro-host-logos img.intro-lab-logo {
-    width: 44px;
   }
   .intro-controls .language-switch {
     width: 72px;
@@ -655,9 +662,6 @@ html[data-theme="dark"] .skip-intro:hover {
   .intro-host-logos img {
     height: 35px;
     width: 100px;
-  }
-  .intro-host-logos img.intro-lab-logo {
-    width: 48px;
   }
   .identity-plane {
     top: 80px;

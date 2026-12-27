@@ -81,9 +81,7 @@ for (const scenario of [
       facultyAffiliation,
       facultyAffiliation,
     ])
-    await expect(committee.locator(".committee-group-affiliation")).toHaveText(
-      french ? "Laboratoire L3G · UCA, Marrakech" : "L3G Laboratory · UCA, Marrakech",
-    )
+    await expect(committee.locator(".committee-group-affiliation")).toHaveText("UCA, Marrakech")
     await expect(committee.locator(".committee-coordination")).toHaveCount(0)
     await expect(committee).not.toContainText(/Composition à venir|Membership to be announced/)
     expect(

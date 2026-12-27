@@ -67,7 +67,7 @@
     .school-body-grid,
     .school-facts,
     .programme-introduction,
-    .programme-theme,
+    .programme-topics,
     .workshop-list,
     .speakers-introduction,
     .speaker-list,
@@ -236,22 +236,22 @@
   max-width: 41ch;
   padding-bottom: 5px;
 }
-.programme-themes {
+.programme-topics {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  align-items: start;
   margin-top: 72px;
+}
+.programme-sheet {
+  grid-column: 1 / 11;
+}
+.programme-themes {
+  grid-column: 12 / -1;
   border-top: 1px solid #d9d7f0;
 }
 .programme-theme {
-  display: grid;
-  grid-template-columns: repeat(24, minmax(0, 1fr));
-  gap: 0;
-  padding-block: 32px;
+  padding-block: 26px;
   border-bottom: 1px solid #d9d7f0;
-}
-.programme-theme-heading {
-  grid-column: 1 / 12;
-}
-.programme-theme > p {
-  grid-column: 14 / -1;
 }
 .programme-theme h3 {
   margin: 0;
@@ -266,9 +266,9 @@
   color: #516078;
 }
 .programme-theme > p {
-  max-width: 55ch;
-  align-self: center;
-  font-size: 17px;
+  max-width: 60ch;
+  margin-top: 14px;
+  font-size: 16px;
   line-height: 1.65;
 }
 .workshops {
@@ -467,7 +467,7 @@
 }
 .speaker-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
   list-style: none;
   padding: 0;
@@ -483,10 +483,45 @@
   line-height: 1.3;
   letter-spacing: -0.015em;
 }
+.speaker > .poster-button {
+  margin-bottom: 18px;
+}
+.event-content p.speaker-affiliation {
+  text-align: left;
+  hyphens: manual;
+}
 .speaker-affiliation {
   font-size: 13px;
   line-height: 1.6;
   color: var(--primary);
+}
+.school-moments {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+.school-moment {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px 32px;
+  padding: 32px;
+  border-radius: 14px;
+  background: var(--muted);
+}
+.school-moment h3 {
+  margin: 0 0 14px;
+  font-size: clamp(24px, 2.1vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--primary);
+}
+.school-moment p {
+  max-width: 48ch;
+  font-size: 16px;
+  line-height: 1.65;
+  text-align: left;
 }
 .committee-section {
   scroll-margin-top: 110px;
@@ -684,6 +719,30 @@
 }
 .application-copy {
   grid-column: 15 / -1;
+  grid-row: 1 / span 2;
+}
+.application-linktree {
+  grid-column: 1 / 14;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 36px;
+}
+.application-linktree img {
+  flex: none;
+  border-radius: 12px;
+}
+.application-linktree h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.application-linktree p {
+  max-width: 34ch;
+  margin-bottom: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: left;
 }
 .application-section h2 {
   font-size: clamp(36px, 4.2vw, 60px);
@@ -801,6 +860,9 @@ html[data-theme="dark"] .application-form-link:is(:hover, :focus-visible) {
   gap: 38px;
   align-items: center;
 }
+.institution-collaborators > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .institution-group img {
   display: block;
   width: 100%;
@@ -810,6 +872,9 @@ html[data-theme="dark"] .application-form-link:is(:hover, :focus-visible) {
   object-position: left center;
 }
 @media (max-width: 1100px) {
+  .school-moments {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .event-content {
     --reading-gutter: 40px;
   }
@@ -892,10 +957,21 @@ html[data-theme="dark"] .application-form-link:is(:hover, :focus-visible) {
   .speakers-introduction > :nth-child(n),
   .practical-section > :nth-child(n),
   .application-inner > :nth-child(n),
-  .programme-theme > :nth-child(n),
+  .programme-topics > :nth-child(n),
   .workshop-list > :nth-child(n),
   .footer-institutions > :nth-child(n) {
     grid-column: 1 / -1;
+  }
+  .application-inner > :nth-child(n) {
+    grid-row: auto;
+  }
+  .application-linktree {
+    gap: 18px;
+    margin-top: 0;
+  }
+  .application-linktree img {
+    width: 116px;
+    height: 116px;
   }
   .school-body-grid {
     margin-top: 35px;
@@ -921,13 +997,10 @@ html[data-theme="dark"] .application-form-link:is(:hover, :focus-visible) {
   .programme-summary {
     font-size: 16px;
   }
-  .programme-themes {
-    margin-top: 38px;
-  }
-  .programme-theme {
+  .programme-topics {
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-    padding-block: 27px;
+    gap: 32px;
+    margin-top: 38px;
   }
   .programme-theme h3 {
     font-size: 26px;
@@ -1033,6 +1106,14 @@ html[data-theme="dark"] .application-form-link:is(:hover, :focus-visible) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0;
     margin-top: 36px;
+  }
+  .school-moments {
+    margin-top: 24px;
+  }
+  .school-moment {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px calc(var(--layout-unit) / 2) 32px;
+    border-radius: 12px;
   }
   .speaker {
     padding-right: calc(var(--layout-unit) / 2);

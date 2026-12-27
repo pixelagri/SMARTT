@@ -205,7 +205,7 @@ test("pointer or touch entry plays the film then preserves responsive navigation
   await expect(page).toHaveURL(/lang=en.*#programme$/)
   await expect(page.locator("html")).not.toHaveAttribute("data-section-scrolling", "true")
   await page.locator(".event-footer").scrollIntoViewIfNeeded()
-  await expect(page.locator(".footer-institutions img")).toHaveCount(5)
+  await expect(page.locator(".footer-institutions img")).toHaveCount(6)
   await expect
     .poll(() =>
       page

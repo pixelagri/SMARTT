@@ -501,7 +501,7 @@ test("touch gestures scrub the opening on a mobile viewport without moving the d
   await context.close()
 })
 
-test("keyboard skip, section links, bilingual copy and all five institutional logos remain available", async ({
+test("keyboard skip, section links, bilingual copy and all six institutional logos remain available", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -528,7 +528,7 @@ test("keyboard skip, section links, bilingual copy and all five institutional lo
     "location",
   )
   await page.locator(".event-footer").scrollIntoViewIfNeeded()
-  await expect(page.locator(".footer-institutions img")).toHaveCount(5)
+  await expect(page.locator(".footer-institutions img")).toHaveCount(6)
   await expect
     .poll(() =>
       page

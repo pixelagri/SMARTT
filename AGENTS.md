@@ -147,3 +147,4 @@ The user confirmed that applications are closed and approved the following, whic
 - Indexing is allowed. Canonical, sharing and Event metadata use https://www.smartt.website/. `npm run programme:files` regenerates the PDF, calendar, static programme pages and sharing image: run it after any programme change.
 - LinkedIn: https://www.linkedin.com/showcase/nivatlas/
 - Committee order: Boudhar, Hanich, Karbou, Nadia Rhoujjati, Haytam El Youssfi, then the other members in their previous order.
+- L3G is no longer shown or mentioned anywhere on the site (requested 27 December 2026; supersedes earlier L3G notes). Doctoral researchers are listed under “UCA, Marrakech”.

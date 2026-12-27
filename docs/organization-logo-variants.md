@@ -53,3 +53,11 @@ reproduction instructions in its README. Delivery uses proportionally resized
 RGBA equality to the resized PNG exports. Transparency is preserved; no
 recolouring, white plate or generated artwork is used. The theme preloader now
 uses the shared asset helper so both PNG and WebP variants decode before the swap.
+
+## AMUSS — 27 December 2026
+
+The user supplied `AMUSS_Logo_Fond-Blanc.png` (kept unchanged as
+`assets/references/organizations/amuss-supplied.png`). `amuss.png` removes its white
+background. `amuss-white.png` is derived for dark mode: navy becomes white and the
+globe and leaves keep their colours. Replace it if an official dark-background mark
+is supplied. No official website was found, so the mark is not a link.

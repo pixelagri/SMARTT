@@ -2,7 +2,7 @@ import { memo, useEffect, useRef, type MouseEvent } from "react"
 import gsap from "gsap"
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin"
 import RidgelineDitherFooter from "@/components/ui/ridgeline-dither-footer"
-import { LINKEDIN_URL } from "@/lib/event-details"
+import { LINKEDIN_URL, LINKTREE_URL } from "@/lib/event-details"
 import "./smartt-footer.css"
 
 gsap.registerPlugin(ScrambleTextPlugin)
@@ -110,6 +110,11 @@ export const SmarttFooter = memo(function SmarttFooter({
             {
               label: "LinkedIn",
               href: LINKEDIN_URL,
+              newTabLabel: french ? "(nouvel onglet)" : "(new tab)",
+            },
+            {
+              label: french ? "Tous les liens" : "All links",
+              href: LINKTREE_URL,
               newTabLabel: french ? "(nouvel onglet)" : "(new tab)",
             },
             { label: returnLabel, href: "#accueil", onClick: returnHome },

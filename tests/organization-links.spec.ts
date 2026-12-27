@@ -6,7 +6,6 @@ const destinations = {
   cnrs: "https://www.cnrs.fr/",
   "meteo-france": "https://meteofrance.fr/",
   cnes: "https://cnes.fr/",
-  l3g: "https://ucarech.uca.ma/open-research/laboratoire.php?id=162",
 } as const
 
 for (const profile of [
@@ -37,18 +36,18 @@ for (const profile of [
       await expect(page.locator(".sequence-canvas")).toHaveAttribute("data-ready", "true")
 
       for (const selector of [
-        ".hero-sequence .organization-link",
-        ".footer-institutions .organization-link",
+        ".hero-sequence a.organization-link",
+        ".footer-institutions a.organization-link",
       ]) {
         const links = page.locator(selector)
         const inHero = selector.startsWith(".hero-sequence")
-        await expect(links).toHaveCount(inHero ? 6 : 5)
+        await expect(links).toHaveCount(5)
         for (const link of await links.all()) {
           const source = await link.locator("img").getAttribute("src")
           const organization = source!
             .split("/")
             .pop()!
-            .replace(/(?:-white)?\.(?:png|webp)$/, "") as keyof typeof destinations
+            .replace(/(?:-white)?\.(?:png)$/, "") as keyof typeof destinations
           await expect(link).toHaveAttribute("href", destinations[organization])
           await expect(link).toHaveAttribute("target", "_blank")
           await expect(link).toHaveAttribute("rel", "noopener noreferrer")
@@ -74,3 +73,25 @@ for (const profile of [
     }
   })
 }
+
+test("opening partner logos never touch the entry or skip buttons", async ({ page }) => {
+  await page.goto("/")
+  await expect(page.locator(".sequence-canvas")).toHaveAttribute("data-ready", "true")
+  for (const width of [320, 390, 600, 767, 768, 1024, 1199, 1200, 1280, 1359, 1360, 1440]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.waitForTimeout(200)
+    const [partners, entry, skip] = await Promise.all(
+      [".intro-partners", ".enter-school", ".skip-intro"].map((selector) =>
+        page.locator(selector).boundingBox(),
+      ),
+    )
+    for (const button of [entry!, skip!]) {
+      const apart =
+        partners!.x + partners!.width <= button.x ||
+        button.x + button.width <= partners!.x ||
+        partners!.y + partners!.height <= button.y ||
+        button.y + button.height <= partners!.y
+      expect(apart, `${width}px`).toBe(true)
+    }
+  }
+})

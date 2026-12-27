@@ -3,11 +3,13 @@ import { useTheme } from "@/lib/theme"
 import { organizationLogo } from "@/lib/organization-logo"
 import { OrganizationLink } from "./organization-link"
 import { OrganisingCommittee } from "./organising-committee"
+import { Poster } from "./poster"
+import { SpeakerList } from "./speaker-list"
 import { ArrowDown, ArrowUp, ArrowUpRight, CalendarPlus, ChevronDown, Download } from "lucide-react"
 import TextBlockAnimation from "@/components/ui/text-block-animation"
 import { AnimatedDisclosure } from "@/components/ui/animated-disclosure"
 import { LiquidGlassButton } from "@/components/ui/apple-tahoe-liquid-glass-button"
-import { LINKEDIN_URL } from "@/lib/event-details"
+import { LINKEDIN_URL, LINKTREE_URL } from "@/lib/event-details"
 import { programme, marrakechDate } from "@/lib/programme"
 import { AgendaTable } from "./agenda-table"
 import { ApplicationBackground } from "./application-background"
@@ -19,77 +21,13 @@ import "./event-content.css"
 
 type Language = "fr" | "en"
 
-// Everyone named in the "Intervenants" column of the 25 December 2026 programme,
-// alphabetical by family name. Names and affiliations only.
-const speakers = [
-  {
-    name: "Abdelghani Boudhar",
-    affiliation: "FSTG · UCA, Marrakech",
-  },
-  {
-    name: "Roberto Colombo",
-    affiliation: { fr: "Université de Milano-Bicocca", en: "University of Milano-Bicocca" },
-  },
-  {
-    name: "Guillaume Eynard-Bontemps",
-    affiliation: "CNES · Toulouse",
-  },
-  {
-    name: "Laurent Ferro-Famil",
-    affiliation: "CESBIO · Toulouse",
-  },
-  {
-    name: "Roger Fjørtoft",
-    affiliation: "CNES · Toulouse",
-  },
-  {
-    name: "Abdessamad Hadri",
-    affiliation: "UM6P-IWRI",
-  },
-  {
-    name: "Lahoucine Hanich",
-    affiliation: "FSTG · UCA, Marrakech",
-  },
-  {
-    name: "Jean-Baptiste Hernandez",
-    affiliation: "Météo-France · CMS Lannion",
-  },
-  {
-    name: "Guillaume James",
-    affiliation: "LJK · Grenoble",
-  },
-  {
-    name: "Fatima Karbou",
-    affiliation: "CNRM/CEN · Météo-France/CNRS · Grenoble",
-  },
-  {
-    name: "Rachida Lyazidi",
-    affiliation: {
-      fr: "DRPE · Ministère de l’Équipement et de l’Eau",
-      en: "DRPE · Ministry of Equipment and Water",
-    },
-  },
-  {
-    name: "Hind Oubanas",
-    affiliation: "INRAE, G-EAU · Montpellier",
-  },
-  {
-    name: "Adina Racoviteanu",
-    affiliation: "IGE · Grenoble",
-  },
-  {
-    name: "Claudia Ravasio",
-    affiliation: { fr: "Université de Milano-Bicocca", en: "University of Milano-Bicocca" },
-  },
-] as const
-
 const copy = {
   fr: {
     schoolTitle: "Contexte et objectifs de l’école SMARTT-27",
     schoolParagraphs: [
       "Face aux changements climatiques, à la récurrence des sécheresses et à la pression croissante sur les ressources en eau, le développement de méthodes innovantes pour observer, comprendre et anticiper les dynamiques hydrologiques constitue un enjeu scientifique et opérationnel majeur. La télédétection spatiale offre aujourd’hui des possibilités considérables pour le suivi des composantes du cycle de l’eau, notamment la pluie, la neige, les cours d’eau, les réservoirs et les milieux naturels, à différentes échelles spatiales et temporelles.",
       "Les progrès récents des missions satellitaires, ainsi que le développement des méthodes de traitement d’images, de fusion multi-capteurs et d’intelligence artificielle, ouvrent de nouvelles perspectives pour l’estimation des variables hydrologiques et environnementales.",
-      "Dans ce contexte, l’École thématique SMARTT 2027, organisée par la Faculté des Sciences et Techniques de l’Université Cadi Ayyad, en partenariat avec Météo-France, le CNES et le CNRS, vise à proposer une formation scientifique et technique de haut niveau, combinant apports théoriques, présentations d’experts internationaux et ateliers pratiques.",
+      "Dans ce contexte, l’École thématique SMARTT 2027, organisée par la Faculté des Sciences et Techniques de l’Université Cadi Ayyad, en partenariat avec Météo-France, le CNES, le CNRS et l’AMUSS (Afro-Mediterranean Union for Science and Sustainability), vise à proposer une formation scientifique et technique de haut niveau, combinant apports théoriques, présentations d’experts internationaux et ateliers pratiques.",
       "L’objectif général de SMARTT 2027 est de renforcer les compétences en observation spatiale et en exploitation avancée des données satellitaires pour le suivi des ressources en eau et des systèmes environnementaux.",
     ],
     schoolLink: "Explorer le programme",
@@ -107,6 +45,7 @@ const copy = {
       },
     ],
     programTitle: "Au programme",
+    topicsSheet: "Fiche des thèmes de l’école SMARTT-27",
     programIntro:
       "Comprendre la mesure, traiter les données, puis les confronter aux questions de l’eau et de l’environnement.",
     themes: [
@@ -152,6 +91,20 @@ const copy = {
     programmePdf: "Télécharger le programme (PDF)",
     programmeCalendar: "Ajouter à mon agenda",
     speakersTitle: "Intervenants",
+    moments: [
+      {
+        image: "/images/meet-the-experts",
+        title: "Rencontrer les experts",
+        body: "Rencontres et échanges avec les intervenants du CNES, de Météo-France, de l’INRAE, du CESBIO et d’autres organismes.",
+        sheet: "Affiche « Rencontrer les experts »",
+      },
+      {
+        image: "/images/poster-session",
+        title: "Session posters",
+        body: "Découvrez les travaux de recherche des participants et rencontrez leurs auteurs pendant les pauses café.",
+        sheet: "Affiche « Session posters »",
+      },
+    ],
     speakersIntro: "Des échanges entre observation spatiale, hydrologie, neige et mathématiques.",
     practicalTitle: "Préparer\nsa venue.",
     practicalIntro:
@@ -204,6 +157,8 @@ const copy = {
     applicationStatus: "Retrouvez le programme sur cette page et suivez l’actualité sur LinkedIn.",
     applicationLink: "Consulter le programme",
     linkedin: "Suivre sur LinkedIn",
+    linktreeTitle: "Tous les liens utiles",
+    linktreeBody: "Scannez le QR code ou ouvrez la page Linktree de l’école.",
     newTab: " (nouvel onglet)",
     organizer: "Organisation",
     collaboration: "En collaboration avec",
@@ -213,7 +168,7 @@ const copy = {
     schoolParagraphs: [
       "In the face of climate change, recurring droughts and increasing pressure on water resources, developing innovative methods to observe, understand and anticipate hydrological dynamics is a major scientific and operational challenge. Satellite remote sensing now offers considerable opportunities to monitor components of the water cycle, including rainfall, snow, rivers, reservoirs and natural environments, at different spatial and temporal scales.",
       "Recent advances in satellite missions, together with developments in image processing, multi-sensor fusion and artificial intelligence, are opening up new possibilities for estimating hydrological and environmental variables.",
-      "Against this backdrop, the SMARTT 2027 thematic school, organised by the Faculty of Sciences and Techniques at Cadi Ayyad University in partnership with Météo-France, CNES and CNRS, aims to provide advanced scientific and technical training that combines theoretical foundations, presentations by international experts and practical workshops.",
+      "Against this backdrop, the SMARTT 2027 thematic school, organised by the Faculty of Sciences and Techniques at Cadi Ayyad University in partnership with Météo-France, CNES, CNRS and AMUSS (Afro-Mediterranean Union for Science and Sustainability), aims to provide advanced scientific and technical training that combines theoretical foundations, presentations by international experts and practical workshops.",
       "The overall objective of SMARTT 2027 is to strengthen skills in satellite observation and the advanced use of satellite data to monitor water resources and environmental systems.",
     ],
     schoolLink: "Explore the programme",
@@ -231,6 +186,7 @@ const copy = {
       },
     ],
     programTitle: "Programme",
+    topicsSheet: "What the SMARTT-27 school covers",
     programIntro:
       "Understand the measurements, process the data, then connect them to questions about water and the environment.",
     themes: [
@@ -276,6 +232,20 @@ const copy = {
     programmePdf: "Download the programme (PDF)",
     programmeCalendar: "Add to my calendar",
     speakersTitle: "Speakers",
+    moments: [
+      {
+        image: "/images/meet-the-experts",
+        title: "Meet the experts",
+        body: "Meeting and networking with the speakers from CNES, Météo-France, INRAE, CESBIO and more.",
+        sheet: "“Meet the experts” poster",
+      },
+      {
+        image: "/images/poster-session",
+        title: "Poster session",
+        body: "Discover participants’ research and meet its authors during the coffee breaks.",
+        sheet: "“Poster session” poster",
+      },
+    ],
     speakersIntro:
       "A conversation across satellite observation, hydrology, snow science and mathematics.",
     practicalTitle: "Plan\nyour visit.",
@@ -327,6 +297,8 @@ const copy = {
     applicationStatus: "Explore the programme on this page and follow the latest news on LinkedIn.",
     applicationLink: "View the programme",
     linkedin: "Follow on LinkedIn",
+    linktreeTitle: "All useful links",
+    linktreeBody: "Scan the QR code or open the school’s Linktree page.",
     newTab: " (new tab)",
     organizer: "Organised by",
     collaboration: "In collaboration with",
@@ -345,6 +317,11 @@ const institutions = [
   {
     image: "cnrs",
     name: "CNRS — Centre national de la recherche scientifique",
+    group: "collaboration",
+  },
+  {
+    image: "amuss",
+    name: "AMUSS — Afro-Mediterranean Union for Science and Sustainability",
     group: "collaboration",
   },
 ] as const
@@ -435,16 +412,26 @@ export const EventContent = memo(function EventContent({
               <p>{t.programIntro}</p>
             </div>
           </div>
-          <div className="programme-themes">
-            {t.themes.map((theme) => (
-              <article className="programme-theme" key={theme.title}>
-                <div className="programme-theme-heading">
-                  <h3>{theme.title}</h3>
-                  <span>{theme.detail}</span>
-                </div>
-                <p>{theme.body}</p>
-              </article>
-            ))}
+          <div className="programme-topics">
+            <div className="programme-sheet">
+              <Poster
+                image="/images/school-topics"
+                title={t.topicsSheet}
+                width={960}
+                language={language}
+              />
+            </div>
+            <div className="programme-themes">
+              {t.themes.map((theme) => (
+                <article className="programme-theme" key={theme.title}>
+                  <div className="programme-theme-heading">
+                    <h3>{theme.title}</h3>
+                    <span>{theme.detail}</span>
+                  </div>
+                  <p>{theme.body}</p>
+                </article>
+              ))}
+            </div>
           </div>
           <div className="workshops">
             <h3>{t.workshopsTitle}</h3>
@@ -516,18 +503,25 @@ export const EventContent = memo(function EventContent({
               </div>
             </div>
           </div>
-          <ul className="speaker-list">
-            {speakers.map((speaker) => (
-              <li className="speaker" key={speaker.name}>
-                <h3>{speaker.name}</h3>
-                <p className="speaker-affiliation">
-                  {typeof speaker.affiliation === "string"
-                    ? speaker.affiliation
-                    : speaker.affiliation[language]}
-                </p>
-              </li>
+          <SpeakerList language={language} />
+          <div className="school-moments">
+            {t.moments.map((moment) => (
+              <article className="school-moment" key={moment.image}>
+                <div>
+                  <Poster
+                    image={moment.image}
+                    title={moment.sheet}
+                    width={960}
+                    language={language}
+                  />
+                </div>
+                <div>
+                  <h3>{moment.title}</h3>
+                  <p>{moment.body}</p>
+                </div>
+              </article>
             ))}
-          </ul>
+          </div>
           <section className="committee-section" id="comite" aria-labelledby="committee-heading">
             <h3 id="committee-heading">{t.committee}</h3>
             <OrganisingCommittee language={language} />
@@ -620,6 +614,29 @@ export const EventContent = memo(function EventContent({
                 <ArrowUpRight size={17} aria-hidden="true" />
                 <span className="sr-only">{t.newTab}</span>
               </a>
+            </div>
+            <div className="application-linktree">
+              <img
+                src="/images/linktree-qr.svg"
+                alt="QR code : linktr.ee/smartt.fst"
+                width="148"
+                height="148"
+                loading="lazy"
+              />
+              <div>
+                <h3>{t.linktreeTitle}</h3>
+                <p>{t.linktreeBody}</p>
+                <a
+                  className="event-text-link"
+                  href={LINKTREE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>linktr.ee/smartt.fst</span>
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                  <span className="sr-only">{t.newTab}</span>
+                </a>
+              </div>
             </div>
           </div>
         </section>
