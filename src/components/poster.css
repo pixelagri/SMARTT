@@ -1,7 +1,7 @@
-.speaker-poster {
+.poster-button {
   display: block;
   width: 100%;
-  margin: 0 0 18px;
+  margin: 0;
   padding: 0;
   border: 0;
   border-radius: 14px;
@@ -9,24 +9,20 @@
   background: var(--muted);
   cursor: zoom-in;
 }
-.speaker-poster img {
+.poster-button img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 5;
   transition: transform 0.4s ease;
 }
-.speaker-poster:hover img {
+.poster-button:hover img {
   transform: scale(1.02);
 }
-.speaker-poster:focus-visible,
+.poster-button:focus-visible,
 .poster-close:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 3px;
-}
-.event-content p.speaker-affiliation {
-  text-align: left;
-  hyphens: manual;
 }
 .poster-dialog {
   margin: auto;
@@ -65,7 +61,7 @@
   cursor: pointer;
 }
 @media (prefers-reduced-motion: reduce) {
-  .speaker-poster img {
+  .poster-button img {
     transition: none;
   }
 }

@@ -3,6 +3,7 @@ import { useTheme } from "@/lib/theme"
 import { organizationLogo } from "@/lib/organization-logo"
 import { OrganizationLink } from "./organization-link"
 import { OrganisingCommittee } from "./organising-committee"
+import { Poster } from "./poster"
 import { SpeakerList } from "./speaker-list"
 import { ArrowDown, ArrowUp, ArrowUpRight, CalendarPlus, ChevronDown, Download } from "lucide-react"
 import TextBlockAnimation from "@/components/ui/text-block-animation"
@@ -44,6 +45,7 @@ const copy = {
       },
     ],
     programTitle: "Au programme",
+    topicsSheet: "Fiche des thèmes de l’école SMARTT-27",
     programIntro:
       "Comprendre la mesure, traiter les données, puis les confronter aux questions de l’eau et de l’environnement.",
     themes: [
@@ -89,6 +91,10 @@ const copy = {
     programmePdf: "Télécharger le programme (PDF)",
     programmeCalendar: "Ajouter à mon agenda",
     speakersTitle: "Intervenants",
+    expertsTitle: "Rencontrer les experts",
+    expertsBody:
+      "Rencontres et échanges avec les intervenants du CNES, de Météo-France, de l’INRAE, du CESBIO et d’autres organismes.",
+    expertsSheet: "Affiche « Rencontrer les experts »",
     speakersIntro: "Des échanges entre observation spatiale, hydrologie, neige et mathématiques.",
     practicalTitle: "Préparer\nsa venue.",
     practicalIntro:
@@ -168,6 +174,7 @@ const copy = {
       },
     ],
     programTitle: "Programme",
+    topicsSheet: "What the SMARTT-27 school covers",
     programIntro:
       "Understand the measurements, process the data, then connect them to questions about water and the environment.",
     themes: [
@@ -213,6 +220,10 @@ const copy = {
     programmePdf: "Download the programme (PDF)",
     programmeCalendar: "Add to my calendar",
     speakersTitle: "Speakers",
+    expertsTitle: "Meet the experts",
+    expertsBody:
+      "Meeting and networking with the speakers from CNES, Météo-France, INRAE, CESBIO and more.",
+    expertsSheet: "“Meet the experts” poster",
     speakersIntro:
       "A conversation across satellite observation, hydrology, snow science and mathematics.",
     practicalTitle: "Plan\nyour visit.",
@@ -372,16 +383,26 @@ export const EventContent = memo(function EventContent({
               <p>{t.programIntro}</p>
             </div>
           </div>
-          <div className="programme-themes">
-            {t.themes.map((theme) => (
-              <article className="programme-theme" key={theme.title}>
-                <div className="programme-theme-heading">
-                  <h3>{theme.title}</h3>
-                  <span>{theme.detail}</span>
-                </div>
-                <p>{theme.body}</p>
-              </article>
-            ))}
+          <div className="programme-topics">
+            <div className="programme-sheet">
+              <Poster
+                image="/images/school-topics"
+                title={t.topicsSheet}
+                width={960}
+                language={language}
+              />
+            </div>
+            <div className="programme-themes">
+              {t.themes.map((theme) => (
+                <article className="programme-theme" key={theme.title}>
+                  <div className="programme-theme-heading">
+                    <h3>{theme.title}</h3>
+                    <span>{theme.detail}</span>
+                  </div>
+                  <p>{theme.body}</p>
+                </article>
+              ))}
+            </div>
           </div>
           <div className="workshops">
             <h3>{t.workshopsTitle}</h3>
@@ -454,6 +475,20 @@ export const EventContent = memo(function EventContent({
             </div>
           </div>
           <SpeakerList language={language} />
+          <div className="meet-experts">
+            <div className="meet-experts-poster">
+              <Poster
+                image="/images/meet-the-experts"
+                title={t.expertsSheet}
+                width={960}
+                language={language}
+              />
+            </div>
+            <div>
+              <h3>{t.expertsTitle}</h3>
+              <p>{t.expertsBody}</p>
+            </div>
+          </div>
           <section className="committee-section" id="comite" aria-labelledby="committee-heading">
             <h3 id="committee-heading">{t.committee}</h3>
             <OrganisingCommittee language={language} />

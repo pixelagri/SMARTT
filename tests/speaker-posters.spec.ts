@@ -1,18 +1,24 @@
 import { expect, test } from "@playwright/test"
 
 for (const width of [1440, 390]) {
-  test(`every speaker poster loads, enlarges and closes at ${width}px`, async ({ page }) => {
+  test(`both sheets and every speaker poster load, enlarge and close at ${width}px`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width, height: 844 })
     await page.emulateMedia({ reducedMotion: "reduce" })
     await page.goto("/#intervenants")
-    const posters = page.locator(".speaker-poster")
-    await expect(posters).toHaveCount(12)
+    // Let the direct link finish positioning before scrolling elsewhere.
+    await expect(page.locator("#intervenants h2")).toBeInViewport()
+    await expect(page.locator("html")).not.toHaveAttribute("data-entry-settling", "true")
+    await expect(page.locator("html")).not.toHaveAttribute("data-section-scrolling", "true")
+    const posters = page.locator(".poster-button")
+    await expect(posters).toHaveCount(14)
     const dialog = page.locator(".poster-dialog")
-    for (let index = 0; index < 12; index++) {
+    for (let index = 0; index < 14; index++) {
       const poster = posters.nth(index)
       await poster.scrollIntoViewIfNeeded()
       const loaded = (image: HTMLImageElement) => image.complete && image.naturalWidth
-      await expect.poll(() => poster.locator("img").evaluate(loaded)).toBe(640)
+      await expect.poll(() => poster.locator("img").evaluate(loaded)).toBe(index % 13 ? 640 : 960)
       await poster.click()
       await expect(dialog).toBeVisible()
       await expect.poll(() => dialog.locator("img").evaluate(loaded)).toBe(1440)

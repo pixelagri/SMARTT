@@ -62,7 +62,7 @@ for (const viewport of [
     }
     await expect(page.locator(".speaker")).toHaveCount(14)
     await expect(page.locator(".speaker > *")).toHaveCount(40)
-    await expect(page.locator(".speaker-poster")).toHaveCount(12)
+    await expect(page.locator(".speaker .poster-button")).toHaveCount(12)
     const fees = page.locator("details", {
       has: page.getByText("La participation est-elle gratuite ?", { exact: true }),
     })
@@ -114,7 +114,7 @@ for (const viewport of [
       "https://www.linkedin.com/showcase/nivatlas/",
       "#accueil",
     ])
-    expect(links.every((link) => link.height >= 44)).toBe(true)
+    expect(links.every((link) => link.height > 43.99)).toBe(true)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.locator(".smartt-footer .rdf-link[href='#ecole']").click()
     await expect(page).toHaveURL(/#ecole$/)

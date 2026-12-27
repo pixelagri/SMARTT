@@ -1,7 +1,5 @@
-import { useRef, useState } from "react"
-import { X } from "lucide-react"
 import type { Language } from "@/App"
-import "./speaker-list.css"
+import { Poster } from "./poster"
 
 // Everyone named in the "Intervenants" column of the 25 December 2026 programme,
 // alphabetical by family name. Posters were supplied on
@@ -85,76 +83,26 @@ const speakers: {
 const ordered = [...speakers.filter((s) => s.poster), ...speakers.filter((s) => !s.poster)]
 
 export function SpeakerList({ language }: { language: Language }) {
-  const french = language === "fr"
-  const dialog = useRef<HTMLDialogElement>(null)
-  const [open, setOpen] = useState<(typeof speakers)[number]>()
-
   return (
-    <>
-      <ul className="speaker-list">
-        {ordered.map((speaker) => (
-          <li className="speaker" key={speaker.name}>
-            {speaker.poster && (
-              <button
-                type="button"
-                className="speaker-poster"
-                aria-haspopup="dialog"
-                aria-label={
-                  french
-                    ? `Agrandir l’affiche de ${speaker.name}`
-                    : `Enlarge the poster of ${speaker.name}`
-                }
-                onClick={() => {
-                  setOpen(speaker)
-                  dialog.current?.showModal()
-                }}
-              >
-                <img
-                  src={`/images/speakers/${speaker.poster}.webp`}
-                  alt=""
-                  width="640"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </button>
-            )}
-            <h3>{speaker.name}</h3>
-            <p className="speaker-affiliation">
-              {typeof speaker.affiliation === "string"
-                ? speaker.affiliation
-                : speaker.affiliation[language]}
-            </p>
-          </li>
-        ))}
-      </ul>
-      {/* Escape closes natively; a click outside the poster reaches the dialog itself. */}
-      <dialog
-        ref={dialog}
-        className="poster-dialog"
-        aria-label={open && (french ? `Affiche de ${open.name}` : `Poster of ${open.name}`)}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close()
-        }}
-        onClose={() => setOpen(undefined)}
-      >
-        {open && (
-          <img
-            src={`/images/speakers/${open.poster}-large.webp`}
-            alt={french ? `Affiche de ${open.name} (en anglais)` : `Poster of ${open.name}`}
-            width="1440"
-            height="1800"
-          />
-        )}
-        <button
-          type="button"
-          className="poster-close"
-          aria-label={french ? "Fermer l’affiche" : "Close the poster"}
-          onClick={() => dialog.current?.close()}
-        >
-          <X size={22} aria-hidden="true" />
-        </button>
-      </dialog>
-    </>
+    <ul className="speaker-list">
+      {ordered.map((speaker) => (
+        <li className="speaker" key={speaker.name}>
+          {speaker.poster && (
+            <Poster
+              image={`/images/speakers/${speaker.poster}`}
+              title={`${language === "fr" ? "Affiche de" : "Poster of"} ${speaker.name}`}
+              width={640}
+              language={language}
+            />
+          )}
+          <h3>{speaker.name}</h3>
+          <p className="speaker-affiliation">
+            {typeof speaker.affiliation === "string"
+              ? speaker.affiliation
+              : speaker.affiliation[language]}
+          </p>
+        </li>
+      ))}
+    </ul>
   )
 }
