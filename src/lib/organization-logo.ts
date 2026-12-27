@@ -6,6 +6,8 @@ export const organizationWebsites = {
   cnrs: "https://www.cnrs.fr/",
   "meteo-france": "https://meteofrance.fr/",
   cnes: "https://cnes.fr/",
+  // No official website supplied or found; the mark is shown without a link.
+  amuss: null,
   l3g: "https://ucarech.uca.ma/open-research/laboratoire.php?id=162",
 } as const
 

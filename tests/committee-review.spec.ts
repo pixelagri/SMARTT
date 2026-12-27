@@ -92,7 +92,7 @@ for (const viewport of [
     await expect(
       page.locator(".smartt-footer .rdf-credit, .smartt-footer .rdf-social"),
     ).toHaveCount(0)
-    await expect(page.locator(".footer-institutions img")).toHaveCount(5)
+    await expect(page.locator(".footer-institutions img")).toHaveCount(6)
     await expect
       .poll(() =>
         page.locator(".smartt-footer canvas").evaluate((node) => (node as HTMLCanvasElement).width),

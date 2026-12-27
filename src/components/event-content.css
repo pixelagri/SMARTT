@@ -860,6 +860,9 @@ html[data-theme="dark"] .application-form-link:is(:hover, :focus-visible) {
   gap: 38px;
   align-items: center;
 }
+.institution-collaborators > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .institution-group img {
   display: block;
   width: 100%;

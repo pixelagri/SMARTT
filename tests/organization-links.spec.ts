@@ -37,8 +37,8 @@ for (const profile of [
       await expect(page.locator(".sequence-canvas")).toHaveAttribute("data-ready", "true")
 
       for (const selector of [
-        ".hero-sequence .organization-link",
-        ".footer-institutions .organization-link",
+        ".hero-sequence a.organization-link",
+        ".footer-institutions a.organization-link",
       ]) {
         const links = page.locator(selector)
         const inHero = selector.startsWith(".hero-sequence")
@@ -74,3 +74,25 @@ for (const profile of [
     }
   })
 }
+
+test("opening partner logos never touch the entry or skip buttons", async ({ page }) => {
+  await page.goto("/")
+  await expect(page.locator(".sequence-canvas")).toHaveAttribute("data-ready", "true")
+  for (const width of [320, 390, 600, 767, 768, 1024, 1199, 1200, 1280, 1359, 1360, 1440]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.waitForTimeout(200)
+    const [partners, entry, skip] = await Promise.all(
+      [".intro-partners", ".enter-school", ".skip-intro"].map((selector) =>
+        page.locator(selector).boundingBox(),
+      ),
+    )
+    for (const button of [entry!, skip!]) {
+      const apart =
+        partners!.x + partners!.width <= button.x ||
+        button.x + button.width <= partners!.x ||
+        partners!.y + partners!.height <= button.y ||
+        button.y + button.height <= partners!.y
+      expect(apart, `${width}px`).toBe(true)
+    }
+  }
+})

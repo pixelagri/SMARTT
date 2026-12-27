@@ -588,6 +588,9 @@ export function MenaraHero({
               <OrganizationLink organization="cnes" language={language}>
                 <img src={organizationLogo("cnes", theme)} width="240" height="100" alt="CNES" />
               </OrganizationLink>
+              <OrganizationLink organization="amuss" language={language}>
+                <img src={organizationLogo("amuss", theme)} width="560" height="151" alt="AMUSS" />
+              </OrganizationLink>
             </div>
           </LiquidGlass>
         </div>

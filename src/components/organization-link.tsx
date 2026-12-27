@@ -11,13 +11,10 @@ export function OrganizationLink({
   language: "fr" | "en"
   children: ReactNode
 }) {
+  const website = organizationWebsites[organization]
+  if (!website) return <span className="organization-link">{children}</span>
   return (
-    <a
-      className="organization-link"
-      href={organizationWebsites[organization]}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+    <a className="organization-link" href={website} target="_blank" rel="noopener noreferrer">
       {children}
       <span className="sr-only">
         {language === "fr" ? " — site officiel (nouvel onglet)" : " — official website (new tab)"}

@@ -65,7 +65,7 @@ for (const profile of [
       await expect(page.locator(".intro-school-type")).toHaveText(
         profile.language === "fr" ? "École thématique" : "Thematic school",
       )
-      await expect(page.locator(".intro-partners .organization-link")).toHaveCount(4)
+      await expect(page.locator(".intro-partners .organization-link")).toHaveCount(5)
       const foreground = await page
         .locator(".identity-plane")
         .evaluate((node) => getComputedStyle(node).maskImage)
