@@ -1,4 +1,4 @@
-import type { Language } from "@/App"
+import type { Language } from "@/lib/language"
 import { useTheme } from "@/lib/theme"
 import { useLayoutEffect, useState } from "react"
 import { LiquidGlassButton } from "./apple-tahoe-liquid-glass-button"

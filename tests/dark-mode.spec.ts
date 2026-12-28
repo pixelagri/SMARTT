@@ -176,7 +176,7 @@ for (const profile of [
       await expect(page.locator(".smartt-footer")).toHaveCSS("background-color", "rgb(9, 15, 38)")
       await page.waitForTimeout(2000)
       await page.screenshot({
-        path: `C:/Users/hatim/AppData/Local/Temp/smartt-dark-${profile.width}.png`,
+        path: test.info().outputPath(`smartt-dark-${profile.width}.png`),
       })
       expect(errors).toEqual([])
     } finally {

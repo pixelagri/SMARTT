@@ -1,7 +1,4 @@
-import type { Language } from "@/App"
-import "./organising-committee.css"
-
-const affiliations = {
+export const affiliations = {
   fst: {
     fr: "Faculté des Sciences et Techniques · UCA, Marrakech",
     en: "Faculty of Sciences and Techniques · UCA, Marrakech",
@@ -27,7 +24,7 @@ const affiliations = {
 // Supplied by the organising team on 30 October 2026. Preserve name order/spelling.
 // The first five names follow the order requested on 25 December 2026.
 // Bouchra Bargam (with affiliation) was added on request on 26 December 2026.
-const faculty = [
+export const faculty = [
   { name: "Abdelghani Boudhar", affiliation: "fst" },
   { name: "Lahoucine Hanich", affiliation: "fst" },
   { name: "Fatima Karbou", affiliation: "meteo" },
@@ -44,7 +41,7 @@ const faculty = [
   { name: "Nifa Karima", affiliation: "fst" },
 ] as const
 
-const doctoralResearchers = [
+export const doctoralResearchers = [
   "Amina Krissou",
   "Fatima Mijlad",
   "Hatim Bechri",
@@ -54,39 +51,3 @@ const doctoralResearchers = [
   "Sara Boujaja",
   "Zerqtouni Ilyass",
 ] as const
-
-export function OrganisingCommittee({ language }: { language: Language }) {
-  const french = language === "fr"
-
-  return (
-    <div className="committee-groups committee-roster">
-      <section aria-labelledby="committee-faculty-heading">
-        <h4 id="committee-faculty-heading">
-          {french ? "Professeurs et chercheurs" : "Professors and researchers"}
-        </h4>
-        <ul className="committee-member-list committee-faculty-list">
-          {faculty.map((member) => (
-            <li key={member.name}>
-              <p className="committee-member-name">{member.name}</p>
-              <p className="committee-member-affiliation">
-                {affiliations[member.affiliation][language]}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="committee-doctoral-heading">
-        <h4 id="committee-doctoral-heading">{french ? "Doctorants" : "Doctoral researchers"}</h4>
-        <p className="committee-group-affiliation">UCA, Marrakech</p>
-        <ul className="committee-member-list committee-doctoral-list">
-          {doctoralResearchers.map((name) => (
-            <li key={name}>
-              <p className="committee-member-name">{name}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
-  )
-}

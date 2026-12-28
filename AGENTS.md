@@ -7,7 +7,7 @@ This is the working repository for the SMARTT 2027 event website. All implementa
 - French is primary; maintain English parity.
 - Keep original desktop PSDs and synced ChatGPT project sources unchanged. Extract owned copies only.
 - The user approved full implementation on 27 October 2026, including the centered SMARTT glass header and Menara approach/lower-door/white-light sequence.
-- Dates and venue are now 4–7 January 2027 at FSTG Marrakech, Université Cadi Ayyad, in person. The application deadline is 15 December 2026; the authorised public Google Form URL is in src/lib/event-details.ts. Keep unknown room, fees, accommodation, contact and final session assignments explicit. Never invent them. See docs/content-follow-up.md for source status and unresolved organiser questions.
+- Dates and venue are now 4–7 January 2027 at FSTG Marrakech, Université Cadi Ayyad, in person. The application deadline is 15 December 2026; the authorised public Google Form URL is in src/content/links.ts. Keep unknown room, fees, accommodation, contact and final session assignments explicit. Never invent them. See docs/content-follow-up.md for source status and unresolved organiser questions.
 - Use React, TypeScript, Vite, Tailwind and shadcn-compatible src/components/ui paths. No backend is required.
 - Keep native anchors, visible focus, reduced-motion and transparency fallbacks. The user explicitly requested a gated introductory sequence: wheel/touch/keyboard scrub it without document movement, or an arrow plays it. Restore native scrolling after the actual final white frame; keep the accessible skip route.
 - The navbar stays hidden/inert until exact white has painted. Its compact glass capsule uses evenly spaced sections and an integrated centered SMARTT logo; it descends over 750ms after a 100ms delay. Reading text uses the chosen cover/reveal/retract block wipes, prepared before paint and lazily split near the viewport, without a global content fade.
@@ -60,7 +60,7 @@ The user approved implementation of committee feedback on `review/committee-2026
 
 Use SMARTT-27 consistently. The opening now includes the formal school title, dates/venue, FST masthead and UCA/CNRS logos; keep the Menara animation and hide this information during playback. The professor's exact entry label is “Découvrir & Candidater” / “Discover & Apply”. A photographic band behind only the school headline is an optional review treatment enabled by `?banner=photo`, not the default and not an intro replacement. Preserve the option through language and return navigation.
 
-Free participation and five supplied speaker topics are confirmed; accommodation/support, committee/coordination names and final session assignments remain pending. Use the verified faculty-address map query, not Menara or unverified entrance coordinates. Retain institutional logos and the L3G text affiliation until an authentic logo is provided. The user supplied the InteractiveGrid and Ridgeline Dither Footer: use their behaviour with SMARTT colours/fonts, bounded rendering, native navigation, responsive layouts and hidden/offscreen suspension. Keep the footer's own reveal outside the reading-text wipe. See `docs/committee-review-2026-10-29.md` for scope, provenance and remaining inputs.
+Free participation and five supplied speaker topics are confirmed; accommodation/support, committee/coordination names and final session assignments remain pending. Use the verified faculty-address map query, not Menara or unverified entrance coordinates. Retain institutional logos and the L3G text affiliation until an authentic logo is provided. The user supplied the InteractiveGrid and Ridgeline Dither Footer: use their behaviour with SMARTT colours/fonts, bounded rendering, native navigation, responsive layouts and hidden/offscreen suspension. Keep the footer's own reveal outside the reading-text wipe. See `docs/archive/committee-review-2026-10-29.md` for scope, provenance and remaining inputs.
 
 ## Review refinement — 29 October 2026
 
@@ -108,7 +108,7 @@ The supplied GlowingShadow reference adds a palette-matched rotating rim and out
 
 The user explicitly requires the accepted appearance, content and motion to remain unchanged during optimisation. Serve the four full WOFF2 font files; their original OTF/TTF files are preserved in assets/fonts and scripts/compress-fonts.py verifies all rendering tables after lossless repacking. Do not subset glyphs or alter metrics. Native media frames, resolution, encoding, entry/return timing and canvas budgets remain unchanged.
 
-The footer reuses layer work buffers, with identical pixel output, and accepts only the SMARTT palette supplied by its caller. Unused demo palettes, social icons, credit/copyright/interaction-hint branches and their dead CSS have been removed; keep the actual brand, navigation and interactive terrain. Retired artwork exports and the historical capture script live outside public/active scripts, with their provenance intact. TypeScript now rejects unused locals and parameters. See docs/performance-2026-10-30.md for measured scope and limitations.
+The footer reuses layer work buffers, with identical pixel output, and accepts only the SMARTT palette supplied by its caller. Unused demo palettes, social icons, credit/copyright/interaction-hint branches and their dead CSS have been removed; keep the actual brand, navigation and interactive terrain. Retired artwork exports and the historical capture script live outside public/active scripts, with their provenance intact. TypeScript now rejects unused locals and parameters. See docs/archive/performance-2026-10-30.md for measured scope and limitations.
 
 All eight institutional logo placements link to their verified official sites through OrganizationLink, including theme variants. Preserve native accessible links, bilingual new-tab notices and existing image geometry. SMARTT brand marks retain their cinematic return action. Continue using the review branch; the pre-optimisation version is preserved at checkpoint-before-performance-2026-10-30.
 
@@ -118,7 +118,7 @@ The user supplied authentic light/white L3G marks and the full organising roster
 
 Publish all 12 professors/researchers and eight L3G doctoral researchers in the supplied order, normalising capitalisation only. French and English labels/affiliations have parity. The user confirmed coordination is covered by the organising committee: omit the separate Coordination section and pending notice in both languages. Do not infer roles or reorder names.
 
-Both entry modes retain the 4.8-second active-progress target. Match daylight camera/door phases to the accepted night footage with the monotone mapping in src/lib/menara-timing.ts, used by button and wheel/touch/keyboard entry. Keep native-frame rendering, actual presentation gating and the maximum three-native-frame autoplay advance. Night timing, the first 20% framing, endpoints, exact-white handoff and native 2.4-second return are unchanged. See docs/menara-pacing-2026-10-30.md for measured landmarks and checks. Continue preview-only on the existing review branch.
+Both entry modes retain the 4.8-second active-progress target. Match daylight camera/door phases to the accepted night footage with the monotone mapping in src/lib/menara-timing.ts, used by button and wheel/touch/keyboard entry. Keep native-frame rendering, actual presentation gating and the maximum three-native-frame autoplay advance. Night timing, the first 20% framing, endpoints, exact-white handoff and native 2.4-second return are unchanged. See docs/archive/menara-pacing-2026-10-30.md for measured landmarks and checks. Continue preview-only on the existing review branch.
 
 ## Final handoff — 30 October 2026
 
@@ -140,7 +140,7 @@ The user confirmed that applications are closed and approved the following, whic
 
 - Every application action states closure; no form link remains. The entry label is « Découvrir l’école » / “Discover the school”.
 - Participants attend 4–6 January; 7 January is for speakers only. Practical information is marked as being prepared.
-- The speaker list contains exactly the people named in the 25 December programme (`src/lib/programme.ts`).
+- The speaker list contains exactly the people named in the 25 December programme (`src/content/programme.ts`).
 - Section links (`#programme`, …) bypass the intro, and a visible “Passer l’intro” / “Skip intro” button accompanies the keyboard skip.
 - Below 761px, reading paragraphs are left-aligned; wider layouts stay justified.
 - Entry frames are WebP q76 desktop / q68 mobile at native 1920 × 1080 (frame 000 untouched); the satellite film is CRF28. Use `scripts/compress-delivery-media.py` with the original exports.

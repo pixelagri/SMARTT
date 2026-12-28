@@ -239,4 +239,4 @@ renders match pixel-for-pixel. Four settled reading screenshots (390/1440px,
 light/dark) are byte-identical to the pre-optimisation build. Intro geometry,
 colours and typography also match; moving artwork is compared at its stable bounds.
 No native frame, video, crop, motion timing or canvas budget changed. Details and
-controlled loading measurements are in docs/performance-2026-10-30.md.
+controlled loading measurements are in docs/archive/performance-2026-10-30.md.

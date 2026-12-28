@@ -4,7 +4,7 @@ async function enterFooter(page: Page, route = "/", stillMist = false) {
   if (stillMist) {
     // Freeze ambient drift only in this browser response, isolating actual input
     // from the background animation. The checked-in production source is intact.
-    await page.route("**/src/components/smartt-footer.tsx*", async (request) => {
+    await page.route("**/src/components/sections/smartt-footer.tsx*", async (request) => {
       const response = await request.fetch()
       const body = await response.text()
       expect(body).toMatch(/drift:\s*1/)

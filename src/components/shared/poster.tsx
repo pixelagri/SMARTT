@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { X } from "lucide-react"
-import type { Language } from "@/App"
+import type { Language } from "@/lib/language"
 import "./poster.css"
 
 /** A 4:5 poster that enlarges in a native dialog; expects `${image}.webp` and `${image}-large.webp`. */

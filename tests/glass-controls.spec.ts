@@ -25,19 +25,18 @@ for (const viewport of [
     const topbar = page.locator(".intro-topbar")
     const language = topbar.locator(".language-switch")
     await expect(topbar).toHaveAttribute("data-visible", "true")
-    await expect(topbar.locator(".intro-edition")).toContainText("École thématique")
-    await expect(topbar.locator(".intro-year")).toHaveText("SMARTT-27")
+    await expect(page.locator(".intro-school-type")).toContainText("École thématique")
     await expect(page.locator(".sequence-canvas")).toHaveAttribute("data-ready", "true")
     await page.evaluate(() => document.fonts.ready)
     const canvas = await page.locator(".sequence-canvas").elementHandle()
 
     await language.focus()
     await page.keyboard.press("Space")
-    await expect(page).toHaveURL(/\?lang=en/)
+    await expect(page).toHaveURL(/[?&]lang=en/)
     await expect(page).toHaveTitle(/Observing water from space/)
     await expect(page.locator("html")).toHaveAttribute("lang", "en")
     await expect(language).toHaveAttribute("aria-checked", "true")
-    await expect(topbar.locator(".intro-edition")).toContainText("Thematic school")
+    await expect(page.locator(".intro-school-type")).toContainText("Thematic school")
     await expect(page.locator(".enter-school")).toContainText("Discover the school")
     await expect(page.locator(".sequence-canvas")).toHaveAttribute("data-frame", "0")
     expect(
@@ -69,7 +68,7 @@ for (const viewport of [
 
     await language.click()
     await expect(page.locator("html")).toHaveAttribute("lang", "fr")
-    await expect(topbar.locator(".intro-edition")).toContainText("École thématique")
+    await expect(page.locator(".intro-school-type")).toContainText("École thématique")
     expect(errors).toEqual([])
   })
 }
@@ -88,7 +87,7 @@ test("opening controls leave during playback and return with the selected langua
   await expect(page.locator(".site-header")).toBeHidden()
   await expect(page.locator("#ecole")).toBeVisible({ timeout: 12000 })
   await expect(page.locator(".intro-topbar")).toHaveCount(0)
-  await expect(page.locator(".site-header").getByRole("switch")).toHaveAttribute(
+  await expect(page.locator(".site-header .language-switch")).toHaveAttribute(
     "aria-checked",
     "true",
   )
@@ -102,7 +101,7 @@ test("opening controls leave during playback and return with the selected langua
   })
   await expect(page.locator(".intro-topbar")).toBeVisible()
   await expect(page.locator(".intro-topbar")).not.toHaveAttribute("inert", "")
-  await expect(page.locator(".intro-edition")).toContainText("Thematic school")
+  await expect(page.locator(".intro-school-type")).toContainText("Thematic school")
   await expect(page.locator(".intro-topbar .language-switch")).toHaveAttribute(
     "aria-checked",
     "true",
@@ -213,7 +212,7 @@ for (const engine of [firefox, webkit]) {
       expect(backdrop).not.toContain("url(")
       await page.locator(".intro-topbar .language-switch").click()
       await expect(button).toHaveAccessibleName("Discover the school — play the opening animation")
-      await expect(page.locator(".intro-edition")).toContainText("Thematic school")
+      await expect(page.locator(".intro-school-type")).toContainText("Thematic school")
       expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(
         false,
       )

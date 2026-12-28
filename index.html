@@ -16,11 +16,18 @@
         document.documentElement.style.colorScheme = theme === "dark" ? "dark" : "light"
       } catch {}
     </script>
+    <script>
+      // Search engines get the right language and canonical address before the script runs.
+      const head = (rel, attributes) =>
+        document.head.append(Object.assign(document.createElement("link"), { rel }, attributes))
+      const english = new URLSearchParams(location.search).get("lang") === "en"
+      if (english) document.documentElement.lang = "en"
+      head("canonical", { href: "https://www.smartt.website/" + (english ? "?lang=en" : "") })
+    </script>
     <meta
       name="description"
       content="SMARTT-27 : télédétection spatiale et ressources en eau, du 4 au 7 janvier 2027 à la FSTG de Marrakech. Programme, intervenants et informations pratiques."
     />
-    <link rel="canonical" href="https://www.smartt.website/" />
     <link rel="alternate" hreflang="fr" href="https://www.smartt.website/" />
     <link rel="alternate" hreflang="en" href="https://www.smartt.website/?lang=en" />
     <link rel="alternate" hreflang="x-default" href="https://www.smartt.website/" />
@@ -71,15 +78,28 @@
         }
       }
     </script>
+    <style>
+      /* The opening sky stands in until the scene is ready, instead of a white page. */
+      #root:empty {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(#afc4f0, #d9d7f0);
+      }
+      [data-theme="dark"] #root:empty {
+        background: #090f26;
+      }
+    </style>
     <link rel="preload" href="/fonts/SixCaps.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>SMARTT-27 — Observer l’eau depuis l’espace</title>
+    <title>SMARTT-27 — Observer l’eau depuis l’espace | École thématique, Marrakech 2027</title>
   </head>
   <body>
     <div id="root"></div>
     <noscript
       >SMARTT-27 — École thématique sur la télédétection spatiale et les ressources en eau. Du 4 au
       7 janvier 2027 à la FSTG de Marrakech, Université Cadi Ayyad. Les candidatures sont closes.
+      <a href="/ecole/fr.html">Présentation, intervenants et comité</a> ·
+      <a href="/ecole/en.html">About the school in English</a> ·
       <a href="/programme/fr.html">Consulter le programme</a> ·
       <a href="/programme/en.html">View the programme in English</a></noscript
     >
