@@ -588,11 +588,18 @@
   padding: 0;
   margin: 44px 0 0;
 }
-.practical-facts > :first-child {
+.practical-facts > :nth-child(odd) {
   grid-column: 1 / 6;
 }
-.practical-facts > :last-child {
+.practical-facts > :nth-child(even) {
   grid-column: 7 / -1;
+}
+.practical-facts > :nth-child(3) {
+  grid-column: 1 / -1;
+  margin-top: 28px;
+}
+.practical-facts dd a {
+  overflow-wrap: anywhere;
 }
 .practical-facts dt {
   margin-bottom: 10px;
@@ -1138,6 +1145,9 @@ html[data-theme="dark"] .application-form-link:is(:hover, :focus-visible) {
   .practical-facts > :nth-child(n) {
     grid-column: auto;
     padding-right: 16px;
+  }
+  .practical-facts > :nth-child(3) {
+    grid-column: 1 / -1;
   }
   .practical-facts dd {
     font-size: 16px;

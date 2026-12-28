@@ -3,7 +3,8 @@ import { devices, expect, test, webkit, type Page } from "@playwright/test"
 async function skipIntro(page: Page) {
   await page.locator(".skip-link").focus()
   await page.keyboard.press("Enter")
-  await expect(page.locator("#ecole")).toBeVisible()
+  // WebKit without a GPU can paint the 0.28s white handoff at under two frames per second.
+  await expect(page.locator("#ecole")).toBeVisible({ timeout: 15000 })
   await expect(page.locator("html")).not.toHaveAttribute("data-entry-settling", "true")
 }
 

@@ -4,7 +4,14 @@ import { mkdir, writeFile } from "node:fs/promises"
 import { affiliations, doctoralResearchers, faculty } from "../src/content/committee.ts"
 import { copy } from "../src/content/copy.ts"
 import { institutions } from "../src/content/institutions.ts"
-import { LINKEDIN_URL, LINKTREE_URL, SITE_URL as site, UPDATED } from "../src/content/links.ts"
+import {
+  BOOKLET_URL,
+  CONTACT_EMAIL,
+  LINKEDIN_URL,
+  LINKTREE_URL,
+  SITE_URL as site,
+  UPDATED,
+} from "../src/content/links.ts"
 import { programme } from "../src/content/programme.ts"
 import { speakers } from "../src/content/speakers.ts"
 
@@ -21,7 +28,7 @@ export const labels = {
       "Observations et méthodes avancées pour un meilleur suivi des ressources en eau par télédétection spatiale",
     place: "4–7 janvier 2027 · FSTG Marrakech, Université Cadi Ayyad",
     status:
-      "Programme préliminaire au 25 décembre 2026, susceptible de modifications. Heure locale de Marrakech. La journée du 7 janvier est réservée aux intervenants.",
+      "Programme préliminaire, mis à jour le 28 décembre 2026, susceptible de modifications. Heure locale de Marrakech. La journée du 7 janvier est réservée aux intervenants.",
     heads: ["Horaire", "Session", "Intervenants"],
     back: "Site de SMARTT-27",
     about: "Présentation et intervenants",
@@ -35,7 +42,7 @@ export const labels = {
       "Observations and advanced methods for improved water resource monitoring through satellite remote sensing",
     place: "4–7 January 2027 · FSTG Marrakech, Cadi Ayyad University",
     status:
-      "Preliminary programme as of 25 December 2026, subject to change. Marrakech local time. 7 January is for speakers only.",
+      "Preliminary programme, updated on 28 December 2026, subject to change. Marrakech local time. 7 January is for speakers only.",
     heads: ["Time", "Session", "Speakers"],
     back: "SMARTT-27 website",
     about: "About and speakers",
@@ -284,7 +291,7 @@ ${items(t.moments)}
 <h2>${a.questions}</h2>
 ${t.faqs.map((f) => `<h3>${escape(f.question)}</h3><p>${escape(f.answer)}</p>`).join("\n")}
 <h2>${a.links}</h2>
-<ul><li><a href="/programme/smartt-27-programme-${lang}.pdf">${escape(t.programmePdf)}</a></li><li><a href="${LINKEDIN_URL}">LinkedIn</a></li><li><a href="${LINKTREE_URL}">Linktree</a></li></ul>
+<ul><li><a href="${BOOKLET_URL}">${escape(t.booklet.download)}</a> (${escape(t.booklet.format)})</li><li><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></li><li><a href="/programme/smartt-27-programme-${lang}.pdf">${escape(t.programmePdf)}</a></li><li><a href="${LINKEDIN_URL}">LinkedIn</a></li><li><a href="${LINKTREE_URL}">Linktree</a></li></ul>
 <p>${escape(t.collaboration)}${lang === "fr" ? " " : ""}: ${institutions
     .filter((i) => i.group === "collaboration")
     .map((i) => escape(i.name))

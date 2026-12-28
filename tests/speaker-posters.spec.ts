@@ -11,16 +11,16 @@ for (const width of [1440, 390]) {
     await expect(page.locator("#intervenants h2")).toBeInViewport()
     await expect(page.locator("html")).not.toHaveAttribute("data-entry-settling", "true")
     await expect(page.locator("html")).not.toHaveAttribute("data-section-scrolling", "true")
-    const posters = page.locator(".poster-button")
-    await expect(posters).toHaveCount(15)
+    const posters = page.locator(".poster-button:not(.booklet *)")
+    await expect(posters).toHaveCount(16)
     const dialog = page.locator(".poster-dialog")
-    for (let index = 0; index < 15; index++) {
+    for (let index = 0; index < 16; index++) {
       const poster = posters.nth(index)
       await poster.scrollIntoViewIfNeeded()
       const loaded = (image: HTMLImageElement) => image.complete && image.naturalWidth
       await expect
         .poll(() => poster.locator("img").evaluate(loaded))
-        .toBe(index > 0 && index < 13 ? 640 : 960)
+        .toBe(index > 0 && index < 14 ? 640 : 960)
       await poster.click()
       await expect(dialog).toBeVisible()
       await expect.poll(() => dialog.locator("img").evaluate(loaded)).toBe(1440)

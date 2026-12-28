@@ -3,13 +3,14 @@ import { useTheme } from "@/lib/theme"
 import { organizationLogo } from "@/lib/organization-logo"
 import { OrganizationLink } from "@/components/shared/organization-link"
 import { OrganisingCommittee } from "./organising-committee"
+import { Booklet } from "./booklet"
 import { Poster } from "@/components/shared/poster"
 import { SpeakerList } from "./speaker-list"
 import { ArrowDown, ArrowUp, ArrowUpRight, CalendarPlus, ChevronDown, Download } from "lucide-react"
 import TextBlockAnimation from "@/components/ui/text-block-animation"
 import { AnimatedDisclosure } from "@/components/ui/animated-disclosure"
 import { LiquidGlassButton } from "@/components/ui/apple-tahoe-liquid-glass-button"
-import { LINKEDIN_URL, LINKTREE_URL } from "@/content/links"
+import { CONTACT_EMAIL, LINKEDIN_URL, LINKTREE_URL } from "@/content/links"
 import { programme, marrakechDate } from "@/content/programme"
 import { AgendaTable } from "./agenda-table"
 import { ApplicationBackground } from "./application-background"
@@ -92,6 +93,7 @@ export const EventContent = memo(function EventContent({
               </a>
             </div>
           </div>
+          <Booklet language={language} />
         </section>
 
         <section
@@ -253,6 +255,13 @@ export const EventContent = memo(function EventContent({
                 <dd>
                   <span>{t.year}</span>
                   <small>{t.dateNote}</small>
+                </dd>
+              </div>
+              <div>
+                <dt>{t.contactLabel}</dt>
+                <dd>
+                  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                  <small>{t.contactNote}</small>
                 </dd>
               </div>
             </dl>

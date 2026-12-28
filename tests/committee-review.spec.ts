@@ -60,9 +60,9 @@ for (const viewport of [
           .locator(".speaker-affiliation"),
       ).toHaveText(french)
     }
-    await expect(page.locator(".speaker")).toHaveCount(14)
-    await expect(page.locator(".speaker > *")).toHaveCount(40)
-    await expect(page.locator(".speaker .poster-button")).toHaveCount(12)
+    await expect(page.locator(".speaker")).toHaveCount(15)
+    await expect(page.locator(".speaker > *")).toHaveCount(43)
+    await expect(page.locator(".speaker .poster-button")).toHaveCount(13)
     const fees = page.locator("details", {
       has: page.getByText("La participation est-elle gratuite ?", { exact: true }),
     })

@@ -140,7 +140,8 @@ The user confirmed that applications are closed and approved the following, whic
 
 - Every application action states closure; no form link remains. The entry label is « Découvrir l’école » / “Discover the school”.
 - Participants attend 4–6 January; 7 January is for speakers only. Practical information is marked as being prepared.
-- The speaker list contains exactly the people named in the 25 December programme (`src/content/programme.ts`).
+- The speaker list contains exactly the people named in the programme (`src/content/programme.ts`). On 28 December 2026 Mohamed Elmehdi Saidi replaced the Tensift basin agency on Monday at 14:30.
+- The supplied booklet is `public/booklet/smartt-27-booklet.pdf`; its page previews are `public/images/booklet/page-N(.webp|-large.webp)`. Replace both when a new version arrives.
 - Section links (`#programme`, …) bypass the intro, and a visible “Passer l’intro” / “Skip intro” button accompanies the keyboard skip.
 - Below 761px, reading paragraphs are left-aligned; wider layouts stay justified.
 - Entry frames are WebP q76 desktop / q68 mobile at native 1920 × 1080 (frame 000 untouched); the satellite film is CRF28. Use `scripts/compress-delivery-media.py` with the original exports.
