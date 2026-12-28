@@ -102,7 +102,7 @@ for (const profile of [
       const page = await context.newPage()
       const errors: string[] = []
       page.on("pageerror", (error) => errors.push(error.message))
-      await page.goto("/")
+      await page.goto("/?lang=fr")
       await expect(page.locator(".sequence-canvas")).toHaveAttribute("data-ready", "true")
       await page.evaluate(() => document.fonts.ready)
       // The controls must remain smooth while the ambient scene runs by default.
@@ -199,7 +199,7 @@ test("highlight redirects without restarting its position and realigns on resize
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto("/")
+  await page.goto("/?lang=fr")
   await page.locator(".hero-sequence .skip-link").focus()
   await page.keyboard.press("Enter")
   await expect(page.locator("#ecole")).toBeVisible()

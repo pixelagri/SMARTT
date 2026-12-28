@@ -139,7 +139,7 @@ for (const profile of [
     page.on("pageerror", (error) => errors.push(error.message))
     try {
       for (const theme of ["light", "dark"] as const) {
-        await page.goto(`/?theme=${theme}`)
+        await page.goto(`/?theme=${theme}&lang=fr`)
         await expect(page.locator(".sequence-canvas")).toHaveAttribute("data-ready", "true")
         await watchEntry(page, theme === "light" ? 96 : 80)
         if (profile.mobile) await page.locator(".enter-school").tap()

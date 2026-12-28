@@ -4,7 +4,7 @@ This is the working repository for the SMARTT 2027 event website. All implementa
 
 - Read PRODUCT.md, DESIGN.md and WEBSITE-RULES.md before changing the site.
 - Preserve the supplied Menara/Atlas artwork, MiSans Latin, Six Caps, and sampled poster palette.
-- French is primary; maintain English parity.
+- English is the default language (organiser decision, 28 December 2026); French is at `?lang=fr`. Maintain parity in both.
 - Keep original desktop PSDs and synced ChatGPT project sources unchanged. Extract owned copies only.
 - The user approved full implementation on 27 October 2026, including the centered SMARTT glass header and Menara approach/lower-door/white-light sequence.
 - Dates and venue are now 4–7 January 2027 at FSTG Marrakech, Université Cadi Ayyad, in person. The application deadline is 15 December 2026; the authorised public Google Form URL is in src/content/links.ts. Keep unknown room, fees, accommodation, contact and final session assignments explicit. Never invent them. See docs/content-follow-up.md for source status and unresolved organiser questions.
@@ -140,7 +140,8 @@ The user confirmed that applications are closed and approved the following, whic
 
 - Every application action states closure; no form link remains. The entry label is « Découvrir l’école » / “Discover the school”.
 - Participants attend 4–6 January; 7 January is for speakers only. Practical information is marked as being prepared.
-- The speaker list contains exactly the people named in the 25 December programme (`src/content/programme.ts`).
+- The speaker list contains exactly the people named in the programme (`src/content/programme.ts`). On 28 December 2026 Mohamed Elmehdi Saidi replaced the Tensift basin agency on Monday at 14:30.
+- The supplied booklet is `public/booklet/smartt-27-booklet.pdf`; its page previews are `public/images/booklet/page-N(.webp|-large.webp)`. Replace both when a new version arrives.
 - Section links (`#programme`, …) bypass the intro, and a visible “Passer l’intro” / “Skip intro” button accompanies the keyboard skip.
 - Below 761px, reading paragraphs are left-aligned; wider layouts stay justified.
 - Entry frames are WebP q76 desktop / q68 mobile at native 1920 × 1080 (frame 000 untouched); the satellite film is CRF28. Use `scripts/compress-delivery-media.py` with the original exports.

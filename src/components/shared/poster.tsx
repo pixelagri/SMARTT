@@ -1,21 +1,24 @@
-import { useState } from "react"
+import { useState, type CSSProperties } from "react"
 import { X } from "lucide-react"
 import type { Language } from "@/lib/language"
 import "./poster.css"
 
-/** A 4:5 poster that enlarges in a native dialog; expects `${image}.webp` and `${image}-large.webp`. */
+/** A 4:5 poster (or another height/width `ratio`) that enlarges in a native dialog; expects `${image}.webp` and `${image}-large.webp`. */
 export function Poster({
   image,
   title,
   width,
+  ratio = 1.25,
   language,
 }: {
   image: string
   title: string
   width: number
+  ratio?: number
   language: Language
 }) {
   const french = language === "fr"
+  const shape = { "--poster-ratio": ratio } as CSSProperties
   const [open, setOpen] = useState(false)
 
   return (
@@ -23,6 +26,7 @@ export function Poster({
       <button
         type="button"
         className="poster-button"
+        style={shape}
         aria-haspopup="dialog"
         aria-label={french ? `Agrandir : ${title}` : `Enlarge: ${title}`}
         onClick={() => setOpen(true)}
@@ -31,7 +35,7 @@ export function Poster({
           src={`${image}.webp`}
           alt=""
           width={width}
-          height={width * 1.25}
+          height={Math.round(width * ratio)}
           loading="lazy"
           decoding="async"
         />
@@ -43,6 +47,7 @@ export function Poster({
             if (dialog && !dialog.open) dialog.showModal()
           }}
           className="poster-dialog"
+          style={shape}
           aria-label={title}
           onClick={(event) => {
             if (event.target === event.currentTarget) event.currentTarget.close()
@@ -53,7 +58,7 @@ export function Poster({
             src={`${image}-large.webp`}
             alt={french ? `${title} (en anglais)` : title}
             width="1440"
-            height="1800"
+            height={Math.round(1440 * ratio)}
           />
           <button
             type="button"

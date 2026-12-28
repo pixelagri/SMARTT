@@ -13,7 +13,7 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / var(--poster-ratio);
   transition: transform 0.4s ease;
 }
 .poster-button:hover img {
@@ -38,9 +38,9 @@
 }
 .poster-dialog img {
   display: block;
-  width: min(92vw, calc((100dvh - 120px) * 0.8), 900px);
+  width: min(92vw, calc((100dvh - 120px) / var(--poster-ratio)), 900px);
   height: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / var(--poster-ratio);
   border-radius: 14px;
   background: #c9d1f0;
 }

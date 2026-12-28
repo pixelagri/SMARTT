@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
-async function enterReading(page: Page, route = "/?banner=photo") {
+async function enterReading(page: Page, route = "/?banner=photo&lang=fr") {
   await page.goto(route)
   await page.locator(".skip-link").focus()
   await page.keyboard.press("Enter")
@@ -119,7 +119,7 @@ test("reading grid follows content rails and moves naturally with document scrol
 test("photograph reveals through an intermediate cover before settling behind the headline", async ({
   page,
 }) => {
-  await page.goto("/?banner=photo")
+  await page.goto("/?banner=photo&lang=fr")
   await page.evaluate(() => {
     const samples: { state: string | undefined; opacity: number; scale: number }[] = []
     Object.assign(window, { photoRevealSamples: samples })

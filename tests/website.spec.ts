@@ -19,7 +19,7 @@ async function scrubForwardTo(page: Page, minimumProgress: number) {
   expect(await introProgress(page)).toBeGreaterThanOrEqual(minimumProgress)
 }
 
-async function enterWithReducedMotion(page: Page, url = "/") {
+async function enterWithReducedMotion(page: Page, url = "/?lang=fr") {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto(url)
   await page.locator(".skip-link").focus()
@@ -34,7 +34,7 @@ test("arrival shows event facts, institution marks, live gradient identity and e
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto("/")
+  await page.goto("/?lang=fr")
   await expect(page).toHaveTitle(/SMARTT-27/)
   await expect(page.locator(".site-header")).toBeHidden()
   await expect(page.locator(".site-header")).toHaveAttribute("inert", "")
@@ -81,7 +81,7 @@ test("ambient identity cycles both ways automatically without playback controls"
       if (word) seen.add(word)
     }).observe(document, { childList: true, characterData: true, subtree: true })
   })
-  await page.goto("/")
+  await page.goto("/?lang=fr")
   const identity = page.locator(".place-title")
   await expect(identity).toHaveText("SMARTT-27", { timeout: 5000 })
   await expect(identity).toHaveText("MARRAKESH", { timeout: 5000 })
@@ -105,7 +105,7 @@ test("ambient identity cycles both ways automatically without playback controls"
 test("wheel scrubs and reverses frames without scrolling content, then white unlocks the page", async ({
   page,
 }) => {
-  await page.goto("/")
+  await page.goto("/?lang=fr")
   await expect.poll(() => frameNumber(page)).toBe(0)
   await scrubForwardTo(page, 0.48)
   await expect.poll(() => frameNumber(page)).toBeGreaterThan(65)
@@ -210,7 +210,7 @@ test("native return holds its final picture until the landing canvas is ready", 
     await route.continue().catch(() => {})
   })
   try {
-    await page.goto("/", { waitUntil: "domcontentloaded" })
+    await page.goto("/?lang=fr", { waitUntil: "domcontentloaded" })
     await page.locator(".skip-link").focus()
     await page.keyboard.press("Enter")
     await expect(page.locator("#ecole")).toBeVisible()
@@ -281,7 +281,7 @@ test("the entry button plays the same sequence and reveals the compact navigatio
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto("/")
+  await page.goto("/?lang=fr")
   await expect.poll(() => frameNumber(page)).toBe(0)
   await page.evaluate(() => {
     const timing = { start: 0, end: 0, nativeFrames: 0 }
@@ -365,7 +365,7 @@ test("unavailable animation assets give an honest recovery route instead of trap
   await page.route("**/images/menara-video/manifest.json", (route) =>
     route.fulfill({ status: 503, body: "Unavailable" }),
   )
-  await page.goto("/")
+  await page.goto("/?lang=fr")
   await expect(page.getByRole("status")).toContainText("Animation indisponible")
   await expect(page.locator("#ecole")).toHaveCount(0)
   await enter(page).click()
@@ -385,7 +385,7 @@ test("slow frame loading holds entry and starts the button playback only when im
     await pendingManifest
     await route.continue()
   })
-  await page.goto("/")
+  await page.goto("/?lang=fr")
   await enter(page).click()
   // Longer than the whole authored playback: network time must not consume its duration.
   await page.waitForTimeout(8500)
@@ -416,7 +416,7 @@ test("keyboard skip completes a clean white handoff even if loading fails during
     await pending
     await route.fulfill({ status: 503, body: "Unavailable" })
   })
-  await page.goto("/")
+  await page.goto("/?lang=fr")
   await page.evaluate(() => {
     const audit = { white: false, covered: true }
     Object.assign(window, { skipAudit: audit })
@@ -462,7 +462,7 @@ test("small screens preserve menu focus, language and application details after 
     .locator("#mobile-navigation")
     .getByRole("link", { name: "Applications closed", exact: true })
     .click()
-  await expect(page).toHaveURL(/[?&]lang=en#candidature$/)
+  await expect(page).toHaveURL(/^(?!.*lang=fr).*#candidature$/)
   await expect(page.locator(".mobile-menu-drawer")).toHaveAttribute("inert", "")
   await expect(page.locator("#mobile-navigation")).toBeHidden()
   await expect(page.locator("#application-heading")).toContainText("closed")
@@ -482,7 +482,7 @@ test("touch gestures scrub the opening on a mobile viewport without moving the d
   page.on("request", (request) => {
     if (/\/images\/menara-video\/.*\.webp$/.test(request.url())) frameRequests.push(request.url())
   })
-  await page.goto("/")
+  await page.goto("/?lang=fr")
   await expect.poll(() => frameNumber(page)).toBe(0)
   const cdp = await context.newCDPSession(page)
   await cdp.send("Input.dispatchTouchEvent", {
@@ -506,7 +506,7 @@ test("keyboard skip, section links, bilingual copy and all six institutional log
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto("/")
+  await page.goto("/?lang=fr")
   await page.keyboard.press("PageDown")
   await expect.poll(() => frameNumber(page)).toBeGreaterThan(5)
   await page.keyboard.press("Home")
@@ -521,7 +521,7 @@ test("keyboard skip, section links, bilingual copy and all six institutional log
     "location",
   )
   await page.getByRole("switch", { name: /Version anglaise|French version/ }).click()
-  await expect(page).toHaveURL(/[?&]lang=en#programme$/)
+  await expect(page).toHaveURL(/^(?!.*lang=fr).*#programme$/)
   await expect(page.locator("#programme h2")).toContainText("Programme")
   await page.locator(".desktop-practical a[href='#infos']").click()
   await expect(page.locator(".desktop-practical a[href='#infos']")).toHaveAttribute(

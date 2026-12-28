@@ -1,6 +1,6 @@
 import { devices, expect, test, webkit, type Page } from "@playwright/test"
 
-async function enterFooter(page: Page, route = "/", stillMist = false) {
+async function enterFooter(page: Page, route = "/?lang=fr", stillMist = false) {
   if (stillMist) {
     // Freeze ambient drift only in this browser response, isolating actual input
     // from the background animation. The checked-in production source is intact.
@@ -44,7 +44,7 @@ test("pointer clearing, crest readout and click gust respond independently of am
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await enterFooter(page, "/", true)
+  await enterFooter(page, "/?lang=fr", true)
   const idle = await pixels(page)
   await page.waitForTimeout(220)
   expect(await pixels(page)).toBe(idle)

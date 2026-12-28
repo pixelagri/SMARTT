@@ -21,7 +21,7 @@ for (const viewport of [
     const errors: string[] = []
     page.on("pageerror", (error) => errors.push(error.message))
     await page.setViewportSize(viewport)
-    await page.goto("/")
+    await page.goto("/?lang=fr")
     const topbar = page.locator(".intro-topbar")
     const language = topbar.locator(".language-switch")
     await expect(topbar).toHaveAttribute("data-visible", "true")
@@ -32,7 +32,7 @@ for (const viewport of [
 
     await language.focus()
     await page.keyboard.press("Space")
-    await expect(page).toHaveURL(/[?&]lang=en/)
+    await expect(page).toHaveURL(/^(?!.*lang=fr)/)
     await expect(page).toHaveTitle(/Observing water from space/)
     await expect(page.locator("html")).toHaveAttribute("lang", "en")
     await expect(language).toHaveAttribute("aria-checked", "true")
@@ -77,7 +77,7 @@ test("opening controls leave during playback and return with the selected langua
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto("/")
+  await page.goto("/?lang=fr")
   await page.locator(".intro-topbar .language-switch").click()
   await expect(page.locator("html")).toHaveAttribute("lang", "en")
   await page.locator(".enter-school").click()
@@ -107,14 +107,14 @@ test("opening controls leave during playback and return with the selected langua
     "true",
   )
   await expect(page.locator(".sequence-canvas")).toHaveAttribute("data-frame", "0")
-  await expect(page).toHaveURL(/lang=en#accueil$/)
+  await expect(page).toHaveURL(/^(?!.*lang=fr).*#accueil$/)
 })
 
 test("compact glass navbar scrambles SMARTT on hover and keyboard focus without moving the link", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto("/")
+  await page.goto("/?lang=fr")
   await skipToSchool(page)
   await page.evaluate(() => document.fonts.ready)
   const mark = page.locator(".header-wordmark")
@@ -170,7 +170,7 @@ test("compact glass navbar scrambles SMARTT on hover and keyboard focus without 
 test("Chromium uses the refractive glass layer without changing button semantics", async ({
   page,
 }) => {
-  await page.goto("/")
+  await page.goto("/?lang=fr")
   const button = page.locator(".enter-school")
   await expect(button).toHaveAttribute("data-liquid-glass", "refract")
   const lens = button.locator(".liquid-glass-lens")
@@ -198,7 +198,7 @@ for (const engine of [firefox, webkit]) {
       const page = await context.newPage()
       const errors: string[] = []
       page.on("pageerror", (error) => errors.push(error.message))
-      await page.goto("/")
+      await page.goto("/?lang=fr")
       const button = page.locator(".enter-school")
       await expect(button).toHaveAttribute(
         "data-glass-engine",

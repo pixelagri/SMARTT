@@ -1,0 +1,148 @@
+.booklet {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 32px 48px;
+  align-items: center;
+  margin-top: 64px;
+  padding: 40px;
+  border-radius: 14px;
+  background: var(--muted);
+}
+.booklet > * {
+  min-width: 0;
+}
+.booklet h3 {
+  margin: 0 0 14px;
+  font-size: clamp(27px, 2.7vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--primary);
+}
+.event-content .booklet-copy p {
+  font-size: 16px;
+  line-height: 1.65;
+}
+.booklet ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.booklet .booklet-figures {
+  margin: 22px 0 28px;
+}
+.booklet-figures li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+}
+.booklet-figures strong {
+  min-width: 34px;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--primary);
+}
+.event-content a.booklet-download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 28px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 500;
+  text-decoration: none;
+}
+.booklet-download:hover {
+  filter: brightness(0.93);
+}
+.booklet-copy small {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.booklet-pages {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 40px) / 2.35);
+  column-gap: 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.booklet-pages::-webkit-scrollbar {
+  display: none;
+}
+.booklet-pages > li {
+  scroll-snap-align: start;
+  /* Room for the page's focus ring inside the scrolling row. */
+  padding: 6px;
+}
+.booklet-pages strong,
+.booklet-pages span {
+  display: block;
+}
+.booklet-pages strong {
+  margin-top: 14px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.booklet-pages span {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.booklet-arrows {
+  display: flex;
+  gap: 10px;
+  margin: 18px 6px 0;
+}
+.booklet-arrows button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--primary);
+  cursor: pointer;
+}
+.booklet-arrows button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+.booklet-download:focus-visible,
+.booklet-arrows button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+@media (max-width: 999px) {
+  .booklet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 599px) {
+  .booklet {
+    margin-top: 40px;
+    padding: 28px 20px;
+  }
+  .booklet-pages {
+    /* Pages run to the card's edge, so the next one is visibly waiting. */
+    grid-auto-columns: 78%;
+    column-gap: 8px;
+    margin-right: -20px;
+  }
+  .event-content a.booklet-download {
+    width: 100%;
+  }
+}

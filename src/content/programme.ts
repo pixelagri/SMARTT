@@ -1,4 +1,5 @@
-// Source: SMARTT27_Programme_Tableau-A4_v06_2026-12-25.docx (preliminary, 25 December 2026).
+// Source: SMARTT27_Programme_Tableau-A4_v06_2026-12-25.docx (preliminary, 25 December 2026),
+// with the Monday 14:30 session replaced as in SMARTT27_Booklet.pdf (28 December 2026).
 // Keep times, order and speaker names aligned with that document in both languages.
 export interface LocalizedText {
   fr: string
@@ -65,13 +66,10 @@ export const programme: ProgrammeDay[] = [
       {
         time: "14:30 – 14:45",
         title: {
-          fr: "Gestion de l’eau d’aujourd’hui et de demain : état des lieux, besoins en observation et méthodes",
-          en: "Water management today and tomorrow: current situation, observation needs and methods",
+          fr: "Ressources en eau au Maroc : état des lieux et résilience face au changement climatique",
+          en: "Water resources in Morocco: current state and resilience under climate change",
         },
-        speakers: {
-          fr: "Agence du Bassin Hydraulique du Tensift",
-          en: "Tensift Hydraulic Basin Agency",
-        },
+        speakers: same("Mohamed Elmehdi Saidi (UCA)"),
       },
       {
         time: "14:45 – 15:10",

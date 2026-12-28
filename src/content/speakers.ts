@@ -1,6 +1,5 @@
-// Everyone named in the "Intervenants" column of the 25 December 2026 programme,
-// alphabetical by family name. Posters were supplied on
-// 27 December 2026; people without one follow as text.
+// Everyone named in the "Intervenants" column of the programme, alphabetical by family
+// name. Posters were supplied on 27 and 28 December 2026; people without one follow as text.
 export const speakers: {
   name: string
   poster?: string
@@ -74,5 +73,13 @@ export const speakers: {
     name: "Claudia Ravasio",
     poster: "claudia-ravasio",
     affiliation: { fr: "Université de Milano-Bicocca", en: "University of Milano-Bicocca" },
+  },
+  {
+    name: "Mohamed Elmehdi Saidi",
+    poster: "mohamed-elmehdi-saidi",
+    affiliation: {
+      fr: "Université Cadi Ayyad · Marrakech",
+      en: "Cadi Ayyad University · Marrakech",
+    },
   },
 ]

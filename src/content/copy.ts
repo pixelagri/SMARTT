@@ -9,6 +9,29 @@ export const copy = {
       "L’objectif général de SMARTT 2027 est de renforcer les compétences en observation spatiale et en exploitation avancée des données satellitaires pour le suivi des ressources en eau et des systèmes environnementaux.",
     ],
     schoolLink: "Explorer le programme",
+    booklet: {
+      title: "Le livret de l’école",
+      body: "L’essentiel de SMARTT-27 en quatre pages. Faites glisser pour feuilleter, touchez une page pour l’agrandir.",
+      figures: [
+        { value: "62", label: "participants confirmés" },
+        { value: "16", label: "institutions" },
+        { value: "7", label: "ateliers pratiques" },
+      ],
+      download: "Télécharger le livret",
+      format: "PDF, 4 pages, en anglais",
+      previous: "Page précédente",
+      next: "Page suivante",
+      page: "Livret, page",
+      pages: [
+        { title: "L’école en bref", body: "Présentation, objectifs et partenaires" },
+        { title: "Les intervenants", body: "Parcours et spécialités des experts" },
+        { title: "Le programme", body: "Les journées, heure par heure" },
+        {
+          title: "Participants et contact",
+          body: "Profils, institutions et coordonnées",
+        },
+      ],
+    },
     facts: [
       {
         label: "Dates",
@@ -65,7 +88,7 @@ export const copy = {
     ],
     agendaTitle: "Le programme SMARTT27",
     agendaStatus:
-      "Programme préliminaire au 25 décembre 2026, susceptible de modifications. Les horaires sont indiqués en heure locale de Marrakech.",
+      "Programme préliminaire, mis à jour le 28 décembre 2026, susceptible de modifications. Les horaires sont indiqués en heure locale de Marrakech.",
     programmePdf: "Télécharger le programme (PDF)",
     programmeCalendar: "Ajouter à mon agenda",
     speakersTitle: "Intervenants",
@@ -93,6 +116,8 @@ export const copy = {
     locationLabel: "Lieu",
     locationNote: "Université Cadi Ayyad · Marrakech, Maroc. La salle sera précisée.",
     year: "4–7 janvier 2027",
+    contactLabel: "Contact",
+    contactNote: "Pr. A. Boudhar, FSTG · Université Cadi Ayyad",
     dateLabel: "Dates",
     dateNote:
       "Participants : du lundi 4 janvier (accueil dès 13 h) au mercredi 6 janvier (clôture de 18 h à 18 h 30), en présentiel. Jeudi 7 janvier : réservé aux intervenants.",
@@ -110,7 +135,7 @@ export const copy = {
       {
         question: "Faut-il apporter un ordinateur ?",
         answer:
-          "Oui. Un ordinateur portable est nécessaire pour les ateliers. Les consignes d’installation et les accès aux données restent à préciser.",
+          "Oui. Un ordinateur portable est nécessaire pour les ateliers. Créez aussi vos comptes sur Data Terra, GEODES, Hydroweb.Next, Copernicus et ASF avant votre arrivée. Les consignes d’installation restent à préciser.",
       },
       {
         question: "La participation est-elle gratuite ?",
@@ -150,6 +175,29 @@ export const copy = {
       "The overall objective of SMARTT 2027 is to strengthen skills in satellite observation and the advanced use of satellite data to monitor water resources and environmental systems.",
     ],
     schoolLink: "Explore the programme",
+    booklet: {
+      title: "The school booklet",
+      body: "SMARTT-27 at a glance, in four pages. Swipe to browse, tap a page to enlarge it.",
+      figures: [
+        { value: "62", label: "confirmed participants" },
+        { value: "16", label: "institutions" },
+        { value: "7", label: "hands-on workshops" },
+      ],
+      download: "Download the booklet",
+      format: "PDF, 4 pages",
+      previous: "Previous page",
+      next: "Next page",
+      page: "Booklet, page",
+      pages: [
+        { title: "The school in brief", body: "Overview, objectives and partners" },
+        { title: "The speakers", body: "Experts’ backgrounds and specialities" },
+        { title: "The programme", body: "Each day, hour by hour" },
+        {
+          title: "Participants and contact",
+          body: "Profiles, institutions and contact details",
+        },
+      ],
+    },
     facts: [
       {
         label: "Dates",
@@ -206,7 +254,7 @@ export const copy = {
     ],
     agendaTitle: "The SMARTT27 programme",
     agendaStatus:
-      "Preliminary programme as of 25 December 2026, subject to change. All times are local to Marrakech.",
+      "Preliminary programme, updated on 28 December 2026, subject to change. All times are local to Marrakech.",
     programmePdf: "Download the programme (PDF)",
     programmeCalendar: "Add to my calendar",
     speakersTitle: "Speakers",
@@ -235,6 +283,8 @@ export const copy = {
     locationLabel: "Venue",
     locationNote: "Cadi Ayyad University · Marrakech, Morocco. The room will be announced.",
     year: "4–7 January 2027",
+    contactLabel: "Contact",
+    contactNote: "Prof. A. Boudhar, FSTG · Cadi Ayyad University",
     dateLabel: "Dates",
     dateNote:
       "Participants: Monday 4 January (welcome from 13:00) to Wednesday 6 January (closing session 18:00–18:30), in person. Thursday 7 January: speakers only.",
@@ -251,7 +301,7 @@ export const copy = {
       {
         question: "Do I need to bring a laptop?",
         answer:
-          "Yes. A laptop is required for the practical workshops. Software setup instructions and data access details are still to be confirmed.",
+          "Yes. A laptop is required for the practical workshops. Please also create your accounts on Data Terra, GEODES, Hydroweb.Next, Copernicus and ASF before you arrive. Software setup instructions are still to be confirmed.",
       },
       {
         question: "Is participation free?",
