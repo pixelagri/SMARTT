@@ -227,7 +227,7 @@ test("highlight redirects without restarting its position and realigns on resize
       ),
     )
     .toBeLessThanOrEqual(1)
-  await page.setViewportSize({ width: 1100, height: 850 })
+  await page.setViewportSize({ width: 1200, height: 850 })
   await expect
     .poll(async () =>
       Math.abs(
@@ -252,7 +252,7 @@ test("highlight redirects without restarting its position and realigns on resize
       ),
     )
     .toBeLessThanOrEqual(1)
-  await page.setViewportSize({ width: 1100, height: 850 })
+  await page.setViewportSize({ width: 1200, height: 850 })
   await expect
     .poll(async () =>
       Math.abs(

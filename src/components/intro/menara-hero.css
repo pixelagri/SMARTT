@@ -342,10 +342,15 @@ html[data-theme="dark"] .identity-plane::before {
     transform: rotate(360deg);
   }
 }
+/* The recovery message always sits just above the button, never over it. */
+.enter-school,
+.sequence-error {
+  --entry-bottom: max(26px, env(safe-area-inset-bottom));
+}
 .enter-school {
   position: absolute;
   z-index: 6;
-  bottom: max(26px, env(safe-area-inset-bottom));
+  bottom: var(--entry-bottom);
   display: grid;
   place-items: center;
   border: 0;
@@ -428,9 +433,11 @@ html[data-theme="dark"] .skip-intro:hover {
 .sequence-error {
   position: absolute;
   z-index: 7;
-  bottom: 92px;
+  bottom: calc(var(--entry-bottom) + 62px);
   left: 50%;
   transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 40px);
   margin: 0;
   padding: 8px 16px;
   border-radius: 12px;
@@ -451,8 +458,9 @@ html[data-theme="dark"] .skip-intro:hover {
   }
 }
 @media (max-width: 1359px) {
-  .enter-school {
-    bottom: max(100px, calc(env(safe-area-inset-bottom) + 88px));
+  .enter-school,
+  .sequence-error {
+    --entry-bottom: max(100px, calc(env(safe-area-inset-bottom) + 88px));
   }
 }
 @media (max-width: 999px) {
@@ -531,8 +539,9 @@ html[data-theme="dark"] .skip-intro:hover {
   .intro-partners img {
     height: 36px;
   }
-  .enter-school {
-    bottom: max(88px, calc(env(safe-area-inset-bottom) + 76px));
+  .enter-school,
+  .sequence-error {
+    --entry-bottom: max(88px, calc(env(safe-area-inset-bottom) + 76px));
   }
   .satellite-orbit {
     top: 88px;
@@ -698,7 +707,7 @@ html[data-theme="dark"] .skip-intro:hover {
     left: auto;
     right: 20px;
     transform: none;
-    bottom: 16px;
+    --entry-bottom: 16px;
   }
   .satellite-orbit {
     top: 100px;

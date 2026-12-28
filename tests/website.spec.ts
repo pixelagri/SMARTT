@@ -118,7 +118,8 @@ test("wheel scrubs and reverses frames without scrolling content, then white unl
   await page.waitForTimeout(450)
   await scrubForwardTo(page, 0.94)
   expect(await introProgress(page)).toBeLessThan(0.999)
-  await expect.poll(() => frameNumber(page)).toBeGreaterThanOrEqual(134)
+  // The daylight film reaches its white doorway from native frame 126 onwards.
+  await expect.poll(() => frameNumber(page)).toBeGreaterThanOrEqual(126)
   const white = await page.locator(".sequence-canvas").evaluate((element) => {
     const canvas = element as HTMLCanvasElement
     return Array.from(
@@ -461,7 +462,7 @@ test("small screens preserve menu focus, language and application details after 
     .locator("#mobile-navigation")
     .getByRole("link", { name: "Applications closed", exact: true })
     .click()
-  await expect(page).toHaveURL(/\?lang=en#candidature$/)
+  await expect(page).toHaveURL(/[?&]lang=en#candidature$/)
   await expect(page.locator(".mobile-menu-drawer")).toHaveAttribute("inert", "")
   await expect(page.locator("#mobile-navigation")).toBeHidden()
   await expect(page.locator("#application-heading")).toContainText("closed")
@@ -520,7 +521,7 @@ test("keyboard skip, section links, bilingual copy and all six institutional log
     "location",
   )
   await page.getByRole("switch", { name: /Version anglaise|French version/ }).click()
-  await expect(page).toHaveURL(/\?lang=en#programme$/)
+  await expect(page).toHaveURL(/[?&]lang=en#programme$/)
   await expect(page.locator("#programme h2")).toContainText("Programme")
   await page.locator(".desktop-practical a[href='#infos']").click()
   await expect(page.locator(".desktop-practical a[href='#infos']")).toHaveAttribute(

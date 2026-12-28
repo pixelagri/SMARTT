@@ -100,6 +100,10 @@ export const SmarttFooter = memo(function SmarttFooter({
             { label: "Programme", href: "#programme" },
             { label: french ? "Intervenants" : "Speakers", href: "#intervenants" },
             { label: french ? "Comité" : "Committee", href: "#comite" },
+            {
+              label: french ? "Version texte" : "Text version",
+              href: `/ecole/${french ? "fr" : "en"}.html`,
+            },
           ],
         },
         {

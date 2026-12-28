@@ -66,7 +66,7 @@ export function ApplicationBackground() {
         <video
           ref={video}
           src={source}
-          poster="/media/satellite-poster.webp"
+          poster={source && "/media/satellite-poster.webp"}
           preload="metadata"
           muted
           loop

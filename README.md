@@ -36,8 +36,11 @@ The focused checks cover both languages/themes, desktop/phone/tablet and short-w
 
 ## Project structure
 
-- `src/`: components, bilingual content, theme and animation logic.
-- `src/components/ui/`: shared shadcn-compatible primitives (`@/components/ui`).
+- `src/content/`: every text and list (copy, programme, speakers, committee, partners, links). Edit here first.
+- `src/components/`: `intro/` (opening film), `sections/` (reading page), `shared/`, and `ui/` (generic primitives).
+- `src/lib/`, `src/hooks/`, `src/styles/`: logic, navigation and global styles.
+- `scripts/build-pages.mjs`: writes `/ecole/*.html`, `/programme/*.html`, calendars and `sitemap.xml` from `src/content/` before each build. Update `UPDATED` in `src/content/links.ts` when content changes.
+- `docs/archive/`: dated QA notes and review captures, kept for history.
 - `public/`: self-hosted fonts, authentic logos, HD frame sequences and videos.
 - `assets/`: unmodified sources and historical extraction/reference material; not served to visitors.
 - `tests/`: browser regression checks.

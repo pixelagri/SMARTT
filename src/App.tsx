@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from "react"
 import { NavBar } from "@/components/ui/tubelight-navbar"
 import { MenaraHero } from "@/components/intro/menara-hero"
-import { EventContent } from "@/components/sections/event-content"
+import { loadContent, loadedContent } from "@/lib/load-content"
 import { sectionIds, sectionScrollTop, useSectionNavigation } from "@/hooks/use-section-navigation"
 import type { Language } from "@/lib/language"
 import { useTheme } from "@/lib/theme"
@@ -22,8 +22,18 @@ export default function App() {
   const activeId = useSectionNavigation(introComplete)
   const showContent = introComplete || phase === "return-cover"
   const finishIntro = useCallback(() => {
-    setNightArrival(theme === "dark")
-    setPhase("reading")
+    const arrive = () => {
+      setNightArrival(theme === "dark")
+      setPhase("reading")
+    }
+    if (loadedContent()) arrive()
+    // On a very slow connection the final white frame simply holds a little longer.
+    else
+      void loadContent().then(arrive, () => {
+        // A new version may have replaced this file: reload straight to the content.
+        location.hash = "ecole"
+        location.reload()
+      })
   }, [theme])
   const finishReturn = useCallback(() => setPhase("intro"), [])
   const returnToLandscape = useCallback(() => {
@@ -31,11 +41,16 @@ export default function App() {
     setPhase("return-cover")
   }, [])
   useEffect(() => {
+    // Fetch the reading page as soon as the opening has had the network first.
+    const timer = setTimeout(() => void loadContent().catch(() => {}), 600)
+    return () => clearTimeout(timer)
+  }, [])
+  useEffect(() => {
     document.documentElement.lang = language
     document.title =
       language === "fr"
-        ? "SMARTT-27 — Observer l’eau depuis l’espace"
-        : "SMARTT-27 — Observing water from space"
+        ? "SMARTT-27 — Observer l’eau depuis l’espace | École thématique, Marrakech 2027"
+        : "SMARTT-27 — Observing water from space | Thematic school, Marrakech 2027"
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute(
@@ -124,6 +139,7 @@ export default function App() {
     timer = setTimeout(check, 900)
     return release
   }, [introComplete])
+  const EventContent = loadedContent()
   return (
     <>
       {introComplete && (
@@ -152,7 +168,7 @@ export default function App() {
             onReturnComplete={finishReturn}
           />
         )}
-        {showContent && (
+        {showContent && EventContent && (
           <div className="content-arrival" inert={!introComplete} aria-hidden={!introComplete}>
             <EventContent
               key={language}

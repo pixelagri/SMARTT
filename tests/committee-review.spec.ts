@@ -109,6 +109,7 @@ for (const viewport of [
       "#programme",
       "#intervenants",
       "#comite",
+      "/ecole/fr.html",
       "#infos",
       "#candidature",
       "https://www.linkedin.com/showcase/nivatlas/",
