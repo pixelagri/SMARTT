@@ -75,7 +75,7 @@ for (const profile of [
 }
 
 test("opening partner logos never touch the entry or skip buttons", async ({ page }) => {
-  await page.goto("/")
+  await page.goto("/?lang=fr")
   await expect(page.locator(".sequence-canvas")).toHaveAttribute("data-ready", "true")
   for (const width of [320, 390, 600, 767, 768, 1024, 1199, 1200, 1280, 1359, 1360, 1440]) {
     await page.setViewportSize({ width, height: 800 })

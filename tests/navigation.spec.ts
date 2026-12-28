@@ -1,7 +1,7 @@
 import { chromium, devices, expect, firefox, test, webkit, type Page } from "@playwright/test"
 
 async function enter(page: Page) {
-  await page.goto("/")
+  await page.goto("/?lang=fr")
   await page.locator(".hero-sequence .skip-link").focus()
   await page.keyboard.press("Enter")
   await expect(page.locator("#ecole")).toBeVisible()

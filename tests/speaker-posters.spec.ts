@@ -6,7 +6,7 @@ for (const width of [1440, 390]) {
   }) => {
     await page.setViewportSize({ width, height: 844 })
     await page.emulateMedia({ reducedMotion: "reduce" })
-    await page.goto("/#intervenants")
+    await page.goto("/?lang=fr#intervenants")
     // Let the direct link finish positioning before scrolling elsewhere.
     await expect(page.locator("#intervenants h2")).toBeInViewport()
     await expect(page.locator("html")).not.toHaveAttribute("data-entry-settling", "true")
@@ -41,3 +41,16 @@ for (const width of [1440, 390]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   })
 }
+
+test("every speaker with a poster has a biography, in both languages", async ({ page }) => {
+  for (const [lang, extract] of [
+    ["fr", "Docteure en hydrogéologie"],
+    ["en", "With a doctorate in hydrogeology"],
+  ]) {
+    await page.goto(`/?lang=${lang}#intervenants`)
+    const withPoster = page.locator(".speaker", { has: page.locator(".poster-button") })
+    await expect(withPoster).toHaveCount(13)
+    await expect(withPoster.locator(".speaker-biography")).toHaveCount(13)
+    await expect(withPoster.filter({ hasText: "Rachida Lyazidi" })).toContainText(extract)
+  }
+})

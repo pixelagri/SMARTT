@@ -1,6 +1,7 @@
 // Writes the static pages search engines read (/ecole, /programme), the calendars and the
 // sitemap from src/content. Runs before every build, so they never drift from the site.
 import { mkdir, writeFile } from "node:fs/promises"
+import { biographies } from "../src/content/biographies.ts"
 import { affiliations, doctoralResearchers, faculty } from "../src/content/committee.ts"
 import { copy } from "../src/content/copy.ts"
 import { institutions } from "../src/content/institutions.ts"
@@ -54,7 +55,7 @@ const social = (
   title,
   description,
   path,
-) => `<link rel="alternate" hreflang="x-default" href="${site}${path.replace("en.html", "fr.html")}" />
+) => `<link rel="alternate" hreflang="x-default" href="${site}${path.replace("fr.html", "en.html")}" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="SMARTT-27" />
@@ -113,7 +114,7 @@ footer img { display: block; width: 100%; height: auto; margin-top: 28px; } th:l
 </head>
 <body>
 <header><div class="mark">SMARTT-27</div><h1>${escape(t.subtitle)}</h1><p>${t.place}</p><p class="status">${t.status}</p>
-<nav><a href="/${lang === "en" ? "?lang=en" : ""}">${t.back}</a> · <a href="/ecole/${lang}.html">${t.about}</a> · <a href="/programme/${other}.html" lang="${other}" hreflang="${other}">${other === "en" ? "English" : "Français"}</a></nav></header>
+<nav><a href="/${lang === "fr" ? "?lang=fr" : ""}">${t.back}</a> · <a href="/ecole/${lang}.html">${t.about}</a> · <a href="/programme/${other}.html" lang="${other}" hreflang="${other}">${other === "en" ? "English" : "Français"}</a></nav></header>
 <main>
 ${days}
 </main>
@@ -230,6 +231,11 @@ const event = (lang) => ({
   performer: speakers.map((s) => ({
     "@type": "Person",
     name: s.name,
+    ...(biographies[s.name] && {
+      jobTitle: biographies[s.name][lang].role,
+      description: biographies[s.name][lang].text,
+      knowsAbout: biographies[s.name][lang].topics,
+    }),
     affiliation: { "@type": "Organization", name: inLanguage(s.affiliation, lang) },
   })),
 })
@@ -262,13 +268,13 @@ body { max-width: 900px; margin: 0 auto; padding: 24px 20px 48px; font: 400 16px
 h1 { margin: 8px 0; font-size: 26px; line-height: 1.25; font-weight: 500; }
 h2 { margin: 44px 0 12px; font-size: 22px; font-weight: 500; color: #263e7a; } h3 { margin: 18px 0 2px; font-size: 16px; font-weight: 500; }
 p { margin: 4px 0 12px; } dt { font-weight: 500; } dd { margin: 0 0 10px; } ul { padding-left: 20px; }
-.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 24px; padding: 0; list-style: none; }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; padding: 0; list-style: none; }
 .people img { display: block; width: 100%; height: auto; border-radius: 10px; } .people p { font-size: 14px; }
 </style>
 </head>
 <body>
 <header><div class="mark" aria-hidden="true">SMARTT-27</div><h1>${escape(a.title)}</h1><p>${escape(labels[lang].subtitle)}</p>
-<nav><a href="/${lang === "en" ? "?lang=en" : ""}">${labels[lang].back}</a> · <a href="/programme/${lang}.html">${a.programme}</a> · <a href="/ecole/${other}.html" lang="${other}" hreflang="${other}">${other === "en" ? "English" : "Français"}</a></nav></header>
+<nav><a href="/${lang === "fr" ? "?lang=fr" : ""}">${labels[lang].back}</a> · <a href="/programme/${lang}.html">${a.programme}</a> · <a href="/ecole/${other}.html" lang="${other}" hreflang="${other}">${other === "en" ? "English" : "Français"}</a></nav></header>
 <main>
 <h2>${escape(t.schoolTitle)}</h2>
 ${t.schoolParagraphs.map((p) => `<p>${escape(p)}</p>`).join("\n")}
@@ -280,7 +286,7 @@ ${items(t.themes)}
 ${items(t.workshops)}
 <h2>${escape(t.speakersTitle)}</h2>
 <ul class="people">
-${speakers.map((s) => `<li>${s.poster ? `<img src="/images/speakers/${s.poster}.webp" alt="${escape(a.poster(s.name))}" width="640" height="800" loading="lazy" />` : ""}<h3>${escape(s.name)}</h3><p>${escape(inLanguage(s.affiliation, lang))}</p></li>`).join("\n")}
+${speakers.map((s) => `<li>${s.poster ? `<img src="/images/speakers/${s.poster}.webp" alt="${escape(a.poster(s.name))}" width="640" height="800" loading="lazy" />` : ""}<h3>${escape(s.name)}</h3><p>${escape([biographies[s.name]?.[lang].role, inLanguage(s.affiliation, lang)].filter(Boolean).join(" — "))}</p>${biographies[s.name] ? `<p>${escape(biographies[s.name][lang].text)}</p>` : ""}</li>`).join("\n")}
 </ul>
 ${items(t.moments)}
 <h2>${escape(t.committee)}</h2>
@@ -309,7 +315,7 @@ const alternates = (paths) =>
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${[
-  { fr: "", en: "?lang=en" },
+  { fr: "?lang=fr", en: "" },
   { fr: "ecole/fr.html", en: "ecole/en.html" },
   { fr: "programme/fr.html", en: "programme/en.html" },
 ]

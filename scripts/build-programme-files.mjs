@@ -12,7 +12,7 @@ body { margin: 0; width: 1200px; height: 630px; overflow: hidden; position: rela
 img { position: absolute; left: 0; bottom: 0; width: 1200px; }
 div { position: absolute; inset: 0 0 auto; padding-top: 22px; height: 400px; background: linear-gradient(rgb(255 255 255 / 45%), rgb(255 255 255 / 55%) 75%, transparent); }
 b { display: block; font: 400 215px/1 SixCaps; color: #4960a0; } p { margin: 6px 0 0; }
-</style><body><img src="/images/menara-video/desktop/frame-000.webp"><div><b>SMARTT-27</b><p>École thématique · Observer l’eau depuis l’espace</p><p>4–7 janvier 2027 · FSTG Marrakech</p></div></body></html>`
+</style><body><img src="/images/menara-video/desktop/frame-000.webp"><div><b>SMARTT-27</b><p>Thematic school · Observing water from space</p><p>4–7 January 2027 · FSTG Marrakech</p></div></body></html>`
 
 await mkdir(new URL("public/share/", root), { recursive: true })
 // Logo strip taken unchanged from the footer of the supplied Word programme; repeated on each PDF page.

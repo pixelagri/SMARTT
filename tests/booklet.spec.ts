@@ -4,7 +4,7 @@ for (const width of [1440, 390])
   test(`the booklet slides, enlarges and downloads at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 })
     await page.emulateMedia({ reducedMotion: "reduce" })
-    await page.goto("/#ecole")
+    await page.goto("/?lang=fr#ecole")
     await expect(page.locator("html")).not.toHaveAttribute("data-entry-settling", "true")
     const booklet = page.locator(".booklet")
     const pages = booklet.locator(".booklet-pages")

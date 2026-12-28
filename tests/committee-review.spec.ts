@@ -12,7 +12,7 @@ test("long English opening title clears the event facts on compact phones", asyn
   }
 })
 
-async function openReading(page: Page, url = "/") {
+async function openReading(page: Page, url = "/?lang=fr") {
   await page.goto(url)
   await page.locator(".skip-link").focus()
   await page.keyboard.press("Enter")
@@ -61,7 +61,7 @@ for (const viewport of [
       ).toHaveText(french)
     }
     await expect(page.locator(".speaker")).toHaveCount(15)
-    await expect(page.locator(".speaker > *")).toHaveCount(43)
+    await expect(page.locator(".speaker-biography")).toHaveCount(13)
     await expect(page.locator(".speaker .poster-button")).toHaveCount(13)
     const fees = page.locator("details", {
       has: page.getByText("La participation est-elle gratuite ?", { exact: true }),
@@ -147,7 +147,7 @@ test("photo banner is an explicit review option and keeps the title below naviga
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await openReading(page, "/?banner=photo")
+  await openReading(page, "/?banner=photo&lang=fr")
   const photo = page.locator(".school-photo")
   await expect(photo).toBeVisible()
   await expect

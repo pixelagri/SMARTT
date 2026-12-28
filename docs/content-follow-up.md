@@ -29,6 +29,6 @@ The organisers supplied `SMARTT27_Programme_Tableau-A4_v06_2026-12-25.docx`. Its
 
 ## Editorial decisions
 
-French remains primary, with equivalent English content. Use “candidature/application” rather than registration or tickets; submission is not acceptance. Keep natural French accents and punctuation, consistent British English “programme/modelling/organised”, and original institutional names. The event's SMARTT acronym expansion is French; the English rendering communicates its meaning without inventing a new acronym.
+English is the default language since 28 December 2026, with equivalent French content at `?lang=fr`. Use “candidature/application” rather than registration or tickets; submission is not acceptance. Keep natural French accents and punctuation, consistent British English “programme/modelling/organised”, and original institutional names. The event's SMARTT acronym expansion is French; the English rendering communicates its meaning without inventing a new acronym.
 
 The website is still a local preview with noindex; this content update does not publish it publicly. The old poster/flyer are historical sources and need a separate design update if reused.

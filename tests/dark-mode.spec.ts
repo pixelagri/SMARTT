@@ -40,7 +40,7 @@ test("night button plays native frames, reaches white, then reveals dark content
     if (request.url().includes("/images/menara-video/")) dayDownloads.push(request.url())
   })
   page.on("pageerror", (error) => errors.push(error.message))
-  await page.goto("/?theme=dark&banner=photo")
+  await page.goto("/?theme=dark&banner=photo&lang=fr")
   await expect(page.locator(".sequence-canvas")).toHaveAttribute("data-ready", "true")
   await expect(page.locator(".scene-base")).toHaveAttribute("src", /menara-night/)
   // A gradient on the whole title box covers the night sky with a pale rectangle.
@@ -73,7 +73,7 @@ test("night scroll stays gated and the logo returns to the same night frame", as
   page.on("request", (request) => {
     if (request.url().endsWith("/return.mp4")) returnedFilms.push(request.url())
   })
-  await page.goto("/?theme=dark")
+  await page.goto("/?theme=dark&lang=fr")
   await expect(page.locator(".sequence-canvas")).toHaveAttribute("data-ready", "true")
   await page.mouse.wheel(0, 220)
   await expect
@@ -108,11 +108,11 @@ test("theme can change from both scenes and survives language, reload and return
   page,
 }) => {
   test.setTimeout(45000)
-  await page.goto("/?theme=light&banner=photo")
+  await page.goto("/?theme=light&banner=photo&lang=fr")
   await page.locator(".intro-controls .theme-switch").click()
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark")
   await expect(page.locator(".scene-base")).toHaveAttribute("src", /menara-night/)
-  await page.goto("/?banner=photo")
+  await page.goto("/?banner=photo&lang=fr")
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark")
   await skipIntro(page)
   await page.locator(".header-utilities .language-switch").click()
@@ -153,7 +153,7 @@ for (const profile of [
     const errors: string[] = []
     page.on("pageerror", (error) => errors.push(error.message))
     try {
-      await page.goto("/?theme=dark&banner=photo")
+      await page.goto("/?theme=dark&banner=photo&lang=fr")
       await expect(page.locator(".sequence-canvas")).toHaveAttribute("data-ready", "true")
       const host = (await page.locator(".intro-host").boundingBox())!
       const control = (await page.locator(".intro-controls").boundingBox())!

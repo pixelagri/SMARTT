@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test"
 
-const route = "/?preview=menara-video#accueil"
+const route = "/?preview=menara-video&lang=fr#accueil"
 const sourceHash = "2dbc896eb45ecf3680c3fc077381262406966d8cd7664f1b34ca63907a236263"
 const progress = (page: Page) =>
   page.locator("#menara-intro").evaluate((node) => Number((node as HTMLElement).dataset.progress))
@@ -202,7 +202,7 @@ test("pointer or touch entry plays the film then preserves responsive navigation
     await expect(page.locator(".mobile-menu-drawer")).toHaveAttribute("inert", "")
     await expect(page.locator("#mobile-navigation")).toBeHidden()
   } else await page.locator(".desktop-links a[href='#programme']").click()
-  await expect(page).toHaveURL(/lang=en.*#programme$/)
+  await expect(page).toHaveURL(/^(?!.*lang=fr).*#programme$/)
   await expect(page.locator("html")).not.toHaveAttribute("data-section-scrolling", "true")
   await page.locator(".event-footer").scrollIntoViewIfNeeded()
   await expect(page.locator(".footer-institutions img")).toHaveCount(6)
@@ -698,7 +698,7 @@ test("SMARTT home reverses the native film to frame zero and can enter again", a
   await expect(page.locator(".enter-school")).toBeEnabled()
   await expect(page.locator(".enter-school")).toBeVisible()
   await expect(page.locator(".hero-sequence")).toHaveAttribute("data-ambient", "true")
-  await expect(page).toHaveURL(/lang=en#accueil$/)
+  await expect(page).toHaveURL(/^(?!.*lang=fr).*#accueil$/)
   await expect
     .poll(() =>
       page.evaluate(() => (window as Window & { reverseAudit: { end: number } }).reverseAudit.end),

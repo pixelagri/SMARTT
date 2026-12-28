@@ -9,7 +9,7 @@ async function waitForTheme(page: Page, theme: "light" | "dark") {
 }
 
 test("landing theme switch keeps its DOM and travels between both positions", async ({ page }) => {
-  await page.goto("/?theme=light")
+  await page.goto("/?theme=light&lang=fr")
   await expect(page.locator(".sequence-canvas")).toHaveAttribute("data-ready", "true")
   const original = await page.locator(".intro-controls .theme-switch").elementHandle()
   for (const theme of ["dark", "light"] as const) {
@@ -45,7 +45,7 @@ test("slow theme preparation blocks scroll and play without leaving a stuck tran
     await new Promise((resolve) => setTimeout(resolve, 1200))
     await route.continue()
   })
-  await page.goto("/?theme=light")
+  await page.goto("/?theme=light&lang=fr")
   await expect(page.locator(".sequence-canvas")).toHaveAttribute("data-ready", "true")
   await page.locator(".intro-controls .theme-switch").click()
   await expect(page.locator(".intro-controls .theme-switch")).toBeDisabled()
@@ -69,7 +69,7 @@ test("older-browser theme dissolve cleans up and retains native entry and return
   await page.addInitScript(() => {
     Object.defineProperty(document, "startViewTransition", { value: undefined })
   })
-  await page.goto("/?theme=light")
+  await page.goto("/?theme=light&lang=fr")
   await expect(page.locator(".sequence-canvas")).toHaveAttribute("data-ready", "true")
   await page.locator(".intro-controls .theme-switch").click()
   await waitForTheme(page, "dark")
@@ -111,7 +111,7 @@ for (const profile of [
     const errors: string[] = []
     page.on("pageerror", (error) => errors.push(error.message))
     try {
-      await page.goto("/?theme=light")
+      await page.goto("/?theme=light&lang=fr")
       await expect(page.locator(".sequence-canvas")).toHaveAttribute("data-ready", "true")
       await expect(page.locator(".intro-edition")).toHaveCount(0)
       await page.locator(".intro-controls .theme-switch").click()

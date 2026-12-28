@@ -3,7 +3,7 @@ import { NavBar } from "@/components/ui/tubelight-navbar"
 import { MenaraHero } from "@/components/intro/menara-hero"
 import { loadContent, loadedContent } from "@/lib/load-content"
 import { sectionIds, sectionScrollTop, useSectionNavigation } from "@/hooks/use-section-navigation"
-import type { Language } from "@/lib/language"
+import { languageFromUrl, type Language } from "@/lib/language"
 import { useTheme } from "@/lib/theme"
 import { SITE_URL } from "@/content/links"
 
@@ -11,9 +11,7 @@ export default function App() {
   const { theme } = useTheme()
   const [nightArrival, setNightArrival] = useState(false)
   const photoBanner = new URLSearchParams(window.location.search).get("banner") === "photo"
-  const [language, setLanguage] = useState<Language>(() =>
-    new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "fr",
-  )
+  const [language, setLanguage] = useState<Language>(languageFromUrl)
   // A shared link such as #programme goes straight to its section.
   const [phase, setPhase] = useState<"intro" | "reading" | "return-cover" | "return-video">(() =>
     (sectionIds as readonly string[]).includes(window.location.hash.slice(1)) ? "reading" : "intro",
@@ -61,15 +59,14 @@ export default function App() {
       )
     document
       .querySelector('link[rel="canonical"]')
-      ?.setAttribute("href", language === "en" ? `${SITE_URL}?lang=en` : SITE_URL)
+      ?.setAttribute("href", language === "fr" ? `${SITE_URL}?lang=fr` : SITE_URL)
     const url = new URL(window.location.href)
-    if (language === "en") url.searchParams.set("lang", "en")
+    if (language === "fr") url.searchParams.set("lang", "fr")
     else url.searchParams.delete("lang")
     window.history.replaceState(null, "", url)
   }, [language])
   useEffect(() => {
-    const updateLanguage = () =>
-      setLanguage(new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "fr")
+    const updateLanguage = () => setLanguage(languageFromUrl())
     window.addEventListener("popstate", updateLanguage)
     return () => window.removeEventListener("popstate", updateLanguage)
   }, [])

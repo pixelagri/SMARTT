@@ -12,7 +12,7 @@ test("video playback works without recent AbortSignal static methods", async ({ 
     Object.defineProperty(AbortSignal, "timeout", { configurable: true, value: undefined })
   })
   await page.emulateMedia({ reducedMotion: "no-preference" })
-  await page.goto("/")
+  await page.goto("/?lang=fr")
   const canvas = page.locator(".sequence-canvas")
   await expect(canvas).toHaveAttribute("data-ready", "true")
   await page.mouse.wheel(0, 220)

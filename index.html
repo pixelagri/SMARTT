@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -20,40 +20,41 @@
       // Search engines get the right language and canonical address before the script runs.
       const head = (rel, attributes) =>
         document.head.append(Object.assign(document.createElement("link"), { rel }, attributes))
-      const english = new URLSearchParams(location.search).get("lang") === "en"
-      if (english) document.documentElement.lang = "en"
-      head("canonical", { href: "https://www.smartt.website/" + (english ? "?lang=en" : "") })
+      const french = new URLSearchParams(location.search).get("lang") === "fr"
+      if (french) document.documentElement.lang = "fr"
+      head("canonical", { href: "https://www.smartt.website/" + (french ? "?lang=fr" : "") })
     </script>
     <meta
       name="description"
-      content="SMARTT-27 : télédétection spatiale et ressources en eau, du 4 au 7 janvier 2027 à la FSTG de Marrakech. Programme, intervenants et informations pratiques."
+      content="SMARTT-27: satellite remote sensing and water resources, 4–7 January 2027 at FSTG Marrakech. Programme, speakers and practical information."
     />
-    <link rel="alternate" hreflang="fr" href="https://www.smartt.website/" />
-    <link rel="alternate" hreflang="en" href="https://www.smartt.website/?lang=en" />
+    <link rel="alternate" hreflang="fr" href="https://www.smartt.website/?lang=fr" />
+    <link rel="alternate" hreflang="en" href="https://www.smartt.website/" />
     <link rel="alternate" hreflang="x-default" href="https://www.smartt.website/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SMARTT-27" />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="fr_FR" />
     <meta property="og:url" content="https://www.smartt.website/" />
-    <meta property="og:title" content="SMARTT-27 — Observer l’eau depuis l’espace" />
+    <meta property="og:title" content="SMARTT-27 — Observing water from space" />
     <meta
       property="og:description"
-      content="École thématique sur la télédétection spatiale et les ressources en eau. 4–7 janvier 2027, FSTG Marrakech."
+      content="Thematic school on satellite remote sensing and water resources. 4–7 January 2027, FSTG Marrakech."
     />
     <meta property="og:image" content="https://www.smartt.website/share/smartt-27.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="SMARTT-27, école thématique à Marrakech : la Ménara devant l’Atlas enneigé"
+      content="SMARTT-27, thematic school in Marrakech: the Menara pavilion before the snow-covered Atlas"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Event",
-        "name": "SMARTT-27 — École thématique : télédétection spatiale et ressources en eau",
-        "description": "Observations et méthodes avancées pour un meilleur suivi des ressources en eau par télédétection spatiale.",
+        "name": "SMARTT-27 — Thematic school: satellite remote sensing and water resources",
+        "description": "Observations and advanced methods for improved water resource monitoring through satellite remote sensing.",
         "startDate": "2027-01-04",
         "endDate": "2027-01-07",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -91,17 +92,17 @@
     </style>
     <link rel="preload" href="/fonts/SixCaps.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>SMARTT-27 — Observer l’eau depuis l’espace | École thématique, Marrakech 2027</title>
+    <title>SMARTT-27 — Observing water from space | Thematic school, Marrakech 2027</title>
   </head>
   <body>
     <div id="root"></div>
     <noscript
-      >SMARTT-27 — École thématique sur la télédétection spatiale et les ressources en eau. Du 4 au
-      7 janvier 2027 à la FSTG de Marrakech, Université Cadi Ayyad. Les candidatures sont closes.
-      <a href="/ecole/fr.html">Présentation, intervenants et comité</a> ·
-      <a href="/ecole/en.html">About the school in English</a> ·
-      <a href="/programme/fr.html">Consulter le programme</a> ·
-      <a href="/programme/en.html">View the programme in English</a></noscript
+      >SMARTT-27 — Thematic school on satellite remote sensing and water resources. 4–7 January 2027
+      at FSTG Marrakech, Cadi Ayyad University. Applications are closed.
+      <a href="/ecole/en.html">About the school, speakers and committee</a> ·
+      <a href="/programme/en.html">View the programme</a> ·
+      <a href="/ecole/fr.html">Présentation en français</a> ·
+      <a href="/programme/fr.html">Programme en français</a></noscript
     >
     <script type="module" src="/src/main.tsx"></script>
   </body>

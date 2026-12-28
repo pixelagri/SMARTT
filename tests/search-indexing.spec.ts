@@ -28,11 +28,18 @@ test("every sitemap address is served and the canonical follows the language", a
   const urls = [...xml.matchAll(/<loc>https:\/\/www\.smartt\.website(.*?)<\/loc>/g)]
   expect(urls).toHaveLength(6)
   for (const [, path] of urls) expect((await request.get(path)).status()).toBe(200)
-  await page.goto("/?lang=en")
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-    "href",
-    "https://www.smartt.website/?lang=en",
-  )
+  for (const [path, lang, canonical] of [
+    ["/", "en", "https://www.smartt.website/"],
+    ["/?lang=en", "en", "https://www.smartt.website/"],
+    ["/?lang=fr", "fr", "https://www.smartt.website/?lang=fr"],
+  ]) {
+    await page.goto(path)
+    await expect(page.locator("html")).toHaveAttribute("lang", lang)
+    await expect(page.locator(".enter-school")).toContainText(
+      lang === "fr" ? "Découvrir l’école" : "Discover the school",
+    )
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical)
+  }
 })
 
 test("a section link falls back to the text page if the content cannot load", async ({ page }) => {

@@ -4,7 +4,7 @@ This is the working repository for the SMARTT 2027 event website. All implementa
 
 - Read PRODUCT.md, DESIGN.md and WEBSITE-RULES.md before changing the site.
 - Preserve the supplied Menara/Atlas artwork, MiSans Latin, Six Caps, and sampled poster palette.
-- French is primary; maintain English parity.
+- English is the default language (organiser decision, 28 December 2026); French is at `?lang=fr`. Maintain parity in both.
 - Keep original desktop PSDs and synced ChatGPT project sources unchanged. Extract owned copies only.
 - The user approved full implementation on 27 October 2026, including the centered SMARTT glass header and Menara approach/lower-door/white-light sequence.
 - Dates and venue are now 4–7 January 2027 at FSTG Marrakech, Université Cadi Ayyad, in person. The application deadline is 15 December 2026; the authorised public Google Form URL is in src/content/links.ts. Keep unknown room, fees, accommodation, contact and final session assignments explicit. Never invent them. See docs/content-follow-up.md for source status and unresolved organiser questions.

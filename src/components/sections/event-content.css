@@ -467,15 +467,22 @@
 }
 .speaker-list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0;
   list-style: none;
   padding: 0;
   margin: 64px 0 0;
 }
 .speaker {
-  padding: 32px var(--layout-unit) 32px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 24px;
+  align-items: start;
+  padding: 32px var(--layout-unit) 36px 0;
   border-top: 1px solid #d9d7f0;
+}
+.speaker-details:only-child {
+  grid-column: 1 / -1;
 }
 .speaker h3 {
   margin: 0 0 9px;
@@ -483,12 +490,41 @@
   line-height: 1.3;
   letter-spacing: -0.015em;
 }
-.speaker > .poster-button {
-  margin-bottom: 18px;
+/* People without a poster share the last row. */
+@media (min-width: 1000px) {
+  .speaker:not(.speaker-brief) + .speaker-brief {
+    grid-column: 1;
+  }
 }
-.event-content p.speaker-affiliation {
+.event-content .speaker-heading p {
   text-align: left;
-  hyphens: manual;
+}
+.speaker-role {
+  margin-bottom: 3px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.event-content p.speaker-biography {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.speaker-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.speaker-topics li {
+  padding: 4px 11px;
+  border-radius: 14px;
+  background: var(--muted);
+  color: var(--primary);
+  font-size: 12px;
+  line-height: 1.5;
 }
 .speaker-affiliation {
   font-size: 13px;
@@ -521,7 +557,6 @@
   max-width: 48ch;
   font-size: 16px;
   line-height: 1.65;
-  text-align: left;
 }
 .committee-section {
   scroll-margin-top: 110px;
@@ -1110,8 +1145,6 @@ html[data-theme="dark"] .application-form-link:is(:hover, :focus-visible) {
     font-size: 18px;
   }
   .speaker-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0;
     margin-top: 36px;
   }
   .school-moments {
@@ -1121,17 +1154,6 @@ html[data-theme="dark"] .application-form-link:is(:hover, :focus-visible) {
     grid-template-columns: minmax(0, 1fr);
     padding: 24px calc(var(--layout-unit) / 2) 32px;
     border-radius: 12px;
-  }
-  .speaker {
-    padding-right: calc(var(--layout-unit) / 2);
-    padding-block: 24px 27px;
-  }
-  .speaker h3 {
-    font-size: 16px;
-    overflow-wrap: anywhere;
-  }
-  .speaker-affiliation {
-    font-size: 11px;
   }
   .practical-summary {
     font-size: 16px;
@@ -1208,15 +1230,31 @@ html[data-theme="dark"] .application-form-link:is(:hover, :focus-visible) {
   }
 }
 
-@media (max-width: 370px) {
+@media (max-width: 999px) {
   .speaker-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
-  .speaker h3 {
-    font-size: 18px;
+  .speaker {
+    grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+    padding-right: 0;
+    padding-block: 28px 32px;
   }
-  .speaker-affiliation {
-    font-size: 13px;
+}
+/* Phones: name beside the poster, biography across the full width below. */
+@media (max-width: 599px) {
+  .speaker {
+    grid-template-columns: 124px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .speaker-details:not(:only-child) {
+    display: contents;
+  }
+  .speaker-details > :not(.speaker-heading) {
+    grid-column: 1 / -1;
+  }
+  .event-content p.speaker-biography,
+  .speaker-topics {
+    margin-top: 0;
   }
 }
 
