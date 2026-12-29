@@ -26,7 +26,7 @@ export const speakers: {
   },
   {
     name: "Roger Fjørtoft",
-    poster: "roger-fjortoft",
+    poster: "roger-fjortoft-v2",
     affiliation: "CNES · Toulouse",
   },
   {
