@@ -1,0 +1,654 @@
+.discover {
+  --active: #b4502b;
+}
+.discover-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-bottom: 22px;
+}
+.discover-title svg {
+  flex: none;
+  width: clamp(54px, 5.4vw, 78px);
+  height: auto;
+  border-radius: 6px;
+}
+.discover h3 {
+  margin: 0 0 14px;
+  font-size: clamp(27px, 2.7vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.event-content .discover-copy p {
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+.discover button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.discover ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.discover :is(button, a, summary):focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+.discover-landscapes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 36px;
+}
+.discover-landscapes button {
+  position: relative;
+  height: 250px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: var(--border);
+}
+.discover-landscapes img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.discover-landscapes button:is(:hover, [aria-pressed="true"]) img {
+  scale: 1.06;
+}
+.discover-landscapes span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 56px 14px 14px;
+  background: linear-gradient(transparent, rgb(9 15 38 / 82%));
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: left;
+}
+.discover-landscapes button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 3px var(--background),
+    0 0 0 6px var(--primary);
+}
+.discover-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 48px;
+  margin: 28px 0 24px;
+}
+.discover-filters fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.discover-filters legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.discover-filters button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--background);
+  font-size: 15px;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+.discover-filters button:hover:not(:disabled, [aria-pressed="true"]) {
+  background: var(--muted);
+}
+.discover-filters button[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.discover-filters button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.discover-view {
+  display: grid;
+  grid-template-columns: minmax(0, 17fr) minmax(0, 10fr);
+  gap: 20px;
+  height: 640px;
+}
+.discover-map {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.discover-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #1b2c4f;
+}
+.discover-frame canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.discover-markers {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+}
+.discover-marker,
+.discover-venue {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.discover-marker {
+  width: 28px;
+  height: 28px;
+  margin: -14px;
+}
+.discover-group {
+  width: 36px;
+  height: 36px;
+  margin: -18px;
+}
+.discover-marker > span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #33488a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgb(9 15 38 / 45%);
+  transition:
+    scale 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 260ms ease;
+}
+.discover-marker:hover > span {
+  scale: 1.15;
+}
+.discover-group > span {
+  background: #f4f5fb;
+  border-color: #33488a;
+  color: #24346a;
+}
+.discover-group[data-aside="true"] > span {
+  translate: 17px 17px;
+}
+.discover-marker[data-active="true"] {
+  z-index: 3;
+}
+.discover-marker[data-active="true"] > span {
+  scale: 1.3;
+  background: var(--active);
+}
+.discover-venue {
+  z-index: 2;
+  pointer-events: none;
+}
+.discover-venue::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  border: 3px solid #fff;
+  background: #161f38;
+  rotate: 45deg;
+  box-shadow: 0 2px 8px rgb(9 15 38 / 45%);
+}
+.discover-venue > span {
+  position: absolute;
+  right: 14px;
+  translate: 0 -50%;
+  padding: 4px 9px;
+  border-radius: 12px;
+  background: #161f38;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.discover-venue[data-away="true"] {
+  filter: drop-shadow(0 0 1.5px #fff);
+}
+.discover-venue[data-away="true"]::before {
+  width: 20px;
+  height: 14px;
+  margin: -7px -10px;
+  border: 0;
+  clip-path: polygon(100% 50%, 0 0, 28% 50%, 0 100%);
+  box-shadow: none;
+  rotate: var(--bearing);
+}
+
+/* One satellite pass: a veil ahead of the swath, a fading light behind it. */
+.discover-pass {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: -40%;
+  width: 180%;
+  height: 0;
+  transform: rotate(10deg) translateY(-1200px);
+  pointer-events: none;
+}
+.discover-pass::before,
+.discover-pass::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+}
+.discover-pass::before {
+  top: 0;
+  height: 2600px;
+  border-top: 2px solid #f4f5fb;
+  background: rgb(9 15 38 / 62%);
+}
+.discover-pass::after {
+  bottom: 0;
+  height: 190px;
+  background: linear-gradient(transparent, rgb(217 215 240 / 62%));
+}
+.discover-pass img {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 4px;
+  width: 92px;
+  height: auto;
+  translate: -50%;
+}
+[data-pass="waiting"] .discover-marker:not([data-lit]) > span {
+  scale: 0.3;
+  opacity: 0;
+}
+
+html[data-theme="dark"] [data-style="plan"] canvas {
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.6);
+}
+/* Brings the inverted plan back to the night blues of the site. */
+html[data-theme="dark"] [data-style="plan"]::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: #0c1838;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.discover-style {
+  position: absolute;
+  z-index: 4;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  padding: 3px;
+  border-radius: 23px;
+  background: var(--background);
+  box-shadow: 0 2px 10px rgb(9 15 38 / 28%);
+}
+.discover-style button {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 19px;
+  background: none;
+  font-size: 14px;
+}
+.discover-style button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.discover-scale {
+  position: absolute;
+  z-index: 3;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 12px;
+  background: rgb(9 15 38 / 72%);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.3;
+  pointer-events: none;
+}
+.discover-scale span {
+  height: 6px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px;
+}
+.discover-source {
+  position: absolute;
+  z-index: 3;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--background) 78%, transparent);
+  color: var(--foreground);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.discover-attribution {
+  padding-top: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+
+.discover-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 14px;
+  background: var(--muted);
+}
+.discover-count {
+  padding: 16px 20px 10px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.discover-panel > ul {
+  /* Also contains the visually hidden link labels while the row scrolls. */
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 0 10px 10px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.discover-panel li + li {
+  border-top: 1px solid var(--border);
+}
+.discover-panel li > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 500;
+}
+.discover-panel li > button:hover {
+  background: color-mix(in srgb, var(--primary) 9%, transparent);
+}
+.discover-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #33488a;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+}
+[data-active="true"] > button > .discover-number {
+  background: var(--active);
+}
+.discover-name {
+  flex: 1;
+}
+.discover-thumb {
+  width: 72px;
+  height: 54px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--border);
+}
+.discover-panel button > svg {
+  flex: none;
+  color: var(--primary);
+  transition: rotate 300ms ease;
+}
+.discover-panel [data-active="true"] > button > svg {
+  rotate: 180deg;
+}
+.discover-details {
+  display: grid;
+  gap: 8px;
+  padding: 4px 10px 18px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.discover-details img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 584 / 288;
+  margin-bottom: 4px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: var(--border);
+}
+.discover-badge {
+  justify-self: start;
+  padding: 5px 12px;
+  border-radius: 14px;
+  background: #d9d7f0;
+  color: #24346a;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.discover-coordinates,
+.discover-distance {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.discover-coordinates {
+  font-variant-numeric: tabular-nums;
+}
+.event-content .discover-details > a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0 18px;
+  border: 1px solid var(--primary);
+  border-radius: 22px;
+  color: var(--primary);
+  font-weight: 500;
+  text-decoration: none;
+}
+.discover-details > a:hover {
+  background: color-mix(in srgb, var(--primary) 9%, transparent);
+}
+
+.discover-credit {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.discover-credit a {
+  text-decoration: underline;
+}
+
+.discover-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  align-items: center;
+  gap: 32px 48px;
+  margin: 40px 0 20px;
+  padding: 40px;
+  border-radius: 14px;
+  background: var(--muted);
+}
+.discover-guide > * {
+  min-width: 0;
+}
+.event-content .discover-guide p {
+  margin-bottom: 24px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.discover-guide ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.discover-guide li > span {
+  display: block;
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.event-content a.discover-download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 28px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 500;
+  text-decoration: none;
+}
+.discover-download:hover {
+  filter: brightness(0.93);
+}
+
+@media (max-width: 999px) {
+  .discover-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .discover-landscapes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .discover-landscapes button {
+    height: 190px;
+  }
+  .discover-view {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+  .discover-frame {
+    flex: none;
+    height: clamp(300px, 56vw, 460px);
+  }
+  .discover-panel {
+    background: none;
+  }
+  .discover-count {
+    padding: 0 0 10px;
+  }
+  .discover-panel > ul {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(84%, 340px);
+    gap: 14px;
+    padding: 4px 4px 12px;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+  .discover-panel li {
+    scroll-snap-align: center;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--muted);
+  }
+  .discover-panel li[data-active="true"] {
+    border-color: var(--active);
+  }
+}
+@media (max-width: 599px) {
+  .discover-landscapes {
+    gap: 10px;
+  }
+  .discover-landscapes button {
+    height: 128px;
+  }
+  .discover-landscapes span {
+    padding: 40px 10px 10px;
+    font-size: 15px;
+  }
+  .discover-filters {
+    gap: 14px;
+  }
+  .discover-filters > button {
+    width: 100%;
+  }
+  .discover-filters fieldset {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .discover-filters button {
+    padding-inline: 8px;
+  }
+  .discover-guide {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 20px;
+  }
+  .discover-guide ul {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 74%;
+    gap: 14px;
+    padding: 4px;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+  }
+  .discover-guide li {
+    scroll-snap-align: start;
+  }
+  .discover-pass img {
+    width: 64px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .discover * {
+    transition: none !important;
+  }
+}

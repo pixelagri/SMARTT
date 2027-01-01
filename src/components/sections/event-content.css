@@ -902,6 +902,10 @@ html[data-theme="dark"] .application-form-link:is(:hover, :focus-visible) {
   gap: 38px;
   align-items: center;
 }
+/* The L3G wordmark is wide: it takes two cells, which also completes both grids. */
+.institution-collaborators .organization-link:first-child {
+  grid-column: span 2;
+}
 .institution-group img {
   display: block;
   width: 100%;

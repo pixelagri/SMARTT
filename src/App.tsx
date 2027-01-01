@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useState } from "react"
 import { NavBar } from "@/components/ui/tubelight-navbar"
 import { MenaraHero } from "@/components/intro/menara-hero"
 import { loadContent, loadedContent } from "@/lib/load-content"
-import { sectionIds, sectionScrollTop, useSectionNavigation } from "@/hooks/use-section-navigation"
+import { linkedIds, sectionScrollTop, useSectionNavigation } from "@/hooks/use-section-navigation"
 import { languageFromUrl, type Language } from "@/lib/language"
 import { useTheme } from "@/lib/theme"
 import { SITE_URL } from "@/content/links"
@@ -14,7 +14,7 @@ export default function App() {
   const [language, setLanguage] = useState<Language>(languageFromUrl)
   // A shared link such as #programme goes straight to its section.
   const [phase, setPhase] = useState<"intro" | "reading" | "return-cover" | "return-video">(() =>
-    (sectionIds as readonly string[]).includes(window.location.hash.slice(1)) ? "reading" : "intro",
+    (linkedIds as readonly string[]).includes(window.location.hash.slice(1)) ? "reading" : "intro",
   )
   const introComplete = phase === "reading"
   const activeId = useSectionNavigation(introComplete)

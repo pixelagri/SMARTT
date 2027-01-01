@@ -5,13 +5,13 @@ On 30 October 2026, the user supplied five `*-white.png` logo variants in
 The files were copied byte-for-byte into `public/images/organizations/` before any
 build could replace `dist`. The user-created originals were not changed.
 
-| File | Native size | SHA-256 |
-| --- | --- | --- |
-| `cnes-white.png` | 365 × 118 | `a22496df63aade7f6b0d8266592bd218032dc01c345c3f6fba6fd79cfb3e3be1` |
-| `cnrs-white.png` | 875 × 863 | `654a5327967365ed2bdb1b3a76d76b2c3c26c31131768dc93844d8f325b473d1` |
-| `fst-marrakech-white.png` | 463 × 174 | `e1ef3dba25343919cf851d35f6b9ad37b05c2cb3dedd5cc36f6bea68b5bd9d6a` |
-| `meteo-france-white.png` | 379 × 110 | `43b56bdeca452591a561af67de01653e1ce5e7fe2dda5a43fd333cbee2f65fc8` |
-| `uca-white.png` | 174 × 217 | `96f3ed79d53e2702d29fecfb9b5137be401dd046dc4c73a2a503587e06cc3e5b` |
+| File                      | Native size | SHA-256                                                            |
+| ------------------------- | ----------- | ------------------------------------------------------------------ |
+| `cnes-white.png`          | 365 × 118   | `a22496df63aade7f6b0d8266592bd218032dc01c345c3f6fba6fd79cfb3e3be1` |
+| `cnrs-white.png`          | 875 × 863   | `654a5327967365ed2bdb1b3a76d76b2c3c26c31131768dc93844d8f325b473d1` |
+| `fst-marrakech-white.png` | 463 × 174   | `e1ef3dba25343919cf851d35f6b9ad37b05c2cb3dedd5cc36f6bea68b5bd9d6a` |
+| `meteo-france-white.png`  | 379 × 110   | `43b56bdeca452591a561af67de01653e1ce5e7fe2dda5a43fd333cbee2f65fc8` |
+| `uca-white.png`           | 174 × 217   | `96f3ed79d53e2702d29fecfb9b5137be401dd046dc4c73a2a503587e06cc3e5b` |
 
 All files are RGBA PNGs with transparent pixels. They are rendered directly,
 proportionally, without CSS inversion or generated recolouring. Original colour
@@ -25,14 +25,14 @@ footer) are native links. They open a new tab so the visitor retains the current
 SMARTT scene. Links have an accessible French/English new-tab notice and
 `rel="noopener noreferrer"`; no click handler or third-party script is needed.
 
-| Organisation | Official website |
-| --- | --- |
-| FST Marrakech | https://www.fstg-marrakech.ac.ma/ |
-| Université Cadi Ayyad | https://www.uca.ma/ |
-| CNRS | https://www.cnrs.fr/ |
-| Météo-France | https://meteofrance.fr/ |
-| CNES | https://cnes.fr/ |
-| L3G | https://ucarech.uca.ma/open-research/laboratoire.php?id=162 |
+| Organisation          | Official website                                            |
+| --------------------- | ----------------------------------------------------------- |
+| FST Marrakech         | https://www.fstg-marrakech.ac.ma/                           |
+| Université Cadi Ayyad | https://www.uca.ma/                                         |
+| CNRS                  | https://www.cnrs.fr/                                        |
+| Météo-France          | https://meteofrance.fr/                                     |
+| CNES                  | https://cnes.fr/                                            |
+| L3G                   | https://ucarech.uca.ma/open-research/laboratoire.php?id=162 |
 
 These homepages were checked directly. Météo-France uses its institutional site,
 appropriate to the event collaboration. L3G links to its official UCA research
@@ -53,6 +53,13 @@ reproduction instructions in its README. Delivery uses proportionally resized
 RGBA equality to the resized PNG exports. Transparency is preserved; no
 recolouring, white plate or generated artwork is used. The theme preloader now
 uses the shared asset helper so both PNG and WebP variants decode before the swap.
+
+## L3G Laboratory wordmark — 1 January 2027
+
+The user supplied `Texte_L3G_EN_couleur.png` to replace the pictorial L3G mark (kept
+unchanged as `assets/references/organizations/l3g-laboratory-en-supplied.png`).
+`l3g-laboratory.png` is trimmed and resized; `l3g-laboratory-white.png` is the same
+shape in white for dark mode. On phones it sits under the faculty mark in the opening.
 
 ## AMUSS — 27 December 2026
 

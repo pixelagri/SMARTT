@@ -70,7 +70,7 @@ for (const scenario of [
       facultyAffiliation,
       "Météo-France / CNRS · France",
       facultyAffiliation,
-      "IrrigSense / ABS · UM6P, Rabat",
+      "IrrigSense / UM6P LaunchPad - ABS · UM6P, Rabat",
       facultyAffiliation,
       facultyAffiliation,
       "ACDI, University of Cape Town (UCT), South Africa",

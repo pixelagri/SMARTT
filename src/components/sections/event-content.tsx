@@ -4,6 +4,7 @@ import { organizationLogo } from "@/lib/organization-logo"
 import { OrganizationLink } from "@/components/shared/organization-link"
 import { OrganisingCommittee } from "./organising-committee"
 import { Booklet } from "./booklet"
+import { Discover } from "./discover"
 import { Poster } from "@/components/shared/poster"
 import { SpeakerList } from "./speaker-list"
 import { ArrowDown, ArrowUp, ArrowUpRight, CalendarPlus, ChevronDown, Download } from "lucide-react"
@@ -346,6 +347,8 @@ export const EventContent = memo(function EventContent({
             </div>
           </div>
         </section>
+
+        <Discover language={language} />
 
         <div className="event-footer">
           <div className="footer-institutions">

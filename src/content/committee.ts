@@ -8,8 +8,8 @@ export const affiliations = {
     en: "Météo-France / CNRS · France",
   },
   um6p: {
-    fr: "IrrigSense / ABS · UM6P, Rabat",
-    en: "IrrigSense / ABS · UM6P, Rabat",
+    fr: "IrrigSense / UM6P LaunchPad - ABS · UM6P, Rabat",
+    en: "IrrigSense / UM6P LaunchPad - ABS · UM6P, Rabat",
   },
   ens: {
     fr: "École normale supérieure · UCA, Marrakech",
