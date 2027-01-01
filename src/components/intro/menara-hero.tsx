@@ -545,8 +545,8 @@ export function MenaraHero({
                   <img
                     className="intro-lab-logo"
                     src={organizationLogo("l3g", theme)}
-                    width="480"
-                    height={theme === "dark" ? 358 : 351}
+                    width="720"
+                    height="130"
                     alt="L3G — Laboratoire de Géoressources, Géoenvironnement et Génie civil"
                   />
                 </OrganizationLink>

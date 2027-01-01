@@ -15,6 +15,6 @@ export type Organization = keyof typeof organizationWebsites
 
 /** Use the supplied artwork for each theme without recolouring institutional marks. */
 export function organizationLogo(name: Organization, theme: Theme) {
-  const format = name === "l3g" ? "webp" : "png"
-  return `/images/organizations/${name}${theme === "dark" ? "-white" : ""}.${format}`
+  const file = name === "l3g" ? "l3g-laboratory" : name
+  return `/images/organizations/${file}${theme === "dark" ? "-white" : ""}.png`
 }
