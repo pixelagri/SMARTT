@@ -33,7 +33,7 @@ export const labels = {
     heads: ["Horaire", "Session", "Intervenants"],
     back: "Site de SMARTT-27",
     about: "Présentation et intervenants",
-    logos: "Logos : FSTG, Université Cadi Ayyad, Météo-France, CNES, CNRS et AMUSS",
+    logos: "Logos : FSTG, Université Cadi Ayyad, L3G, Météo-France, CNES, CNRS et AMUSS",
   },
   en: {
     title: "SMARTT-27 — Thematic school programme",
@@ -47,7 +47,7 @@ export const labels = {
     heads: ["Time", "Session", "Speakers"],
     back: "SMARTT-27 website",
     about: "About and speakers",
-    logos: "Logos: FSTG, Cadi Ayyad University, Météo-France, CNES, CNRS and AMUSS",
+    logos: "Logos: FSTG, Cadi Ayyad University, L3G, Météo-France, CNES, CNRS and AMUSS",
   },
 }
 

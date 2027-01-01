@@ -22,7 +22,7 @@ for (const viewport of [
     await page.evaluate(() => document.fonts.ready)
     await expect(page.locator(".intro-host")).toHaveClass(/liquid-glass-surface/)
     await expect(page.locator(".intro-partners")).toHaveClass(/liquid-glass-surface/)
-    await expect(page.locator(".intro-host img")).toHaveCount(1)
+    await expect(page.locator(".intro-host img")).toHaveCount(2)
     await expect(page.locator(".intro-edition")).toHaveCount(0)
     await expect(page.locator(".intro-partners img")).toHaveCount(5)
     const theme = page.locator(".intro-controls .theme-switch")

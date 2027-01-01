@@ -12,6 +12,7 @@ for (const lang of ["fr", "en"] as const)
       "smartt-27-booklet.pdf",
       "Bouchra Bargam",
       "AMUSS",
+      "L3G",
       "CNRS",
     ])
       expect(html).toContain(text)

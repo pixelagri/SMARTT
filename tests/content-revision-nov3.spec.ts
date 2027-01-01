@@ -103,8 +103,8 @@ for (const profile of [
       await expect(page.locator("#candidature")).toContainText(
         french ? "15 décembre 2026" : "15 December 2026",
       )
-      await expect(page.locator("body")).not.toContainText("L3G")
-      await expect(page.locator("img[alt*='L3G']")).toHaveCount(0)
+      await expect(page.locator(".committee-group-affiliation")).toContainText("L3G")
+      await expect(page.locator(".footer-institutions img[alt*='L3G']")).toHaveCount(1)
       const menu = page.locator(".menu-button")
       const mobile = await menu.isVisible()
       if (mobile) await menu.click()

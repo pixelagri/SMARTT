@@ -25,7 +25,9 @@ export function OrganisingCommittee({ language }: { language: Language }) {
 
       <section aria-labelledby="committee-doctoral-heading">
         <h4 id="committee-doctoral-heading">{french ? "Doctorants" : "Doctoral researchers"}</h4>
-        <p className="committee-group-affiliation">UCA, Marrakech</p>
+        <p className="committee-group-affiliation">
+          {french ? "Laboratoire L3G · UCA, Marrakech" : "L3G Laboratory · UCA, Marrakech"}
+        </p>
         <ul className="committee-member-list committee-doctoral-list">
           {doctoralResearchers.map((name) => (
             <li key={name}>
