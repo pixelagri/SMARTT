@@ -48,7 +48,7 @@ for (const profile of [
           const organization = source!
             .split("/")
             .pop()!
-            .replace(/(?:-white)?\.(?:png|webp)$/, "") as keyof typeof destinations
+            .replace(/(?:-laboratory)?(?:-white)?\.png$/, "") as keyof typeof destinations
           await expect(link).toHaveAttribute("href", destinations[organization])
           await expect(link).toHaveAttribute("target", "_blank")
           await expect(link).toHaveAttribute("rel", "noopener noreferrer")
