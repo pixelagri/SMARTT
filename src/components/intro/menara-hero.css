@@ -106,6 +106,9 @@ html[data-theme="dark"] .sequence-error {
   height: 50px;
   object-fit: contain;
 }
+.intro-host-logos img.intro-lab-logo {
+  width: 68px;
+}
 .intro-host-logos .organization-link {
   min-height: 44px;
   display: flex;
@@ -504,6 +507,9 @@ html[data-theme="dark"] .skip-intro:hover {
   .intro-host-logos {
     gap: 10px;
   }
+  .intro-host-logos img.intro-lab-logo {
+    width: 51px;
+  }
   .intro-topbar {
     gap: 12px;
   }
@@ -571,6 +577,15 @@ html[data-theme="dark"] .skip-intro:hover {
   }
   .intro-host {
     padding-inline: 6px;
+  }
+  .intro-host-logos {
+    gap: 6px;
+  }
+  .intro-host-logos img {
+    width: 58px;
+  }
+  .intro-host-logos img.intro-lab-logo {
+    width: 40px;
   }
   .intro-controls .language-switch {
     width: 72px;
@@ -671,6 +686,9 @@ html[data-theme="dark"] .skip-intro:hover {
   .intro-host-logos img {
     height: 35px;
     width: 100px;
+  }
+  .intro-host-logos img.intro-lab-logo {
+    width: 48px;
   }
   .identity-plane {
     top: 80px;

@@ -6,6 +6,11 @@ export const institutions = [
     group: "organizer",
   },
   { image: "uca", name: "Université Cadi Ayyad", group: "organizer" },
+  {
+    image: "l3g",
+    name: "L3G — Laboratoire de Géoressources, Géoenvironnement et Génie civil, Université Cadi Ayyad",
+    group: "collaboration",
+  },
   { image: "meteo-france", name: "Météo-France", group: "collaboration" },
   { image: "cnes", name: "CNES — Centre national d’études spatiales", group: "collaboration" },
   {
