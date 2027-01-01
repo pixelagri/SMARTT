@@ -8,6 +8,8 @@ export const sectionIds = [
   "infos",
   "candidature",
 ] as const
+/** Every address that opens the reading page; only sectionIds appear in the menu. */
+export const linkedIds = [...sectionIds, "discover"] as const
 
 function headerBottom() {
   const header = document.querySelector<HTMLElement>(".site-header")
@@ -29,8 +31,8 @@ export function useSectionNavigation(enabled: boolean) {
 
   useEffect(() => {
     if (!enabled) return
-    const getSections = () =>
-      sectionIds
+    const getSections = (ids: readonly string[] = sectionIds) =>
+      ids
         .map((id) => document.getElementById(id))
         .filter((element): element is HTMLElement => Boolean(element))
     let scrollFrame = 0
@@ -131,7 +133,7 @@ export function useSectionNavigation(enabled: boolean) {
         url.search !== location.search
       )
         return
-      const section = getSections().find((element) => `#${element.id}` === url.hash)
+      const section = getSections(linkedIds).find((element) => `#${element.id}` === url.hash)
       if (!section) return
       event.preventDefault()
       navigate(section, true)
@@ -140,7 +142,7 @@ export function useSectionNavigation(enabled: boolean) {
       cancel()
       // Resolve after React commits a possible language change from the URL.
       scrollFrame = requestAnimationFrame(() => {
-        const sections = getSections()
+        const sections = getSections(linkedIds)
         const id = window.location.hash.slice(1)
         const section = sections.find((element) => element.id === id) ?? sections[0]
         if (section) navigate(section, false)

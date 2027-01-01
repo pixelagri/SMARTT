@@ -11,7 +11,7 @@ for (const width of [1440, 390]) {
     await expect(page.locator("#intervenants h2")).toBeInViewport()
     await expect(page.locator("html")).not.toHaveAttribute("data-entry-settling", "true")
     await expect(page.locator("html")).not.toHaveAttribute("data-section-scrolling", "true")
-    const posters = page.locator(".poster-button:not(.booklet *)")
+    const posters = page.locator(".poster-button:not(.booklet *, .discover *)")
     await expect(posters).toHaveCount(16)
     const dialog = page.locator(".poster-dialog")
     for (let index = 0; index < 16; index++) {

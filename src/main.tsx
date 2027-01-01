@@ -1,7 +1,7 @@
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
 import App from "./App"
-import { sectionIds } from "./hooks/use-section-navigation"
+import { linkedIds } from "./hooks/use-section-navigation"
 import { languageFromUrl } from "./lib/language"
 import { loadContent } from "./lib/load-content"
 import { ThemeProvider } from "./lib/theme"
@@ -17,7 +17,7 @@ const render = () =>
   )
 
 // A shared link such as #programme opens the reading page directly.
-if ((sectionIds as readonly string[]).includes(location.hash.slice(1)))
+if ((linkedIds as readonly string[]).includes(location.hash.slice(1)))
   void loadContent().then(render, () =>
     // The text version carries the same information if the page cannot load.
     location.replace(`/ecole/${languageFromUrl()}.html`),
